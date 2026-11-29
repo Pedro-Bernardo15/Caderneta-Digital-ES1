@@ -1,8 +1,8 @@
 # Processo de trabalho da equipa — Caderneta Digital do Coordenador de Turno
 
-Este ficheiro contém o **acordo de trabalho do grupo**  da Parte I do Lab #02. Fontes: [Manifesto Ágil](https://agilemanifesto.org/) e [The Scrum Guide 2020](https://scrumguides.org/scrum-guide.html).
+Este ficheiro contém o **acordo de trabalho do grupo** para as actividades 1 a 3 da Parte I do Lab #02. Fontes: [Manifesto Ágil](https://agilemanifesto.org/) e [The Scrum Guide 2020](https://scrumguides.org/scrum-guide.html).
 
-> **Nota de preenchimento:** os nomes marcados como `[Nome do membro]` devem ser substituídos pelos nomes reais do grupo antes da entrega.
+> **Nota de preenchimento:** os marcadores `[preencher]` devem ser substituídos pelas decisões reais do grupo antes da entrega.
 
 ---
 
@@ -30,3 +30,19 @@ Este ficheiro contém o **acordo de trabalho do grupo**  da Parte I do Lab #02. 
 | Guilherme Mota (`Mota35`) | Developer | Implementar histórico do aluno, interface responsiva/acessível e relatório de testes. |
 
 **Responsabilidades e papéis:** o Scrum Guide 2020 fala em *accountabilities* (responsabilidades) e não em *roles* (papéis) porque um membro pode assumir mais do que uma responsabilidade e o que importa é o resultado pelo qual responde, não o título. No nosso grupo, o Product Owner também programa e o Scrum Master também revê código; o que não pode acontecer é ninguém responder pelo valor do produto, pelo processo ou pelo incremento. Fonte: Schwaber & Sutherland, *The Scrum Guide*, secção “Scrum Team” (2020).
+
+---
+
+## Eventos adaptados à sprint (Actividade 3)
+
+As sprints do projecto duram **4 dias reais (2 semanas simuladas)**. A tabela apresenta os cinco eventos do Scrum com o propósito, os participantes, a duração máxima indicada pelo Guia para uma sprint de um mês, a duração escolhida pelo grupo e o resultado de cada evento.
+
+| Evento | Propósito | Participantes | Duração máxima do Guia (sprint de 1 mês) | Duração escolhida pelo grupo | O que sai do evento |
+|---|---|---|---|---|---|
+| **Sprint** | Criar um incremento valioso e utilizável. | Equipa Scrum; os stakeholders participam na revisão. | 1 mês | `[preencher]` | Incremento utilizável no fim dos 4 dias. |
+| **Planeamento da Sprint** | Definir o Objectivo da Sprint e escolher as issues que vão ser feitas. | Equipa Scrum (Product Owner, Scrum Master e Developers). | Até 8 h | `[preencher]` | Objectivo da Sprint e lista da sprint no ficheiro `sprints/sprint-N.md`. |
+| **Reunião diária (Daily Scrum)** | Inspeccionar o progresso em direcção ao Objectivo da Sprint e ajustar o plano do dia. | Developers. | Até 15 min | `[preencher]` | Plano do dia e impedimentos registados no ficheiro da sprint. |
+| **Revisão da Sprint** | Inspeccionar o incremento e decidir as adaptações seguintes com o coordenador de turno. | Equipa Scrum e stakeholders. | Até 4 h | `[preencher]` | Demonstração curta, retorno do coordenador e actualização da lista do produto. |
+| **Retrospectiva da Sprint** | Analisar como correu a sprint e planear melhorias para a seguinte. | Equipa Scrum. | Até 3 h | `[preencher]` | Melhorias para a próxima sprint e revisão da secção “Desafio a vigiar” do `processo.md`. |
+
+**Justificação das durações e adaptações:** `[preencher pelo grupo: indicar as durações adoptadas para cada evento e justificar as adaptações feitas à escala de 4 dias — por exemplo, se a reunião diária é escrita, se a revisão e a retrospectiva acontecem na mesma sessão e porquê]`. Fonte: Schwaber & Sutherland, *The Scrum Guide* (2020), secção “Scrum Events”.
