@@ -33,7 +33,7 @@ Este ficheiro contém o **acordo de trabalho do grupo** para as actividades 1 a 
 
 ---
 
-## Eventos adaptados à sprint (Actividade 3)
+## (Actividade 3)
 
 As sprints do projecto duram **4 dias reais (2 semanas simuladas)**. A tabela apresenta os cinco eventos do Scrum com o propósito, os participantes, a duração máxima indicada pelo Guia para uma sprint de um mês, a duração escolhida pelo grupo e o resultado de cada evento.
 
