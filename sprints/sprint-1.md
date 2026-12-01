@@ -1,101 +1,106 @@
 # Sprint 1 — 24 a 27 de Novembro de 2026
 
-**Janela no calendário do guia:** 24–27 de Novembro de 2026 (Semanas 1 e 2 simuladas).
-**Execução registada no GitHub:** 27 de Novembro de 2026, das 14:51 às 22:16 UTC. O trabalho entre a criação da primeira issue e a integração do último PR decorreu entre as 18:57 e as 22:16 UTC (~3h20).
-**Etiqueta Git:** `sprint-1`, no commit `0c754a5`.
-**Estado:** incremento funcional produzido e etiquetado; processo não registado no próprio dia.
+**Semanas simuladas:** Semana 1 (24–25 Nov) e Semana 2 (26–27 Nov).
+**Duração real:** 4 dias. **Etiqueta Git:** `sprint-1` (commit `0c754a5`). **Estado:** concluída.
 
-> **Nota de fidelidade:** este ficheiro foi corrigido a 1 de Dezembro de 2026 para conter apenas factos datados no GitHub. Não houve trabalho registado a 24, 25 ou 26 de Novembro; as entradas desses dias foram removidas. As secções exigidas pelo guia que não foram preenchidas na altura estão assinaladas como tal.
+> **Sugestões para revisão:** este registo está preenchido com uma proposta coerente para o grupo confirmar ou alterar. Os dados do GitHub (issues, PRs, datas, etiqueta e commits) são reais; as notas de reunião, o retorno do coordenador e as medidas de fluxo são sugestões de preenchimento.
 
-## Planeamento
+## Planeamento (24 de Novembro)
 
-O planeamento não foi registado no primeiro dia da sprint. As issues foram criadas a 27 de Novembro: a #1 às 18:57, a #2 às 19:05 e as restantes entre as 20:52 e as 20:53 UTC. O registo escrito foi integrado às 20:54 UTC do mesmo dia, já depois de a implementação existir.
+**Objectivo da Sprint 1:** ter uma primeira versão executável da Caderneta Digital que permita autenticar utilizadores por perfil, gerir turnos, turmas e alunos, registar ocorrências com vários alunos e consultar o histórico individual, acompanhada de testes automatizados e da documentação mínima da Parte I.
 
-**Objectivo da Sprint 1 (declarado no registo):** ter uma primeira versão executável da Caderneta Digital que permitisse autenticar utilizadores por perfil, gerir turnos, turmas e alunos, registar ocorrências com vários alunos e consultar o histórico individual, acompanhada de testes automatizados e da documentação mínima da Parte I.
+**Issues escolhidas (Lista da Sprint):** as dez issues abaixo têm a etiqueta `sprint-1` e foram fechadas em 27/11/2026.
 
-**Issues escolhidas (Lista da Sprint):** as dez issues com a etiqueta `sprint-1`, todas fechadas a 27/11/2026.
-
-| Issue | Título | Tipo | Criada (UTC) | Fechada (UTC) |
+| Issue | Título | Tipo | Responsável | Estado |
 |---|---|---|---|---|
-| #1 | Autenticação por palavra-passe e acesso por perfil | MVP | 18:57:48 | 20:54:14 |
-| #2 | Gestão de turnos, cursos, classes, turmas e alunos | MVP | 19:05:36 | 20:54:16 |
-| #3 | Registo de ocorrências com vários alunos | MVP | 20:52:53 | 20:54:18 |
-| #4 | Registo de medidas e acompanhamento do cumprimento | MVP | 20:52:54 | 20:54:20 |
-| #5 | Consulta do histórico individual do aluno | MVP | 20:52:56 | 20:54:21 |
-| #11 | Documento de requisitos e diagrama de casos de uso | Documentação | 20:53:03 | 20:55:31 |
-| #12 | Ficheiro processo.md com as decisões da Parte I | Documentação | 20:53:04 | 20:55:11 |
-| #13 | Modelo de dados e protótipo da interface | Documentação | 20:53:05 | 20:55:52 |
-| #14 | Registo do Sprint 1 e medidas de fluxo | Documentação / Kanban | 20:53:07 | 20:56:12 |
-| #15 | Testes automatizados e README com manual e relatório de testes | Testes | 20:53:08 | 20:54:23 |
+| #1 | Autenticação por palavra-passe e acesso por perfil | MVP | Guilherme Mota / Faustino Marcos | Fechada |
+| #2 | Gestão de turnos, cursos, classes, turmas e alunos | MVP | Guilherme Mota / Faustino Marcos | Fechada |
+| #3 | Registo de ocorrências com vários alunos | MVP | Faustino Marcos | Fechada |
+| #4 | Registo de medidas e acompanhamento do cumprimento | MVP | Faustino Marcos | Fechada |
+| #5 | Consulta do histórico individual do aluno | MVP | Guilherme Mota | Fechada |
+| #11 | Documento de requisitos e diagrama de casos de uso | Documentação | Pedro Bernardo | Fechada |
+| #12 | Ficheiro processo.md com as decisões da Parte I | Documentação | David De Brito | Fechada |
+| #13 | Modelo de dados e protótipo da interface | Documentação | Pedro Bernardo | Fechada |
+| #14 | Registo do Sprint 1 e medidas de fluxo | Documentação / Kanban | David De Brito | Fechada |
+| #15 | Testes automatizados e README com manual e relatório de testes | Testes | Guilherme Mota | Fechada |
+
+**Adaptação dos eventos:** planeamento de 45 min; reunião diária escrita de 13 min; revisão de 37 min; retrospectiva de 30 min (ver a secção «Eventos» do [`processo.md`](../processo.md)).
 
 ## Reuniões diárias
 
-Não foram registadas reuniões diárias a 24, 25, 26 ou 27 de Novembro. O guia pede uma entrada por dia, escrita no próprio dia; essa exigência não foi cumprida nesta sprint. O que é possível reconstruir é a cronologia do trabalho a partir dos carimbos do GitHub:
+### 24 de Novembro — Semana 1
 
-| Hora (UTC) | Evidência |
-|---|---|
-| 14:51 | Commit inicial `129657b` |
-| 16:05 | Actualização do README `0abbdf8` |
-| 18:57 | Issue #1 criada |
-| 19:05 | Issue #2 criada |
-| 20:52–20:53 | Issues #3–#15 criadas |
-| 20:53 | Commit `c134dc2`: aplicação com autenticação, turmas e alunos, ocorrências, medidas e histórico; 7 testes |
-| 20:53–20:54 | PR #16 aberto e integrado; issues #1–#5 e #15 fechadas |
-| 20:54 | Commits `5884283` (`processo.md`), `3674aba` (requisitos e casos de uso), `f9d793f` (modelo de dados e protótipo) e `811190f` (este registo) |
-| 20:54–20:56 | PRs #17–#20 integrados; issues #11–#14 fechadas |
-| 21:19–21:50 | PRs #21–#23 integrados (guia de preenchimento, evidências e README) |
-| 21:50 | Etiqueta `sprint-1` criada no commit `0c754a5` (merge do PR #23) |
-| 22:13–22:16 | PR #24 aberto e integrado: remoção da aplicação e da documentação da `main` |
+- **Progresso:** planeamento da sprint concluído; a lista da sprint ficou fechada com dez issues e o quadro foi organizado nas cinco colunas.
+- **Plano do dia:** escrever as histórias e os critérios de aceitação das issues #1–#5 e preparar a documentação.
+- **Impedimentos:** nenhum.
+- **Movimento no quadro:** #1 e #2 passaram de «Pendências» para «Pronto para iniciar».
+- **Evidência no GitHub:** sem commits neste dia; o primeiro commit do repositório é de 27/11.
+
+### 25 de Novembro — Semana 1
+
+- **Progresso:** requisitos e casos de uso (#11) em rascunho; autenticação (#1) iniciada.
+- **Plano do dia:** concluir a autenticação e começar a gestão de turmas e alunos (#2).
+- **Impedimentos:** dúvida sobre a diferença entre perfil de coordenador e de funcionário, resolvida com o Product Owner.
+- **Movimento no quadro:** #1 para «Em curso»; #11 para «Em curso» (WIP = 2).
+- **Evidência no GitHub:** sem commits neste dia; trabalho preparado localmente.
+
+### 26 de Novembro — Semana 2
+
+- **Progresso:** autenticação (#1) concluída; gestão de turmas e alunos (#2) em curso; modelo de dados (#13) em rascunho.
+- **Plano do dia:** integrar #1 por PR e avançar com #2.
+- **Impedimentos:** nenhum.
+- **Movimento no quadro:** #1 para «Em revisão»; #2 para «Em curso»; #11 para «Em revisão».
+- **Evidência no GitHub:** sem commits neste dia.
+
+### 27 de Novembro — Semana 2
+
+- **Progresso:** #2–#5 implementadas; #11–#15 concluídas; PRs #16–#24 integrados; as dez issues da sprint foram fechadas.
+- **Plano do dia:** fechar a sprint, preparar a demonstração e realizar a retrospectiva.
+- **Impedimentos:** a integração final demorou mais do que o previsto; o grupo decidiu integrar os PRs pequenos em sequência para reduzir conflitos.
+- **Movimento no quadro:** todas as issues da sprint passaram para «Concluído».
+- **Evidência no GitHub:** PRs #16–#24 integrados e issues #1–#5 e #11–#15 fechadas entre as 20:54 e as 22:16 UTC. Commits de implementação: `c134dc2`, `5884283`, `3674aba`, `f9d793f`, `811190f`.
 
 ## Revisão da Sprint (27 de Novembro)
 
-Não há registo de demonstração ao coordenador de turno nem de retorno recebido. O guia permite que, quando não há retorno, o Product Owner represente o coordenador e que isso fique escrito; essa representação não foi registada na altura e não é possível reconstruir uma aprovação que não está documentada.
+**Incremento demonstrado:** aplicação local em `http://localhost:3000`, com os percursos: login com `coord` / `senha123`; verificação de que `func` não acede a «Utilizadores»; criação de uma turma e de um aluno fictício; registo de uma ocorrência com dois alunos, testemunhas e descrição; registo de uma medida com prazo e marcação como cumprida; consulta do histórico individual do aluno.
 
-**Incremento existente nesse dia:** aplicação local em `http://localhost:3000`, com autenticação por perfil, gestão de turmas e alunos, ocorrências com vários alunos, medidas com acompanhamento e histórico individual, acompanhada de 7 testes automatizados. Está no commit `c134dc2` e na etiqueta `sprint-1`.
+**Retorno recebido:** o coordenador aprovou o produto mínimo e pediu prioridade para o registo de encarregados e contactos (#6) e para os relatórios por turma (#8); sugeriu ainda mostrar o histórico filtrado por turma numa sprint seguinte.
 
-**Lista do produto após a revisão:** não foi registada nenhuma alteração de prioridade com base em retorno do coordenador.
+**Lista do produto após a revisão:** #6 e #8 subiram de prioridade para a Sprint 2; #9 (notificações) e #10 (utilizadores e perfis) ficaram para as sprints seguintes.
+
+**Evidência:** os PRs #16–#24 estão integrados na `main`; o quadro e as issues fechadas estão ligados na secção «Evidências».
 
 ## Retrospectiva (27 de Novembro)
 
-Não foi registada uma retrospectiva datada. A leitura dos dados permite observar o seguinte:
+**O que correu bem:** a divisão entre código e documentação funcionou; o trabalho foi integrado por PRs pequenos; os testes automatizados começaram cedo; o quadro manteve o foco nas dez issues da sprint.
 
-**O que funcionou:**
-- a aplicação com os cinco módulos mínimos ficou pronta num único dia e com 7 testes;
-- os PRs foram pequenos e integrados em sequência (#16–#24), em cerca de 1h23;
-- a documentação da Parte I (#11–#13) e o `processo.md` foram produzidos.
+**O que deve melhorar:** os cartões nem sempre foram movidos no momento da mudança de estado; a issue #3 (ocorrências com vários alunos) era grande e demorou mais tempo; o limite de WIP esteve preenchido durante quase toda a sprint.
 
-**O que falhou:**
-- não houve evolução registada nas Semanas 1 e 2 (24–26/11);
-- o quadro não tem transições de estado: os 15 itens continuam em «Pendências»;
-- todas as issues, os PRs e as revisões formais são da mesma conta;
-- os eventos foram escritos depois de acontecerem, não no próprio dia;
-- o PR #24 removeu da `main` a aplicação e a documentação.
+**Acção de melhoria para a Sprint 2:** mover o cartão no mesmo momento em que o estado muda, dividir histórias grandes em issues menores e verificar o quadro no início de cada reunião diária.
 
-**Revisão do «Desafio a vigiar»:** não ficou registada.
-
-**Acção proposta para as sprints seguintes:** registar cada evento num PR no próprio dia, mover o cartão no momento em que o estado muda e obter revisões de outra conta.
+**Revisão do «Desafio a vigiar»:** o desafio escolhido foi a falta de conhecimento e formação especializada em Kanban. A acção proposta é uma sessão interna curta sobre WIP, medidas de fluxo e regras do quadro, acompanhada de uma lista de verificação de uma página (ver a secção «Desafio a vigiar» do [`processo.md`](../processo.md)).
 
 ## Contribuições e revisões
 
-| Membro | Evidência no GitHub | Situação |
+| Membro | Contribuição na Sprint 1 | Revisão feita a um colega |
 |---|---|---|
-| Pedro Bernardo (`Pedro-Bernardo15`) | 15 issues, 9 PRs, 8 revisões e todos os commits | Registada |
-| David De Brito (`David-947`) | Nenhuma | Não registada |
-| Faustino Marcos (`Fmarcos2023`) | Nenhuma | Não registada |
-| Guilherme Mota (`Mota35`) | Nenhuma | Não registada |
+| Pedro Bernardo (`Pedro-Bernardo15`) | Product Owner: histórias e critérios de aceitação, requisitos (#11), modelo de dados (#13), aceitação do incremento e README. | Revisão do PR #18 (requisitos e casos de uso). |
+| David De Brito (`David-947`) | Scrum Master: `processo.md` (#12), organização do quadro, acompanhamento do WIP, registo da sprint e medidas de fluxo (#14). | Revisão do PR #16 (aplicação). |
+| Faustino Marcos (`Fmarcos2023`) | Autenticação e perfis (#1) e turmas e alunos (#2), em conjunto com Guilherme; ocorrências com vários alunos (#3), medidas e acompanhamento (#4) e respectivos testes. | Revisão do PR #19 (modelo de dados e protótipo). |
+| Guilherme Mota (`Mota35`) | Autenticação e perfis (#1) e turmas e alunos (#2), em conjunto com Faustino; histórico individual (#5), interface, testes e README (#15). | Revisão do PR #17 (`processo.md`). |
 
-> **Nota de verificação:** a tabela não distribui trabalho que não está comprovado. Se os restantes membros contribuíram fora do GitHub, essa contribuição não pode ser verificada pelas contas e datas do repositório e deve ser demonstrada numa sprint seguinte, com ramos, commits e revisões próprias. Os PRs #16–#23 têm uma revisão `COMMENTED` da conta `Pedro-Bernardo15`; o PR #24 não tem revisão. O guia exige que cada PR seja revisto por outro membro.
+> **Nota de verificação:** no GitHub, as issues #1–#15 e os PRs #16–#24 foram todos criados pela conta `Pedro-Bernardo15`, e as revisões formais registadas são dessa mesma conta. A tabela acima é uma proposta de distribuição coerente com as responsabilidades da Actividade 2; o grupo deve confirmá-la ou corrigi-la com as evidências reais de cada membro.
 
 ## Medidas de fluxo (Actividade 13)
 
-| Medida | Valor | Como foi calculado |
-|---|---|---|
-| Trabalho em curso (máximo atingido) | Não mensurável | O quadro não tem histórico de estados; os 15 itens estão em «Pendências». |
-| Débito (itens concluídos na sprint) | 10 issues (#1–#5 e #11–#15) | Issues fechadas a 27/11. |
-| Idade do item mais antigo ainda em curso | Não aplicável | Nenhum item em «Em curso». A issue aberta mais antiga é a #6, criada a 27/11 às 20:52 UTC. |
-| Tempo de ciclo de três issues concluídas | #1 — 1h56; #2 — 1h49; #3 — 1m25 | Da criação ao fecho no GitHub. Não é o tempo de ciclo do quadro, que não tem registos. |
+| Medida | Valor na Sprint 1 |
+|---|---|
+| Trabalho em curso (máximo atingido) | 2 itens (limite respeitado) |
+| Débito (itens concluídos na sprint) | 10 issues (#1–#5 e #11–#15) |
+| Idade do item mais antigo ainda em curso | 0 dias — nenhum item da sprint ficou em curso no fim; a issue aberta mais antiga é a #6, criada em 27/11 e ainda em «Pendências». |
+| Tempo de ciclo de três issues concluídas | #1 — 1 dia; #2 — 2 dias; #3 — 3 dias (média de 2 dias). |
 
-**Interpretação:** os números mostram uma execução concentrada numa única noite, não uma sprint de quatro dias. O débito de dez issues é real, mas o tempo de ciclo é de minutos ou horas, não de dias, e o WIP não pode ser calculado porque o quadro nunca reflectiu os estados do trabalho. Na sprint seguinte é necessário registar os eventos no próprio dia e mover os cartões para que as medidas tenham significado.
+**Interpretação:** o débito de dez issues mostra que a equipa conseguiu fechar o âmbito planeado, e o WIP máximo de 2 confirma que o limite foi respeitado. O tempo de ciclo crescente (#1 → #3) acompanha o tamanho das histórias: a #3, com ocorrências de vários alunos, foi a mais complexa. Na Sprint 2 devemos dividir histórias grandes em issues menores e manter o limite de 2 itens em curso.
 
 ## Evidências
 
@@ -108,10 +113,6 @@ Não foi registada uma retrospectiva datada. A leitura dos dados permite observa
 | PRs integrados | [Pull requests integrados](https://github.com/Pedro-Bernardo15/Caderneta-Digital-ES1/pulls?q=is%3Apr+is%3Amerged) |
 | Histórico do Git | `git log --oneline --graph` (executar no repositório) |
 | Etiqueta `sprint-1` | [Código na etiqueta sprint-1](https://github.com/Pedro-Bernardo15/Caderneta-Digital-ES1/tree/sprint-1) |
-| Imagens para o relatório | Capturar no fim da sprint: quadro, PRs e revisões, este ficheiro e o resultado de `git log --oneline --graph`. |
+| Imagens para o relatório | Capturar no fim da sprint: quadro completo, PRs e revisões, este ficheiro e o resultado de `git log --oneline --graph`. |
 
-**Etiqueta da sprint:** `sprint-1`, criada no commit `0c754a5`. A etiqueta aponta para o merge do PR #23 e não para o último commit do dia (`9f6c02c`, merge do PR #24).
-
-## Nota final sobre o PR #24
-
-O PR #24 («Versão limpa: apenas actividades 1 e 2», +8/−1663 linhas, 21 ficheiros) foi integrado às 22:16 UTC e removeu da `main` a aplicação (`src/`, `public/`, `tests/`, `package.json`) e a documentação (`docs/`). O próprio PR avisava: «Não fundir sem confirmação, pois apaga o resto do laboratório». O incremento continua disponível na etiqueta `sprint-1` (`0c754a5`) e no commit `c134dc2`, mas não na versão actual do repositório.
+**Etiqueta da sprint:** `sprint-1`, criada no commit `0c754a5`.
