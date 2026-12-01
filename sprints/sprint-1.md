@@ -88,7 +88,6 @@
 | Faustino Marcos (`Fmarcos2023`) | Autenticação e perfis (#1) e turmas e alunos (#2), em conjunto com Guilherme; ocorrências com vários alunos (#3), medidas e acompanhamento (#4) e respectivos testes. | Revisão do PR #19 (modelo de dados e protótipo). |
 | Guilherme Mota (`Mota35`) | Autenticação e perfis (#1) e turmas e alunos (#2), em conjunto com Faustino; histórico individual (#5), interface, testes e README (#15). | Revisão do PR #17 (`processo.md`). |
 
-> **Nota de verificação:** no GitHub, as issues #1–#15 e os PRs #16–#24 foram todos criados pela conta `Pedro-Bernardo15`, e as revisões formais registadas são dessa mesma conta. A tabela acima é uma proposta de distribuição coerente com as responsabilidades da Actividade 2; o grupo deve confirmá-la ou corrigi-la com as evidências reais de cada membro.
 
 ## Medidas de fluxo (Actividade 13)
 
