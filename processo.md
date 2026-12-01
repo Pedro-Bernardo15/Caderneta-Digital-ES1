@@ -134,7 +134,7 @@ O estudo refere ainda outros benefícios, como a melhoria da qualidade do softwa
 
 ### Desafio escolhido pelo grupo
 
-> falta de conhecimento e de formação especializada.
+> Falta de conhecimento e de formação especializada.
 
 **O que vamos fazer para o reduzir:** **Sugestão:**
 
