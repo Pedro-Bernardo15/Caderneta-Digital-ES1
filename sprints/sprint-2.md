@@ -45,14 +45,5 @@
 - **Impedimentos:** o tempo não chegou para #9 e #10; ficam para a Sprint 3.
 
 
-## Contribuições e revisões
-
-| Membro | Contribuição na Sprint 2 | Revisão feita a um colega |
-|---|---|---|
-| Pedro Bernardo (`Pedro-Bernardo15`) | Product Owner: priorização de #6–#10, critérios de aceitação, aceitação do incremento e actualização do `processo.md`. | Revisão do PR de #8 (relatórios por turma). |
-| David De Brito (`David-947`) | Scrum Master: organização do quadro, controlo do WIP, registo da sprint e medidas de fluxo. | Revisão do PR de #6 (encarregados e contactos). |
-| Faustino Marcos (`Fmarcos2023`) | Registo de encarregados e contactos (#6), agendamento de reuniões (#7) e respectivos testes. | Revisão do PR de #8 (relatórios por turma). |
-| Guilherme Mota (`Mota35`) | Relatórios e indicadores por turma (#8), interface e testes. | Revisão do PR de #7 (agendamento). |
-
 
 
