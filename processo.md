@@ -2,7 +2,7 @@
 
 Este ficheiro contém o **acordo de trabalho do grupo** para as actividades 1 a 6 da Parte I do Lab #02. Fontes: [Manifesto Ágil](https://agilemanifesto.org/), [The Scrum Guide 2020](https://scrumguides.org/scrum-guide.html), [The Kanban Guide](https://kanbanguides.org/) e [GitHub Docs](https://docs.github.com/).
 
-> **Nota de preenchimento:** as decisões que pertencem ao grupo estão assinaladas como **Sugestão** e podem ser alteradas directamente neste ficheiro. Os dados oficiais do Guia estão identificados com a respectiva fonte.
+
 
 ---
 
