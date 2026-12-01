@@ -136,7 +136,7 @@ O estudo refere ainda outros benefícios, como a melhoria da qualidade do softwa
 
 > Falta de conhecimento e de formação especializada.
 
-**O que vamos fazer para o reduzir:** **Sugestão:**
+**O que vamos fazer para o reduzir:** 
 
 - sessão interna de 20 minutos no primeiro dia da Sprint 3 sobre WIP, medidas de fluxo e regras do quadro;
 - lista de verificação de uma página neste `processo.md`, com os passos para mover um cartão e para respeitar o limite de WIP;
