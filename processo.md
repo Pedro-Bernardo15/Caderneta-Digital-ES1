@@ -2,7 +2,7 @@
 
 Este ficheiro contém o **acordo de trabalho do grupo** para as actividades 1 a 6 da Parte I do Lab #02. Fontes: [Manifesto Ágil](https://agilemanifesto.org/), [The Scrum Guide 2020](https://scrumguides.org/scrum-guide.html), [The Kanban Guide](https://kanbanguides.org/) e [GitHub Docs](https://docs.github.com/).
 
-> **Nota de preenchimento:** os marcadores `[preencher]` devem ser substituídos pelas decisões reais do grupo antes da entrega.
+> **Nota de preenchimento:** as decisões que pertencem ao grupo estão assinaladas como **Sugestão** e podem ser alteradas directamente neste ficheiro. Os dados oficiais do Guia estão identificados com a respectiva fonte.
 
 ---
 
@@ -55,15 +55,22 @@ O Scrum Guide 2020 associa um **compromisso** a cada artefacto: o **Product Goal
 
 ### Objectivo do Produto
 
-`[preencher: estado futuro do produto que o grupo quer atingir; deve ser concreto, verificável e servir para ordenar a lista do produto]`
+> **Sugestão:** até ao fim do projecto, disponibilizar uma caderneta digital que permita ao coordenador de turno registar e consultar ocorrências, medidas e acompanhamento dos alunos, gerir turmas e encarregados de educação e produzir relatórios por turma, com acesso por perfil, substituindo os registos em papel e reduzindo o tempo gasto em tarefas administrativas.
 
 ### Objectivo da Sprint 1
 
-`[preencher: objectivo único da Sprint 1, alinhado com o Objectivo do Produto]`
+> **Sugestão:** ter uma primeira versão executável da Caderneta Digital que permita autenticar utilizadores por perfil, gerir turnos, turmas e alunos, registar ocorrências com vários alunos e consultar o histórico individual, acompanhada de testes automatizados e da documentação mínima da Parte I.
 
 ### Definição de Pronto
 
-`[preencher: critérios que um item tem de cumprir para contar como incremento — por exemplo, código integrado na main, testes a passar, revisão de outro membro e documentação actualizada]`
+> **Sugestão:** um item só conta como concluído quando:
+>
+> - os critérios de aceitação da issue foram verificados;
+> - o código foi integrado na `main` através de um pedido de integração (PR);
+> - o PR foi revisto por outro membro da equipa;
+> - os testes automatizados passam, quando aplicável;
+> - não há erros críticos nos percursos principais;
+> - a documentação e o `README` foram actualizados.
 
 ### Porque cada artefacto tem um compromisso
 
@@ -99,13 +106,13 @@ Fonte: *The Kanban Guide* (2025.5), secção “Kanban Practices”, kanbanguide
 | **Em revisão** | Item com pedido de integração (PR) aberto, à espera da revisão de outro membro. |
 | **Concluído** | Item que cumpre a Definição de Pronto e cujo PR foi integrado. |
 
-**Limite de trabalho em curso na coluna «Em curso»:** `[preencher: número máximo de itens]`
+**Limite de trabalho em curso na coluna «Em curso»:** 2 itens.
 
-**Justificação do limite:** `[preencher: explicar porque esse número é adequado ao tamanho da equipa e ao trabalho disponível, e o que acontece quando o limite é atingido]`
+**Justificação do limite:** **Sugestão:** a equipa tem quatro membros, mas o trabalho está organizado em duas frentes principais (aplicação e documentação/testes). Um limite de 2 itens em «Em curso» obriga a terminar antes de começar, reduz a troca de contexto e deixa capacidade para revisões. Foi o limite usado na Sprint 1, em que dez issues foram concluídas com WIP máximo de 2.
 
-**Como o limite é controlado:** `[preencher: quem verifica, em que momento (por exemplo, no início de cada reunião diária) e que acção é tomada quando há itens a mais]`
+**Como o limite é controlado:** **Sugestão:** o Scrum Master verifica o quadro no início de cada reunião diária. Se já houver 2 itens em «Em curso», nenhum item novo é puxado e os restantes ficam em «Pronto para iniciar». Uma excepção só é aceite para um bloqueio crítico e fica registada na daily.
 
-**Imagem do quadro:** `[preencher: imagem do quadro com as colunas e os cartões, para o relatório]`
+**Imagem do quadro:** a imagem está disponível na vista «Backlog» do projecto e deve ser capturada no fim de cada sprint para o relatório.
 
 ---
 
@@ -127,11 +134,16 @@ O estudo refere ainda outros benefícios, como a melhoria da qualidade do softwa
 
 ### Desafio escolhido pelo grupo
 
-`[preencher: escolher um dos desafios acima ou outro relatado no artigo]`
+> **Sugestão:** falta de conhecimento e de formação especializada.
 
-**O que vamos fazer para o reduzir:** `[preencher: acções concretas, responsável e momento de verificação]`
+**O que vamos fazer para o reduzir:** **Sugestão:**
 
-**Como vamos verificar na retrospectiva:** `[preencher: sinal observável ou medida de fluxo que mostra se o desafio está a diminuir]`
+- sessão interna de 20 minutos no primeiro dia da Sprint 3 sobre WIP, medidas de fluxo e regras do quadro;
+- lista de verificação de uma página neste `processo.md`, com os passos para mover um cartão e para respeitar o limite de WIP;
+- o Scrum Master acompanha o primeiro movimento de cartão de cada membro e esclarece dúvidas no momento;
+- revisão do desafio em todas as retrospectivas.
+
+**Como vamos verificar na retrospectiva:** **Sugestão:** verificar se o WIP máximo ficou em 2 ou menos, se os cartões foram movidos no próprio dia e se algum item ficou parado sem justificação. No fim da Sprint 3, cada membro responde a duas perguntas: «o que é o WIP?» e «quando move o cartão?».
 
 > Esta secção deve ser revista em todas as retrospectivas, como pede o guia do laboratório.
 
