@@ -59,7 +59,7 @@ O Scrum Guide 2020 associa um **compromisso** a cada artefacto: o **Product Goal
 
 ### Objectivo da Sprint 1
 
-> Ter uma primeira versão executável da Caderneta Digital que permita autenticar utilizadores por perfil, gerir turnos, turmas e alunos, registar ocorrências com vários alunos e consultar o histórico individual, acompanhada de testes automatizados e da documentação mínima da Parte I.
+> Ter uma noção daquilo que posteriormente será feito da Caderneta Digital que permita autenticar utilizadores por perfil, gerir turnos, turmas e alunos, registar ocorrências com vários alunos e consultar o histórico individual, acompanhada de testes automatizados e da documentação mínima da Parte I.
 
 ### Definição de Pronto
 
