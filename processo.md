@@ -1,6 +1,6 @@
 # Processo de trabalho da equipa — Caderneta Digital do Coordenador de Turno
 
-Este ficheiro contém o **acordo de trabalho do grupo** para as actividades 1 a 3 da Parte I do Lab #02. Fontes: [Manifesto Ágil](https://agilemanifesto.org/) e [The Scrum Guide 2020](https://scrumguides.org/scrum-guide.html).
+Este ficheiro contém o **acordo de trabalho do grupo** para as actividades 1 a 6 da Parte I do Lab #02. Fontes: [Manifesto Ágil](https://agilemanifesto.org/), [The Scrum Guide 2020](https://scrumguides.org/scrum-guide.html), [The Kanban Guide](https://kanbanguides.org/) e [GitHub Docs](https://docs.github.com/).
 
 > **Nota de preenchimento:** os marcadores `[preencher]` devem ser substituídos pelas decisões reais do grupo antes da entrega.
 
@@ -46,3 +46,93 @@ As sprints do projecto duram **4 dias reais (2 semanas simuladas)**. A tabela ap
 | **Retrospectiva da Sprint** | Analisar como correu a sprint e planear melhorias para a seguinte. | Equipa Scrum. | Até 3 h | `30 min` | Melhorias para a próxima sprint e revisão da secção “Desafio a vigiar” do `processo.md`. |
 
 **Justificação das durações e adaptações:** `Como cada sprint dura apenas 4 dias reais, adaptámos os eventos sem lhes retirar o propósito. O planeamento foi reduzido a 45 minutos, suficientes para definir o Objectivo da Sprint e escolher as issues. A reunião diária passou a ser escrita, com três linhas escritas por um membro qualquer do grupo após a decisão do grupo no ficheiro da sprint, registadas no próprio dia; assim todos conseguem acompanhar o progresso e os impedimentos sem interromper o trabalho. A revisão e a retrospectiva foram marcadas na mesma sessão de uma hora e 7 minutos: primeiro a demonstração de 7 minutos e o retorno do coordenador, depois as melhorias para a sprint seguinte.` Fonte: Schwaber & Sutherland, *The Scrum Guide* (2020), secção “Scrum Events”.
+
+---
+
+## Objectivo do Produto e Definição de Pronto (Actividade 4)
+
+O Scrum Guide 2020 associa um **compromisso** a cada artefacto: o **Product Goal** é o compromisso do Product Backlog, o **Sprint Goal** é o compromisso do Sprint Backlog e a **Definition of Done** é o compromisso do Increment. Os compromissos existem para tornar o trabalho transparente e permitir decisões empíricas: sem eles, o grupo não sabe para onde vai o produto, o que está a tentar alcançar na sprint, nem quando um item está realmente terminado.
+
+### Objectivo do Produto
+
+`[preencher: estado futuro do produto que o grupo quer atingir; deve ser concreto, verificável e servir para ordenar a lista do produto]`
+
+### Objectivo da Sprint 1
+
+`[preencher: objectivo único da Sprint 1, alinhado com o Objectivo do Produto]`
+
+### Definição de Pronto
+
+`[preencher: critérios que um item tem de cumprir para contar como incremento — por exemplo, código integrado na main, testes a passar, revisão de outro membro e documentação actualizada]`
+
+### Porque cada artefacto tem um compromisso
+
+| Artefacto | Compromisso | Para que serve |
+|---|---|---|
+| **Product Backlog** | **Product Goal** | Dá um objectivo de longo prazo ao produto e permite ordenar os itens por valor, em vez de os escolher ao acaso. |
+| **Sprint Backlog** | **Sprint Goal** | Dá um foco único à sprint e permite à equipa ajustar as tarefas sem perder o objectivo. |
+| **Increment** | **Definition of Done** | Garante que “concluído” significa a mesma coisa para todos e que o incremento tem a qualidade exigida. |
+
+**O que acontece a um item que não cumpre a Definição de Pronto:** segundo o Guia, um item que não cumpre a Definição de Pronto no fim da sprint **não faz parte do incremento**: não pode ser libertado nem apresentado na Revisão da Sprint. Em vez disso, **volta para o Product Backlog** para ser reconsiderado. O grupo não deve baixar a Definição de Pronto para o item “passar”; deve registar o que falta e replaneá-lo. Fonte: Schwaber & Sutherland, *The Scrum Guide* (2020), secção “Scrum Artifacts”.
+
+---
+
+## Regras do quadro (Actividade 5)
+
+### As três práticas do Kanban no nosso quadro
+
+| Prática | O que significa | Como aparece no quadro do GitHub Projects |
+|---|---|---|
+| **Definir e visualizar o fluxo** | Tornar explícito o caminho que um item percorre, com estados e políticas claras. | As colunas **Pendências → Pronto para iniciar → Em curso → Em revisão → Concluído**; cada cartão é uma issue; os campos `Status` e `Iteration` mostram o estado e a sprint. |
+| **Gerir activamente os itens** | Controlar o trabalho em curso, desbloquear itens e evitar que envelheçam sem necessidade. | Mover o cartão no momento em que o estado muda; respeitar o limite de WIP; identificar impedimentos na reunião diária; actualizar prioridades na lista do produto. |
+| **Melhorar o fluxo** | Estudar o sistema e ajustar o processo para melhorar eficácia, eficiência e previsibilidade. | Medir WIP, débito, idade do item mais antigo e tempo de ciclo; revisar esses valores na retrospectiva e ajustar colunas, políticas ou limite de WIP. |
+
+Fonte: *The Kanban Guide* (2025.5), secção “Kanban Practices”, kanbanguides.org. A configuração das colunas e dos campos segue o GitHub Docs, “Customizing the board layout”.
+
+### Fluxo do grupo: colunas e significado
+
+| Coluna | O que significa um item estar aqui |
+|---|---|
+| **Pendências** | Item da lista do produto que ainda não foi preparado ou priorizado para entrar na sprint. |
+| **Pronto para iniciar** | Item com critérios de aceitação e responsável definidos, que pode ser puxado para trabalho. |
+| **Em curso** | Item a ser implementado; conta para o trabalho em curso (WIP). |
+| **Em revisão** | Item com pedido de integração (PR) aberto, à espera da revisão de outro membro. |
+| **Concluído** | Item que cumpre a Definição de Pronto e cujo PR foi integrado. |
+
+**Limite de trabalho em curso na coluna «Em curso»:** `[preencher: número máximo de itens]`
+
+**Justificação do limite:** `[preencher: explicar porque esse número é adequado ao tamanho da equipa e ao trabalho disponível, e o que acontece quando o limite é atingido]`
+
+**Como o limite é controlado:** `[preencher: quem verifica, em que momento (por exemplo, no início de cada reunião diária) e que acção é tomada quando há itens a mais]`
+
+**Imagem do quadro:** `[preencher: imagem do quadro com as colunas e os cartões, para o relatório]`
+
+---
+
+## Desafio a vigiar (Actividade 6)
+
+O artigo de Ahmad, Markkula e Oivo (2013) é uma revisão sistemática da literatura sobre Kanban no desenvolvimento de software. Os autores analisaram 492 artigos e identificaram 19 estudos primários relevantes, a partir dos quais recolheram os benefícios e os desafios relatados.
+
+### Dois benefícios relatados no estudo
+
+1. **Melhoria do tempo de entrega (*lead time*):** as equipas relataram que o Kanban ajudou a entregar software mais depressa.
+2. **Melhoria da comunicação e coordenação:** o quadro tornou o trabalho e as prioridades visíveis para todos, o que melhorou a comunicação dentro da equipa e a coordenação das tarefas.
+
+O estudo refere ainda outros benefícios, como a melhoria da qualidade do software, o aumento da consistência das entregas e a diminuição dos defeitos reportados pelos clientes.
+
+### Dois desafios relatados no estudo
+
+1. **Falta de conhecimento e de formação especializada:** as equipas tiveram dificuldade em compreender e aplicar os princípios e as práticas do Kanban sem formação adequada.
+2. **Questões organizacionais:** o estudo identificou dificuldades organizacionais na adopção do Kanban — problemas ligados à estrutura e ao funcionamento da organização que vão além da ferramenta.
+
+### Desafio escolhido pelo grupo
+
+`[preencher: escolher um dos desafios acima ou outro relatado no artigo]`
+
+**O que vamos fazer para o reduzir:** `[preencher: acções concretas, responsável e momento de verificação]`
+
+**Como vamos verificar na retrospectiva:** `[preencher: sinal observável ou medida de fluxo que mostra se o desafio está a diminuir]`
+
+> Esta secção deve ser revista em todas as retrospectivas, como pede o guia do laboratório.
+
+Fonte: AHMAD, M. O.; MARKKULA, J.; OIVO, M. “Kanban in software development: A systematic literature review”. In: *39th Euromicro Conference on Software Engineering and Advanced Applications (SEAA)*, 2013, pp. 9–16. DOI: 10.1109/SEAA.2013.28.
