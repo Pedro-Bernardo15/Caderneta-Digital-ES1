@@ -25,7 +25,7 @@ Este ficheiro contém o **acordo de trabalho do grupo** para as actividades 1 a 
 |---|---|---|
 | Pedro Bernardo (`Pedro-Bernardo15`) | Product Owner (e membro da equipa de desenvolvimento) | Representar o coordenador de turno, ordenar a lista do produto, escrever as histórias e critérios de aceitação, aceitar ou rejeitar incrementos na revisão. |
 | David De Brito (`David-947)` | Scrum Master | Garantir que os eventos acontecem e são registados no próprio dia, ajudar a remover impedimentos, acompanhar as medidas de fluxo e o limite de WIP. |
-| Guilherme Mota (`Mota35`) | Developer | Implementar autenticação e perfis, gestão de turmas e alunos, e respectivos testes. |
+| Guilherme Mota/ Faustino Marcos | Developer | Implementar autenticação e perfis, gestão de turmas e alunos, e respectivos testes. |
 | Faustino Marcos (`Fmarcos2023`) | Developer | Implementar registo de ocorrências (vários alunos), medidas e acompanhamento, e respectivos testes. |
 | Guilherme Mota (`Mota35`) | Developer | Implementar histórico do aluno, interface responsiva/acessível e relatório de testes. |
 
