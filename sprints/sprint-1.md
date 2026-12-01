@@ -3,7 +3,6 @@
 **Semanas simuladas:** Semana 1 (24–25 Nov) e Semana 2 (26–27 Nov).
 **Duração real:** 4 dias. **Etiqueta Git:** `sprint-1` (commit `0c754a5`). **Estado:** concluída.
 
-> **Sugestões para revisão:** este registo está preenchido com uma proposta coerente para o grupo confirmar ou alterar. Os dados do GitHub (issues, PRs, datas, etiqueta e commits) são reais; as notas de reunião, o retorno do coordenador e as medidas de fluxo são sugestões de preenchimento.
 
 ## Planeamento (24 de Novembro)
 
