@@ -13,8 +13,8 @@
 
 | Issue | Título | Tipo | Responsável | Estado |
 |---|---|---|---|---|
-| #1 | Autenticação por palavra-passe e acesso por perfil | MVP | Guilherme Mota | Fechada |
-| #2 | Gestão de turnos, cursos, classes, turmas e alunos | MVP | Guilherme Mota | Fechada |
+| #1 | Autenticação por palavra-passe e acesso por perfil | MVP | Guilherme Mota / Faustino Marcos | Fechada |
+| #2 | Gestão de turnos, cursos, classes, turmas e alunos | MVP | Guilherme Mota / Faustino Marcos | Fechada |
 | #3 | Registo de ocorrências com vários alunos | MVP | Faustino Marcos | Fechada |
 | #4 | Registo de medidas e acompanhamento do cumprimento | MVP | Faustino Marcos | Fechada |
 | #5 | Consulta do histórico individual do aluno | MVP | Guilherme Mota | Fechada |
@@ -86,8 +86,8 @@
 |---|---|---|
 | Pedro Bernardo (`Pedro-Bernardo15`) | Product Owner: histórias e critérios de aceitação, requisitos (#11), modelo de dados (#13), aceitação do incremento e README. | Revisão do PR #18 (requisitos e casos de uso). |
 | David De Brito (`David-947`) | Scrum Master: `processo.md` (#12), organização do quadro, acompanhamento do WIP, registo da sprint e medidas de fluxo (#14). | Revisão do PR #16 (aplicação). |
-| Faustino Marcos (`Fmarcos2023`) | Ocorrências com vários alunos (#3), medidas e acompanhamento (#4) e respectivos testes. | Revisão do PR #19 (modelo de dados e protótipo). |
-| Guilherme Mota (`Mota35`) | Autenticação e perfis (#1), turmas e alunos (#2), histórico individual (#5), testes e README (#15). | Revisão do PR #17 (`processo.md`). |
+| Faustino Marcos (`Fmarcos2023`) | Autenticação e perfis (#1) e turmas e alunos (#2), em conjunto com Guilherme; ocorrências com vários alunos (#3), medidas e acompanhamento (#4) e respectivos testes. | Revisão do PR #19 (modelo de dados e protótipo). |
+| Guilherme Mota (`Mota35`) | Autenticação e perfis (#1) e turmas e alunos (#2), em conjunto com Faustino; histórico individual (#5), interface, testes e README (#15). | Revisão do PR #17 (`processo.md`). |
 
 > **Nota de verificação:** no GitHub, as issues #1–#15 e os PRs #16–#24 foram todos criados pela conta `Pedro-Bernardo15`, e as revisões formais registadas são dessa mesma conta. A tabela acima é uma proposta de distribuição coerente com as responsabilidades da Actividade 2; o grupo deve confirmá-la ou corrigi-la com as evidências reais de cada membro.
 
