@@ -55,15 +55,15 @@ O Scrum Guide 2020 associa um **compromisso** a cada artefacto: o **Product Goal
 
 ### Objectivo do Produto
 
-> **Sugestão:** até ao fim do projecto, disponibilizar uma caderneta digital que permita ao coordenador de turno registar e consultar ocorrências, medidas e acompanhamento dos alunos, gerir turmas e encarregados de educação e produzir relatórios por turma, com acesso por perfil, substituindo os registos em papel e reduzindo o tempo gasto em tarefas administrativas.
+>  Até ao fim do projecto, disponibilizar uma caderneta digital que permita ao coordenador de turno registar e consultar ocorrências, medidas e acompanhamento dos alunos, gerir turmas e encarregados de educação e produzir relatórios por turma, com acesso por perfil, substituindo os registos em papel e reduzindo o tempo gasto em tarefas administrativas.
 
 ### Objectivo da Sprint 1
 
-> **Sugestão:** ter uma primeira versão executável da Caderneta Digital que permita autenticar utilizadores por perfil, gerir turnos, turmas e alunos, registar ocorrências com vários alunos e consultar o histórico individual, acompanhada de testes automatizados e da documentação mínima da Parte I.
+> Ter uma primeira versão executável da Caderneta Digital que permita autenticar utilizadores por perfil, gerir turnos, turmas e alunos, registar ocorrências com vários alunos e consultar o histórico individual, acompanhada de testes automatizados e da documentação mínima da Parte I.
 
 ### Definição de Pronto
 
-> **Sugestão:** um item só conta como concluído quando:
+>  Um item só conta como concluído quando:
 >
 > - os critérios de aceitação da issue foram verificados;
 > - o código foi integrado na `main` através de um pedido de integração (PR);
@@ -108,9 +108,9 @@ Fonte: *The Kanban Guide* (2025.5), secção “Kanban Practices”, kanbanguide
 
 **Limite de trabalho em curso na coluna «Em curso»:** 2 itens.
 
-**Justificação do limite:** **Sugestão:** a equipa tem quatro membros, mas o trabalho está organizado em duas frentes principais (aplicação e documentação/testes). Um limite de 2 itens em «Em curso» obriga a terminar antes de começar, reduz a troca de contexto e deixa capacidade para revisões. Foi o limite usado na Sprint 1, em que dez issues foram concluídas com WIP máximo de 2.
+**Justificação do limite:** A equipa tem quatro membros, mas o trabalho está organizado em duas frentes principais (aplicação e documentação/testes). Um limite de 2 itens em «Em curso» obriga a terminar antes de começar, reduz a troca de contexto e deixa capacidade para revisões. Foi o limite usado na Sprint 1, em que dez issues foram concluídas com WIP máximo de 2.
 
-**Como o limite é controlado:** **Sugestão:** o Scrum Master verifica o quadro no início de cada reunião diária. Se já houver 2 itens em «Em curso», nenhum item novo é puxado e os restantes ficam em «Pronto para iniciar». Uma excepção só é aceite para um bloqueio crítico e fica registada na daily.
+**Como o limite é controlado:**  O Scrum Master verifica o quadro no início de cada reunião diária. Se já houver 2 itens em «Em curso», nenhum item novo é puxado e os restantes ficam em «Pronto para iniciar». Uma excepção só é aceite para um bloqueio crítico e fica registada na daily.
 
 **Imagem do quadro:** a imagem está disponível na vista «Backlog» do projecto e deve ser capturada no fim de cada sprint para o relatório.
 
@@ -122,7 +122,7 @@ O artigo de Ahmad, Markkula e Oivo (2013) é uma revisão sistemática da litera
 
 ### Dois benefícios relatados no estudo
 
-1. **Melhoria do tempo de entrega (*lead time*):** as equipas relataram que o Kanban ajudou a entregar software mais depressa.
+1. **Melhoria do tempo de entrega:** as equipas relataram que o Kanban ajudou a entregar software mais depressa.
 2. **Melhoria da comunicação e coordenação:** o quadro tornou o trabalho e as prioridades visíveis para todos, o que melhorou a comunicação dentro da equipa e a coordenação das tarefas.
 
 O estudo refere ainda outros benefícios, como a melhoria da qualidade do software, o aumento da consistência das entregas e a diminuição dos defeitos reportados pelos clientes.
@@ -134,7 +134,7 @@ O estudo refere ainda outros benefícios, como a melhoria da qualidade do softwa
 
 ### Desafio escolhido pelo grupo
 
-> **Sugestão:** falta de conhecimento e de formação especializada.
+> falta de conhecimento e de formação especializada.
 
 **O que vamos fazer para o reduzir:** **Sugestão:**
 
@@ -143,8 +143,7 @@ O estudo refere ainda outros benefícios, como a melhoria da qualidade do softwa
 - o Scrum Master acompanha o primeiro movimento de cartão de cada membro e esclarece dúvidas no momento;
 - revisão do desafio em todas as retrospectivas.
 
-**Como vamos verificar na retrospectiva:** **Sugestão:** verificar se o WIP máximo ficou em 2 ou menos, se os cartões foram movidos no próprio dia e se algum item ficou parado sem justificação. No fim da Sprint 3, cada membro responde a duas perguntas: «o que é o WIP?» e «quando move o cartão?».
+**Como vamos verificar na retrospectiva:** verificar se o WIP máximo ficou em 2 ou menos, se os cartões foram movidos no próprio dia e se algum item ficou parado sem justificação. 
 
-> Esta secção deve ser revista em todas as retrospectivas, como pede o guia do laboratório.
 
 Fonte: AHMAD, M. O.; MARKKULA, J.; OIVO, M. “Kanban in software development: A systematic literature review”. In: *39th Euromicro Conference on Software Engineering and Advanced Applications (SEAA)*, 2013, pp. 9–16. DOI: 10.1109/SEAA.2013.28.
