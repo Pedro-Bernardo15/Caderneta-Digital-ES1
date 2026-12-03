@@ -1,6 +1,6 @@
 # Processo de trabalho da equipa — Caderneta Digital do Coordenador de Turno
 
-Este ficheiro contém o **acordo de trabalho do grupo** para as actividades 1 a 6 da Parte I do Lab #02. Fontes: [Manifesto Ágil](https://agilemanifesto.org/), [The Scrum Guide 2020](https://scrumguides.org/scrum-guide.html), [The Kanban Guide](https://kanbanguides.org/) e [GitHub Docs](https://docs.github.com/).
+Este ficheiro contém o **acordo de trabalho do grupo** para as actividades 1 a 8 do Lab #02. Fontes: [Manifesto Ágil](https://agilemanifesto.org/), [The Scrum Guide 2020](https://scrumguides.org/scrum-guide.html), [The Kanban Guide](https://kanbanguides.org/) e [GitHub Docs](https://docs.github.com/).
 
 
 
@@ -147,3 +147,95 @@ O estudo refere ainda outros benefícios, como a melhoria da qualidade do softwa
 
 
 Fonte: AHMAD, M. O.; MARKKULA, J.; OIVO, M. “Kanban in software development: A systematic literature review”. In: *39th Euromicro Conference on Software Engineering and Advanced Applications (SEAA)*, 2013, pp. 9–16. DOI: 10.1109/SEAA.2013.28.
+
+---
+
+## Como combinamos o Scrum e o Kanban (Actividade 7)
+
+O Scrum e o Kanban não são alternativas: resolvem problemas diferentes. O Scrum dá **cadência** — sprints, eventos, um objectivo por ciclo e uma Definição de Pronto. O Kanban dá **visibilidade e controlo do fluxo** — colunas, limite de trabalho em curso e medidas. A tabela compara os dois nos quatro critérios pedidos e indica a decisão do grupo.
+
+| Critério | Scrum | Kanban | O que fazemos na Caderneta |
+|---|---|---|---|
+| **Ritmo das entregas** | Trabalho em Sprints de duração fixa; o incremento é apresentado no fim de cada sprint. | Fluxo contínuo, sem iterações obrigatórias; cada item é entregue quando fica pronto. | A sprint de **4 dias reais** (2 semanas simuladas) é a cadência de planeamento, revisão e retrospectiva; dentro dela o trabalho flui pelas colunas e um item é entregue assim que cumpre a Definição de Pronto. |
+| **Responsabilidades** | Define três responsabilidades: Product Owner, Scrum Master e Developers. | Não prescreve responsabilidades; cada equipa decide quem faz o quê. | Mantêm-se as responsabilidades do Scrum (ver Actividade 2). O Scrum Master acumula a função de olhar para o fluxo: verifica o WIP, os itens parados e as medidas antes de cada daily. |
+| **Mudanças a meio do ciclo** | A sprint protege o foco: mudanças que ponham em causa o Objectivo da Sprint são negociadas com o Product Owner e, em regra, entram na sprint seguinte. | Mudanças são esperadas e entram quando há capacidade; o limite de WIP é que controla a entrada. | Pedidos novos vão para a **lista do produto** e são ordenados pelo Product Owner. Só entram na sprint a decorrer se o Product Owner aceitar retirar um item de dimensão equivalente, e a troca fica registada na daily e no ficheiro da sprint. |
+| **Medidas usadas** | Não prescreve medidas; a equipa acompanha o progresso para o Objectivo da Sprint. | Quatro medidas de fluxo: WIP, débito (*throughput*), tempo de ciclo e idade do item. | Usamos as quatro medidas da Actividade 13, calculadas a partir das datas e dos estados do quadro. Servem para decidir, não para preencher relatórios. |
+
+### O que vem de cada um
+
+**Do Scrum vem a estrutura:** a sprint de duração fixa, os cinco eventos, o Objectivo do Produto e o Objectivo da Sprint, a Definição de Pronto e as três responsabilidades. É esta estrutura que permite dizer, no fim de cada ciclo, se o grupo cumpriu o que prometeu e apresentar um incremento ao coordenador de turno.
+
+**Do Kanban vem a gestão do trabalho dentro do ciclo:** as cinco colunas do quadro, a política explícita de cada coluna, o limite de **2 itens em «Em curso»** e as medidas de fluxo. Sem o Kanban, o grupo teria sprints mas não veria onde o trabalho está parado; sem o Scrum, teria um quadro mas nenhum momento marcado para decidir prioridades e aceitar o incremento.
+
+**Como as medidas apoiam os eventos:**
+
+| Evento do Scrum | Medida de fluxo | Como é usada |
+|---|---|---|
+| **Reunião diária** | WIP e idade dos itens em curso | Se o WIP estiver no limite, não se puxa trabalho novo; se um item estiver parado há mais de um dia, é tratado como impedimento e fica registado na daily. |
+| **Revisão da Sprint** | Débito e tempo de ciclo | Mostra ao coordenador quantos itens ficaram prontos e quanto tempo demorou cada um, em vez de apresentar apenas uma impressão sobre o trabalho feito. |
+| **Retrospectiva** | WIP máximo, tempo de ciclo e idade do item mais antigo | Permite comparar o previsto com o realizado, identificar a coluna que trava o fluxo e escolher **uma** melhoria concreta para a sprint seguinte. |
+| **Planeamento da Sprint** | Débito das sprints anteriores | Ajuda a escolher uma quantidade de trabalho compatível com a capacidade real, em vez de repetir a lista inteira. |
+
+Fonte: *The Kanban Guide for Scrum Teams* (Scrum.org) e *The Kanban Guide* (2025.5), secções “Kanban Practices” e “Flow Metrics”, kanbanguides.org; Schwaber & Sutherland, *The Scrum Guide* (2020), secção “Scrum Events”.
+
+### Ferramentas
+
+| Ferramenta | Para quê | Porquê esta e não outra | Onde se vê |
+|---|---|---|---|
+| **GitHub Projects** | Quadro com as cinco colunas, duas vistas, campo `Iteration` e limites de WIP. | Está integrado nas issues e nos PRs do mesmo repositório, é gratuito para repositórios públicos e guarda o histórico que o laboratório pede como evidência. | [Quadro do projecto](https://github.com/users/Pedro-Bernardo15/projects/3) |
+| **Git e GitHub** | Ramos, pedidos de integração, revisões, etiquetas e histórico. | Permite revisão antes da integração e deixa registado quem fez o quê e quando; é a ferramenta exigida pelo enunciado. | PRs #16–#24 e etiqueta `sprint-1` |
+| **Node.js 18 com `node:http`** | Servidor da aplicação. | O Node 18 já traz o servidor HTTP e o executor de testes; não foi preciso instalar dependências nem configurar um *framework*. | `package.json`, `src/server.js` |
+| **Ficheiro JSON** | Guardar utilizadores, turmas, alunos, ocorrências e medidas. | Para um protótipo com dados fictícios é suficiente e dispensa instalar e administrar uma base de dados. | `src/db.js` |
+| **`node:test`** | Sete testes automatizados dos percursos principais. | Vem incluído no Node 18, corre com `npm test` e não acrescenta dependências ao projecto. | `tests/app.test.js` |
+| **HTML, CSS e JavaScript** | Interface do coordenador, do funcionário e da direcção. | Não exige *build* nem ferramentas de front-end; qualquer membro consegue abrir e alterar. | `public/` |
+| **WhatsApp** | Marcar as reuniões diárias e enviar a demonstração curta ao coordenador de turno. | É o canal que o coordenador já usa; a demonstração em vídeo de 1–2 minutos chega sem marcar uma reunião presencial. | Uso do grupo; não gera ficheiro no repositório |
+| **Vercel (opcional)** | Publicar a aplicação, se o grupo decidir fazê-lo. | Publicação gratuita a partir do repositório; não é necessária para avaliar o projecto localmente, por isso ficou como opção e não como dependência. | Indicado no `README` como “—” enquanto não for usada |
+
+**Critério de escolha:** preferimos ferramentas que já estão no fluxo de trabalho do grupo e que não acrescentam custo de instalação. O GitHub Projects substitui um quadro separado porque as issues e os PRs vivem no mesmo sítio; o Node sem dependências e o ficheiro JSON mantêm o protótipo reproduzível em qualquer computador com Node 18.
+
+---
+
+## Regras de uso da IA (Actividade 8)
+
+### Experiência realizada
+
+| Campo | Registo |
+|---|---|
+| **Ferramenta** | Big Pickle (OpenCode), modelo de linguagem usado através do terminal do projecto |
+| **Data** | 3 de Dezembro de 2026 |
+| **Pergunta feita** | «Quais são os papéis do Scrum e os seus eventos?» |
+| **Finalidade** | Comparar a resposta com o Scrum Guide 2020 e retirar uma regra de verificação para o grupo |
+
+**Resposta obtida (síntese fiel, organizada por tópicos):**
+
+- o Scrum tem três papéis: **Product Owner**, **Scrum Master** e **Developers**;
+- os eventos são a **Sprint**, o **Planeamento da Sprint**, a **Reunião Diária**, a **Revisão da Sprint** e a **Retrospectiva**;
+- as sprints duram normalmente **entre 2 e 4 semanas**;
+- o Product Owner gere o Product Backlog e o Scrum Master facilita os eventos e remove impedimentos;
+- os artefactos são o **Product Backlog**, o **Sprint Backlog** e o **Incremento**, e a Definition of Done serve para saber quando um item está concluído.
+
+### Análise face ao Scrum Guide 2020
+
+| Afirmação da resposta | O que diz o Guia | Secção do Guia |
+|---|---|---|
+| «Três papéis do Scrum» | O Guia de 2020 substituiu a linguagem de *roles* pela de **accountabilities** e apresenta uma única Scrum Team com três responsabilidades, sem subequipas. | “Scrum Team” |
+| «As sprints duram normalmente entre 2 e 4 semanas» | A sprint tem **duração fixa de um mês ou menos**. O Guia não impõe um mínimo de duas semanas nem apresenta 2–4 semanas como regra; essa formulação aparece em resumos e materiais introdutórios, não no Guia. | “The Sprint” |
+| Lista os artefactos sem os **compromissos** | Cada artefacto tem um compromisso: **Product Goal** (Product Backlog), **Sprint Goal** (Sprint Backlog) e **Definition of Done** (Incremento). A resposta omite o Product Goal. | “Scrum Artifacts” |
+| Apresenta a Sprint como mais um evento da lista | A Sprint é o **contentor dos restantes eventos**: planeamento, daily, revisão e retrospectiva acontecem dentro dela. | “Scrum Events” |
+
+**Conclusão da experiência:** a resposta é um resumo aceitável para quem nunca ouviu falar de Scrum, mas contém um termo desactualizado («papéis»), uma regra de duração que o Guia não estabelece, uma omissão (o Product Goal) e uma imprecisão (a Sprint apresentada como evento isolado, quando é o contentor dos restantes). Não pode ser usada como fonte: serve, no máximo, para levantar hipóteses que depois se confirmam no Guia.
+
+### Regras de uso da IA
+
+Estas regras aplicam-se a texto, código e configuração produzidos com apoio de IA em qualquer parte do projecto.
+
+1. **A IA não é fonte.** Toda a afirmação sobre Scrum, Kanban, Git ou GitHub é confirmada numa fonte oficial (Scrum Guide 2020, The Kanban Guide, GitHub Docs) e a secção é citada no texto. Quando a resposta da IA divergir da fonte, prevalece a fonte e a divergência é registada.
+2. **Registo obrigatório.** Cada uso relevante fica registado com ferramenta, data, pergunta ou pedido, finalidade e o que foi aproveitado, tal como na tabela acima. É este registo que permite ao relatório mostrar o que foi verificado.
+3. **Código compreendido, não apenas colado.** Nenhum membro integra código que não saiba explicar. O código é lido, executado localmente e coberto pelos testes; `npm test` tem de passar antes de abrir o PR.
+4. **Nenhuma acção no GitHub em nome de outra pessoa.** Issues, ramos, commits, PRs e revisões são feitos pelas contas dos membros. A IA pode sugerir o texto, mas não assina, não aprova e não integra.
+5. **Dados pessoais ficam fora.** Não se colam dados reais de alunos, encarregados de educação ou funcionários em ferramentas externas. Nos pedidos usam-se apenas os dados fictícios do projecto, em cumprimento da Lei n.º 22/11.
+6. **Texto reescrito pelo grupo.** A documentação é revista e adaptada à voz e às decisões do grupo; não se aceitam parágrafos que ninguém consiga defender numa apresentação.
+7. **Verificação cruzada.** Cada membro que usa IA mostra o resultado a outro membro antes de o integrar; no caso do código, a revisão do PR é o momento dessa verificação.
+8. **Responsabilidade final humana.** O grupo responde pelo produto, pelo processo e pelo incremento. A IA é uma ferramenta de apoio, como o Git ou o quadro, e não um membro da equipa.
+
+**Usos permitidos e úteis:** gerar exemplos de testes, explicar mensagens de erro, sugerir estruturas de tabelas, rever ortografia e produzir primeiras versões de texto que depois são corrigidas. **Usos proibidos:** inventar resultados, fabricar dados ou referências, gerar registos de sprint que não correspondam ao que aconteceu e alterar o repositório sem revisão humana.

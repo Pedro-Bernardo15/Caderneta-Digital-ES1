@@ -6,8 +6,10 @@ Projecto integrador de **Engenharia de Software I — Lab #02 (Métodos ágeis c
 - **Turma:** M3
 - **Membros:** `Pedro Bernardo, David De Brito, Faustino Marcos, Guilherme Mota`
 - **Repositório:** `https://github.com/Pedro-Bernardo15/Caderneta-Digital-ES1.git`
+- **Quadro Kanban (GitHub Projects):** [Caderneta Digital — Grupo S/N](https://github.com/users/Pedro-Bernardo15/projects/3)
+- **Aplicação publicada:** — (a versão executável da Sprint 1 está na etiqueta [`sprint-1`](https://github.com/Pedro-Bernardo15/Caderneta-Digital-ES1/tree/sprint-1))
 
-Este repositório contém os resultados das **actividades 1 a 6** da Parte I do laboratório, registados no ficheiro [`processo.md`](processo.md), conforme pedido no guia:
+Este repositório contém os resultados das **actividades 1 a 8** da Parte I do laboratório, registados no ficheiro [`processo.md`](processo.md), conforme pedido no guia:
 
 - **Actividade 1 — Manifesto Ágil:** secção [“Valores do grupo”](processo.md#valores-do-grupo-actividade-1).
 - **Actividade 2 — Responsabilidades no Scrum:** secção [“Equipa”](processo.md#equipa-actividade-2).
@@ -15,6 +17,36 @@ Este repositório contém os resultados das **actividades 1 a 6** da Parte I do 
 - **Actividade 4 — Artefactos e compromissos:** secção [“Objectivo do Produto e Definição de Pronto”](processo.md#objectivo-do-produto-e-definição-de-pronto-actividade-4).
 - **Actividade 5 — Práticas do Kanban no quadro:** secção [“Regras do quadro”](processo.md#regras-do-quadro-actividade-5).
 - **Actividade 6 — O que diz a investigação sobre o Kanban:** secção [“Desafio a vigiar”](processo.md#desafio-a-vigiar-actividade-6).
+- **Actividade 7 — Scrum e Kanban em conjunto:** secção [“Como combinamos o Scrum e o Kanban”](processo.md#como-combinamos-o-scrum-e-o-kanban-actividade-7).
+- **Actividade 8 — Verificação da inteligência artificial:** secção [“Regras de uso da IA”](processo.md#regras-de-uso-da-ia-actividade-8).
+
+## Actividade 9 — Repositório e quadro
+
+O repositório e o quadro estão configurados para o trabalho das cinco sprints. A tabela regista o estado de cada requisito e a ligação que o comprova.
+
+| Requisito | Como está cumprido | Evidência |
+|---|---|---|
+| Repositório público | Visibilidade `public`, ramo principal `main`. | [Repositório](https://github.com/Pedro-Bernardo15/Caderneta-Digital-ES1) |
+| README com nome, turma, membros e links | Este ficheiro, com repositório, quadro e etiqueta da Sprint 1. | — |
+| Todos os membros como colaboradores | `Pedro-Bernardo15` (administrador), `DAVID-947` e `Fmarcos2023` (escrita) e `Mota35` (convite para escrita enviado a 3/12/2026). | [Colaboradores](https://github.com/Pedro-Bernardo15/Caderneta-Digital-ES1/settings/access) |
+| Quadro ligado ao repositório e público | Projecto `Caderneta Digital — Grupo S/N`, ligado ao repositório, com as cinco colunas do fluxo: **Pendências → Pronto para iniciar → Em curso → Em revisão → Concluído**. | [Quadro](https://github.com/users/Pedro-Bernardo15/projects/3) |
+| Campo de iteração com as cinco sprints e datas | Campo `Iteration` com as datas abaixo. As issues #1–#5 e #11–#15 estão na Sprint 1; as #6–#10 estão por atribuir. | [Vista «Lista do Produto»](https://github.com/users/Pedro-Bernardo15/projects/3/views/3) |
+| Vista «Lista do produto» | Todas as issues ordenadas por prioridade. | [`views/3`](https://github.com/users/Pedro-Bernardo15/projects/3/views/3) |
+| Vista «Sprint actual» | Filtro `Sprint:@current`, só com as issues da sprint em curso. | [Vistas do quadro](https://github.com/users/Pedro-Bernardo15/projects/3/views) |
+| `judsonp` com permissão de escrita | Convite de projecto a confirmar pelo proprietário da conta. | [Acesso ao projecto](https://github.com/users/Pedro-Bernardo15/projects/3/settings/access) |
+| Quadro aberto em janela anónima | Verificado: o quadro abre sem sessão iniciada. | — |
+
+### Campo de iteração
+
+| Sprint | Datas |
+|---|---|
+| Sprint 1 | 24 a 27 de Novembro de 2026 |
+| Sprint 2 | 28 de Novembro a 1 de Dezembro de 2026 |
+| Sprint 3 | 2 a 5 de Dezembro de 2026 |
+| Sprint 4 | 6 a 9 de Dezembro de 2026 |
+| Sprint 5 | 10 a 13 de Dezembro de 2026 |
+
+**Imagens para o relatório:** capturar a vista «Lista do Produto», a vista «Sprint actual» e o campo de iteração com as cinco sprints. As capturas acompanham o relatório, não ficam no repositório.
 
 ## Registos das sprints
 
@@ -25,6 +57,6 @@ Este repositório contém os resultados das **actividades 1 a 6** da Parte I do 
 
 - BECK, K. et al. *Manifesto for Agile Software Development* e *Principles behind the Agile Manifesto* (2001). agilemanifesto.org.
 - SCHWABER, K.; SUTHERLAND, J. *The Scrum Guide* (2020), secções “Scrum Team”, “Scrum Events” e “Scrum Artifacts”. scrumguides.org.
-- *The Kanban Guide* (2025.5), secções “Kanban Practices” e “Flow Metrics”. kanbanguides.org.
-- GitHub Docs: “Customizing the board layout”. docs.github.com.
+- *The Kanban Guide for Scrum Teams* (Scrum.org) e *The Kanban Guide* (2025.5), secções “Kanban Practices” e “Flow Metrics”. kanbanguides.org.
+- GitHub Docs: “Customizing the board layout”, “About iteration fields”, “Managing your views” e “Managing access to your projects”. docs.github.com.
 - AHMAD, M. O.; MARKKULA, J.; OIVO, M. “Kanban in software development: A systematic literature review”. In: *39th Euromicro Conference on Software Engineering and Advanced Applications (SEAA)*, 2013, pp. 9–16. DOI: 10.1109/SEAA.2013.28.
