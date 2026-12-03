@@ -201,7 +201,7 @@ Fonte: *The Kanban Guide for Scrum Teams* (Scrum.org) e *The Kanban Guide* (2025
 
 | Campo | Registo |
 |---|---|
-| **Ferramenta** | OpenCode (agente Big Pickle), ferramenta de IA usada no terminal do projecto |
+| **Ferramenta** | OpenCode (agente Big Pickle) |
 | **Data** | 3 de Dezembro de 2026 |
 | **Pergunta feita** | «Quais são os papéis do Scrum e os seus eventos?» |
 | **Finalidade** | Comparar a resposta com o Scrum Guide 2020 e retirar uma regra de verificação para o grupo |
