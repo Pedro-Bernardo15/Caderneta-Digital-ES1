@@ -1,7 +1,7 @@
 # Sprint 2 — 28 de Novembro a 1 de Dezembro de 2026
 
 **Semanas simuladas:** Semana 3 (28–29 Nov) e Semana 4 (30 Nov–1 Dez).
-**Duração real:** 4 dias. **Etiqueta Git:** `sprint-2` (a criar no último commit da sprint). **Estado:** concluída.
+**Duração real:** 4 dias. **Etiqueta Git:** `sprint-2` (a criar no último commit da sprint). **Estado:** concluída sem incremento de produto.
 
 ## Planeamento (28 de Novembro)
 
@@ -11,11 +11,11 @@
 
 | Issue | Título | Entra na Sprint 2? | Responsável |
 |---|---|---|---|
-| #6 | Registo de encarregados de educação e contactos | Sim | Faustino Marcos |
-| #7 | Agendar reuniões de acompanhamento | Sim | Faustino Marcos |
-| #8 | Relatórios e indicadores por turma | Sim | Guilherme Mota |
-| #9 | Notificações e lembretes de prazos | Não — fica para a Sprint 3 | — |
-| #10 | Gerir utilizadores e perfis | Não — fica para a Sprint 3 | — |
+| #6 | Registo de encarregados de educação e contactos | Sim — Sprint 2 (transitou para a Sprint 3) | Faustino Marcos |
+| #7 | Agendar reuniões de acompanhamento | Não — Sprint 3 | — |
+| #8 | Relatórios e indicadores por turma | Não — Sprint 4 | — |
+| #9 | Notificações e lembretes de prazos | Não — Sprint 4 | — |
+| #10 | Gerir utilizadores e perfis | Não — Sprint 5 | — |
 
 **Adaptação dos eventos:** planeamento de 45 min; reunião diária escrita de 13 min; revisão de 37 min; retrospectiva de 30 min (ver a secção «Eventos» do [`processo.md`](../processo.md)).
 
@@ -43,6 +43,14 @@
 
 - **Plano do dia:** demonstrar o incremento, recolher retorno, fechar a sprint e criar a etiqueta `sprint-2`.
 - **Impedimentos:** o tempo não chegou para #9 e #10; ficam para a Sprint 3.
+
+---
+
+> **Nota de correcção (4/12/2026):** o mapa de referência é o de
+> [`docs/requisitos.md`](../docs/requisitos.md): #6 em S2; #7 em S3;
+> #8 e #9 em S4; #10 em S5. A Sprint 2 não produziu incremento
+> verificável; a #6 transita para a Sprint 3. A frase da reunião de
+> 1 de Dezembro mantém-se como registo do que se pensava nessa data.
 
 
 
