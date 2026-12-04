@@ -102,7 +102,7 @@ Como Coordenador de Turno, quero criar contas e atribuir perfis, para controlar 
 
 ## 6. Lista de issues, etiquetas e ordem
 
-A lista do produto está registada nas issues do repositório: [Lista de issues](https://github.com/Pedro-Bernardo15/Caderneta-Digital-ES1/issues). As issues do produto mínimo têm a etiqueta [`MVP`](https://github.com/Pedro-Bernardo15/Caderneta-Digital-ES1/issues?q=is%3Aissue+label%3AMVP).
+A lista do produto está registada nas issues do repositório: [Lista de issues](https://github.com/Pedro-Bernardo15/Caderneta-Digital-ES1/issues). As issues do produto mínimo têm a etiqueta [`MVP`](https://github.com/Pedro-Bernardo15/Caderneta-Digital-ES1/issues?q=is%3Aissue+label%3AMVP). Fonte: GitHub Docs, «About issues» — https://docs.github.com/en/issues/tracking-your-work-with-issues/about-issues (consulta em 4/12/2026).
 
 | Issue | História | Etiqueta | Sprint / prioridade | Estado |
 |---|---|---|---|---|
