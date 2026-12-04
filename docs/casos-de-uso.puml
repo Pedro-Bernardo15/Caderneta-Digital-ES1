@@ -15,7 +15,7 @@ rectangle "Caderneta Digital do Coordenador de Turno" {
   usecase "Registar medidas" as UC5
   usecase "Acompanhar cumprimento" as UC6
   usecase "Consultar histórico do aluno" as UC7
-  usecase "Registar contactos" as UC8
+  usecase "Gerir encarregados e contactos" as UC8
   usecase "Agendar reuniões" as UC9
   usecase "Consultar relatórios" as UC10
   usecase "Gerir utilizadores" as UC11
@@ -35,7 +35,9 @@ UC3 ..> UC4 : <<include>>
 
 COORD --> UC5
 FUNC --> UC5
-UC5 ..> UC6 : <<include>>
+
+COORD --> UC6
+FUNC --> UC6
 
 COORD --> UC7
 DIREC --> UC7
@@ -49,5 +51,10 @@ COORD --> UC10
 
 COORD --> UC11
 COORD --> UC12
+
+note right of DIREC
+  Consulta turmas, alunos e ocorrências
+  apenas em leitura. «Gerir» inclui a leitura.
+end note
 
 @enduml

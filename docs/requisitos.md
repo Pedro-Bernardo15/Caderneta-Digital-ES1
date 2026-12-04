@@ -49,15 +49,15 @@ Versão: Sprint 1 (27 de Novembro de 2026); revista em 4 de Dezembro de 2026 par
 
 **HU-01 — Autenticação (issue #1, MVP)**
 Como utilizador do sistema (Coordenador de Turno, Direcção ou Funcionário), quero autenticar-me com utilizador e palavra-passe, para aceder apenas às funcionalidades permitidas ao meu perfil.
-- Critérios: (a) login válido redireciona para o painel; (b) credenciais erradas mostram mensagem que explica o erro; (c) sessão sem perfil não acede a páginas protegidas; (d) palavra-passe armazenada com hash; (e) layout responsivo.
+- Critérios: (a) login válido redireciona para o painel; (b) credenciais erradas mostram mensagem que explica o erro; (c) sessão sem perfil não acede a páginas protegidas; (d) palavra-passe armazenada com hash; (e) layout responsivo; (f) dados de demonstração fictícios.
 
 **HU-02 — Turmas e alunos (issue #2, MVP)**
-Como Coordenador de Turno, quero registar, editar e consultar turnos, cursos, classes, turmas e alunos, para manter a estrutura académica organizada e acessível.
-- Critérios: (a) criar/listar turmas com turno, curso e classe; (b) registar aluno associado à turma; (c) ver alunos por turma; (d) campos com etiquetas e erros explicativos; (e) dados fictícios; (f) responsivo.
+Como Coordenador de Turno, quero registar, editar e consultar turnos, cursos, classes, turmas e alunos, para manter a estrutura académica da instituição organizada e acessível.
+- Critérios: (a) criar, listar, editar e consultar turnos, cursos, classes e turmas; (b) registar e consultar alunos associados à respectiva turma e turno; (c) campos com etiquetas claras e mensagens de erro explicativas; (d) dados fictícios; (e) interface responsiva.
 
 **HU-03 — Ocorrências com vários alunos (issue #3, MVP)**
 Como Coordenador de Turno, quero registar uma ocorrência e associar vários alunos, descrever o sucedido e indicar testemunhas e intervenientes, para documentar completamente cada incidente.
-- Critérios: (a) formulário com título, data, gravidade e descrição obrigatórios; (b) selecção múltipla de alunos; (c) pelo menos um aluno obrigatório; (d) testemunhas e intervenientes opcionais; (e) detalhe da ocorrência mostra todos os alunos.
+- Critérios: (a) formulário com título, data, gravidade e descrição detalhada obrigatórios; (b) selecção múltipla de alunos; (c) pelo menos um aluno obrigatório; (d) testemunhas e intervenientes opcionais; (e) detalhe da ocorrência mostra todos os alunos; (f) dados fictícios; (g) interface responsiva.
 
 **HU-04 — Medidas e acompanhamento (issue #4, MVP)**
 Como Coordenador de Turno, quero registar medidas aplicadas a cada aluno com prazo e estado, para acompanhar o seu cumprimento.
@@ -65,7 +65,7 @@ Como Coordenador de Turno, quero registar medidas aplicadas a cada aluno com pra
 
 **HU-05 — Histórico do aluno (issue #5, MVP)**
 Como Coordenador de Turno, quero consultar o histórico individual do aluno, para ver ocorrências e medidas num único local.
-- Critérios: (a) página do aluno mostra dados, turma, ocorrências e medidas; (b) apenas perfis autorizados; (c) links para o detalhe da ocorrência.
+- Critérios: (a) página do aluno mostra dados, turma, ocorrências, medidas e encarregados; (b) apenas perfis autorizados; (c) links para o detalhe da ocorrência.
 
 **HU-06 — Encarregados e contactos (issue #6, Sprint 2)**
 Como Coordenador de Turno, quero registar encarregados e os contactos efectuados, para justificar o acompanhamento da situação do aluno.
@@ -91,14 +91,14 @@ Como Coordenador de Turno, quero criar contas e atribuir perfis, para controlar 
 
 1. **Autenticação/perfis, turmas/alunos, ocorrências, medidas, histórico (issues #1–#5)** — são o produto mínimo obrigatório e são pré-requisito para todos os cenários do enunciado.
 2. **Encarregados e contactos (issue #6)** — o segundo cenário (“o encarregado já foi contactado?”) depende destes dados, mas o produto mínimo pode demonstrar o acompanhamento só com medidas.
-3. **Relatórios por turma (issue #8)** — necessário no terceiro cenário (fim de trimestre), mas útil apenas depois de existirem ocorrências registadas.
-4. **Reuniões (issue #7) e notificações (issue #9)** — melhoram o acompanhamento, porém exigem integração de envio e não são pedidos no produto mínimo.
+3. **Reuniões de acompanhamento (issue #7)** — são o passo seguinte do acompanhamento e estão previstas para a Sprint 3 (RF-12); não dependem dos relatórios.
+4. **Relatórios por turma (issue #8) e notificações/lembretes (issue #9)** — os relatórios são necessários no terceiro cenário (fim de trimestre) e os lembretes reduzem faltas de acompanhamento; ambos ficam para a Sprint 4 (RF-13 e RF-14).
 5. **Gestão avançada de utilizadores (issue #10)** — mantemos as contas de demonstração na Sprint 1; a criação de contas pela interface fica para a Sprint 5.
 
 **Propostas e rejeições justificadas:**
 - **Acrescentar:** campo “gravidade” na ocorrência, para ordenar o trabalho do coordenador; e Indicador “medidas por cumprir” no painel.
-- **Rejeitar nesta versão:** notificações por correio/SMS e publicação online, por falta de tempo e de credenciais de envio; ficam como opção valorizada para sprints seguintes.
-- **Rejeitar:** acesso directo dos encarregados ao sistema, porque a Lei n.º 22/11 exige cuidado com dados pessoais e o pedido original só prevê contacto pelo coordenador.
+- **Adiar nesta versão:** publicação online, por falta de tempo; fica como opção valorizada para sprints seguintes.
+- **Rejeitar nesta versão:** envio por correio/SMS, por falta de credenciais; e acesso directo dos encarregados ao sistema, porque a Lei n.º 22/11 exige cuidado com dados pessoais e o pedido original só prevê contacto pelo coordenador.
 
 ## 6. Lista de issues, etiquetas e ordem
 
