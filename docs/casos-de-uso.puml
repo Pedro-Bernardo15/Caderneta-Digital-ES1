@@ -1,0 +1,53 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+actor "Coordenador de Turno" as COORD
+actor "Direcção" as DIREC
+actor "Funcionário" as FUNC
+
+rectangle "Caderneta Digital do Coordenador de Turno" {
+  usecase "Autenticar-se" as UC1
+  usecase "Gerir turmas e alunos" as UC2
+  usecase "Registar ocorrência" as UC3
+  usecase "Associar vários alunos" as UC4
+  usecase "Registar medidas" as UC5
+  usecase "Acompanhar cumprimento" as UC6
+  usecase "Consultar histórico do aluno" as UC7
+  usecase "Registar contactos" as UC8
+  usecase "Agendar reuniões" as UC9
+  usecase "Consultar relatórios" as UC10
+  usecase "Gerir utilizadores" as UC11
+  usecase "Receber lembretes" as UC12
+}
+
+COORD --> UC1
+DIREC --> UC1
+FUNC --> UC1
+
+COORD --> UC2
+FUNC --> UC2
+
+COORD --> UC3
+FUNC --> UC3
+UC3 ..> UC4 : <<include>>
+
+COORD --> UC5
+FUNC --> UC5
+UC5 ..> UC6 : <<include>>
+
+COORD --> UC7
+DIREC --> UC7
+FUNC --> UC7
+
+COORD --> UC8
+COORD --> UC9
+
+DIREC --> UC10
+COORD --> UC10
+
+COORD --> UC11
+COORD --> UC12
+
+@enduml

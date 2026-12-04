@@ -48,6 +48,15 @@ O repositório e o quadro estão configurados para o trabalho das cinco sprints.
 
 **Imagens para o relatório:** capturar a vista «Lista do Produto», a vista «Sprint actual» e o campo de iteração com as cinco sprints. As capturas acompanham o relatório, não ficam no repositório.
 
+## Actividade 10 — Lista do produto e casos de uso
+
+- [Documento de requisitos — actores, perfis, requisitos funcionais e não funcionais](docs/requisitos.md)
+- [Diagrama de casos de uso](docs/casos-de-uso.md)
+- [Lista de issues](https://github.com/Pedro-Bernardo15/Caderneta-Digital-ES1/issues)
+- [Issues do produto mínimo (etiqueta `MVP`)](https://github.com/Pedro-Bernardo15/Caderneta-Digital-ES1/issues?q=is%3Aissue+label%3AMVP)
+
+As histórias de utilizador estão escritas nas issues #1–#10, com critérios de aceitação. As issues #1–#5 têm a etiqueta `MVP`; a ordem e a justificação estão no documento de requisitos.
+
 ## Registos das sprints
 
 - [Sprint 1 — 24 a 27 de Novembro de 2026](sprints/sprint-1.md)
