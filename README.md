@@ -61,6 +61,7 @@ As histórias de utilizador estão escritas nas issues #1–#10, com critérios 
 
 - [Sprint 1 — 24 a 27 de Novembro de 2026](sprints/sprint-1.md)
 - [Sprint 2 — 28 de Novembro a 1 de Dezembro de 2026](sprints/sprint-2.md)
+- [Sprint 3 — 2 a 5 de Dezembro de 2026](sprints/sprint-3.md)
 
 ## Fontes consultadas
 
