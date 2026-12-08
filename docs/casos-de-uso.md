@@ -6,6 +6,8 @@ O diagrama segue a notação UML de casos de uso do Lab #03: os actores estão f
 
 O código-fonte PlantUML está em [`casos-de-uso.puml`](casos-de-uso.puml) e a imagem renderizada em [`casos-de-uso.svg`](casos-de-uso.svg). A lista de issues que dá origem a estes casos de uso está em [Lista de issues](https://github.com/Pedro-Bernardo15/Caderneta-Digital-ES1/issues).
 
+No diagrama, as elipses mostram apenas o **nome** do caso de uso; o identificador `UCxx` fica na tabela seguinte e nas especificações, como manda o UML.
+
 **Método.** Seguimos o Lab #03: um caso de uso é um **objectivo do utilizador**, contado do princípio ao fim. Por isso, **entrar no sistema não é um caso de uso** — é pré-condição de todos os outros — e um passo interno (como associar alunos) não é uma elipse separada. O modelo de especificação tem dez campos: identificador e nome, actor principal, actores secundários, descrição breve, pré-condições, fluxo principal, fluxos alternativos, pós-condições, regras de negócio e requisitos não funcionais.
 
 ## Lista de casos de uso

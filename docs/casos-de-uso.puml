@@ -4,52 +4,46 @@ skinparam packageStyle rectangle
 skinparam shadowing false
 
 actor "Coordenador de Turno" as COORD
-actor "Direcção" as DIREC
 actor "Funcionário" as FUNC
+actor "Direcção" as DIREC
 actor "Tempo" as TEMPO
 
 rectangle "Caderneta Digital do Coordenador de Turno" {
-  usecase "UC01: Gerir turmas e alunos" as UC01
-  usecase "UC02: Registar ocorrência" as UC02
-  usecase "UC03: Registar medida" as UC03
-  usecase "UC04: Registar cumprimento" as UC04
-  usecase "UC05: Consultar histórico do aluno" as UC05
-  usecase "UC06: Gerir encarregados e contactos" as UC06
-  usecase "UC07: Agendar reunião" as UC07
-  usecase "UC08: Consultar relatórios" as UC08
-  usecase "UC09: Consultar lembretes" as UC09
-  usecase "UC10: Gerir utilizadores e perfis" as UC10
+  usecase "Gerir turmas e alunos" as UC01
+  usecase "Registar ocorrência" as UC02
+  usecase "Registar medida" as UC03
+  usecase "Registar cumprimento" as UC04
+  usecase "Consultar histórico do aluno" as UC05
+  usecase "Gerir encarregados e contactos" as UC06
+  usecase "Agendar reunião" as UC07
+  usecase "Consultar relatórios" as UC08
+  usecase "Consultar lembretes" as UC09
+  usecase "Gerir utilizadores e perfis" as UC10
 }
 
+' Actor principal, do lado esquerdo
 COORD --> UC01
-FUNC --> UC01
-
 COORD --> UC02
-FUNC --> UC02
-
 COORD --> UC03
-FUNC --> UC03
-
 COORD --> UC04
-FUNC --> UC04
-
 COORD --> UC05
-DIREC --> UC05
-FUNC --> UC05
-
 COORD --> UC06
-
 COORD --> UC07
-
 COORD --> UC08
-DIREC --> UC08
-
 COORD --> UC09
-TEMPO --> UC09
-
 COORD --> UC10
 
-note right of DIREC
+' Restantes actores, do lado direito
+UC01 --> FUNC
+UC02 --> FUNC
+UC03 --> FUNC
+UC04 --> FUNC
+UC05 --> FUNC
+UC05 --> DIREC
+UC08 --> DIREC
+UC09 --> TEMPO
+
+note bottom of DIREC
   Consulta turmas, alunos, ocorrências
   e relatórios apenas em leitura (RN05).
 end note
