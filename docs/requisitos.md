@@ -24,7 +24,7 @@ O Lab #03 define actor como o papel desempenhado por alguém — ou por algo —
 
 ## 2. Requisitos funcionais (RF)
 
-Cada requisito segue a forma do Lab #03 — «O sistema deve permitir que *quem* *faça o quê*» — e indica a parte do enunciado de onde veio, para mostrar que não foi inventado.
+Cada requisito segue a forma do Lab #03 — «O sistema deve permitir que *quem* *faça o quê*» — e indica a parte do enunciado de onde veio, para mostrar a origem.
 
 | ID | Requisito funcional | Prioridade | Módulo | De onde veio |
 |---|---|---|---|---|
