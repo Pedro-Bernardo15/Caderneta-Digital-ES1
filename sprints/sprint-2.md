@@ -20,11 +20,11 @@
 
 | Issue | Título | RF / HU | Plano (28/11) | Mapa Act. 10 | Responsável (plano) | Estado | Evidência |
 |---|---|---|---|---|---|---|---|
-| #6 | Registo de encarregados de educação e contactos | RF-10, RF-11 · HU-06 | Sprint 2 | Sprint 2 | Faustino Marcos | Não concluída | Issue aberta; sem etiqueta, responsável ou `Iteration`; sem PR |
-| #7 | Agendar reuniões de acompanhamento | RF-12 · HU-07 | Sprint 2 | Sprint 3 | Faustino Marcos | Não concluída | Issue aberta; sem etiqueta, responsável ou `Iteration`; sem PR |
-| #8 | Relatórios e indicadores por turma | RF-14 · HU-08 | Sprint 2 | Sprint 4 | Guilherme Mota | Não concluída | Issue aberta; sem etiqueta, responsável ou `Iteration`; sem PR |
-| #9 | Notificações e lembretes de prazos | RF-13 · HU-09 | — | Sprint 4 | — | Não iniciada | Issue aberta; sem etiqueta, responsável ou `Iteration`; sem PR |
-| #10 | Gerir utilizadores e perfis | RF-15 · HU-10 | — | Sprint 5 | — | Não iniciada | Issue aberta; sem etiqueta, responsável ou `Iteration`; sem PR |
+| #6 | Registo de encarregados de educação e contactos | RF10, RF11 · HU-06 | Sprint 2 | Sprint 2 | Faustino Marcos | Não concluída | Issue aberta; sem etiqueta, responsável ou `Iteration`; sem PR |
+| #7 | Agendar reuniões de acompanhamento | RF12 · HU-07 | Sprint 2 | Sprint 3 | Faustino Marcos | Não concluída | Issue aberta; sem etiqueta, responsável ou `Iteration`; sem PR |
+| #8 | Relatórios e indicadores por turma | RF14 · HU-08 | Sprint 2 | Sprint 4 | Guilherme Mota | Não concluída | Issue aberta; sem etiqueta, responsável ou `Iteration`; sem PR |
+| #9 | Notificações e lembretes de prazos | RF13 · HU-09 | — | Sprint 4 | — | Não iniciada | Issue aberta; sem etiqueta, responsável ou `Iteration`; sem PR |
+| #10 | Gerir utilizadores e perfis | RF15 · HU-10 | — | Sprint 5 | — | Não iniciada | Issue aberta; sem etiqueta, responsável ou `Iteration`; sem PR |
 
 **Adaptação dos eventos:** planeamento de 45 min; reunião diária escrita de 13 min; revisão de 37 min; retrospectiva de 30 min (ver a secção «Eventos» do [`processo.md`](../processo.md)).
 

@@ -6,55 +6,57 @@ skinparam shadowing false
 actor "Coordenador de Turno" as COORD
 actor "Direcção" as DIREC
 actor "Funcionário" as FUNC
+actor "Tempo" as TEMPO
 
 rectangle "Caderneta Digital do Coordenador de Turno" {
-  usecase "Autenticar-se" as UC1
-  usecase "Gerir turmas e alunos" as UC2
-  usecase "Registar ocorrência" as UC3
-  usecase "Associar vários alunos" as UC4
-  usecase "Registar medidas" as UC5
-  usecase "Acompanhar cumprimento" as UC6
-  usecase "Consultar histórico do aluno" as UC7
-  usecase "Gerir encarregados e contactos" as UC8
-  usecase "Agendar reuniões" as UC9
-  usecase "Consultar relatórios" as UC10
-  usecase "Gerir utilizadores" as UC11
-  usecase "Receber lembretes" as UC12
+  usecase "UC01: Gerir turmas e alunos" as UC01
+  usecase "UC02: Registar ocorrência" as UC02
+  usecase "UC03: Registar medida" as UC03
+  usecase "UC04: Registar cumprimento" as UC04
+  usecase "UC05: Consultar histórico do aluno" as UC05
+  usecase "UC06: Gerir encarregados e contactos" as UC06
+  usecase "UC07: Agendar reunião" as UC07
+  usecase "UC08: Consultar relatórios" as UC08
+  usecase "UC09: Consultar lembretes" as UC09
+  usecase "UC10: Gerir utilizadores e perfis" as UC10
 }
 
-COORD --> UC1
-DIREC --> UC1
-FUNC --> UC1
+COORD --> UC01
+FUNC --> UC01
 
-COORD --> UC2
-FUNC --> UC2
+COORD --> UC02
+FUNC --> UC02
 
-COORD --> UC3
-FUNC --> UC3
-UC3 ..> UC4 : <<include>>
+COORD --> UC03
+FUNC --> UC03
 
-COORD --> UC5
-FUNC --> UC5
+COORD --> UC04
+FUNC --> UC04
 
-COORD --> UC6
-FUNC --> UC6
+COORD --> UC05
+DIREC --> UC05
+FUNC --> UC05
 
-COORD --> UC7
-DIREC --> UC7
-FUNC --> UC7
+COORD --> UC06
 
-COORD --> UC8
-COORD --> UC9
+COORD --> UC07
 
-DIREC --> UC10
+COORD --> UC08
+DIREC --> UC08
+
+COORD --> UC09
+TEMPO --> UC09
+
 COORD --> UC10
 
-COORD --> UC11
-COORD --> UC12
-
 note right of DIREC
-  Consulta turmas, alunos e ocorrências
-  apenas em leitura. «Gerir» inclui a leitura.
+  Consulta turmas, alunos, ocorrências
+  e relatórios apenas em leitura (RN05).
+end note
+
+note bottom of TEMPO
+  Acciona os prazos e a geração
+  automática de lembretes (RF13).
 end note
 
 @enduml

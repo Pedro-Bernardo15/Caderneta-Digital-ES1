@@ -57,6 +57,15 @@ O repositório e o quadro estão configurados para o trabalho das cinco sprints.
 
 As histórias de utilizador estão escritas nas issues #1–#10, com critérios de aceitação. As issues #1–#5 têm a etiqueta `MVP`; a ordem e a justificação estão no documento de requisitos.
 
+Os requisitos, os actores e os casos de uso seguem o modelo do **Lab #03 — Requisitos e casos de uso**:
+
+- **Requisitos funcionais (RF01–RF15)** na forma «O sistema deve permitir que…», com a coluna **«De onde veio»** a citar o enunciado do Lab #02.
+- **Requisitos não funcionais (RNF01–RNF09)** classificados nas três famílias — **De produto**, **Organizacional** e **Externo** — e cada um com uma medida de verificação.
+- **Regras de negócio (RN01–RN08)** numa secção própria, separadas dos requisitos não funcionais.
+- **Actores com tipo** (humano, não humano e tempo); o Encarregado de Educação e o Professor são interessados, não actores, porque não têm acesso.
+- **Casos de uso UC01–UC10** ao nível do objectivo do utilizador, com tabela de **expressões rejeitadas** e duas **especificações completas** (UC02 Registar ocorrência e UC03 Registar medida) pelos dez campos do Lab #03.
+- **Rastreabilidade** RF → UC → RN/RNF → issue.
+
 ## Registos das sprints
 
 - [Sprint 1 — 24 a 27 de Novembro de 2026](sprints/sprint-1.md)
@@ -70,3 +79,11 @@ As histórias de utilizador estão escritas nas issues #1–#10, com critérios 
 - *The Kanban Guide for Scrum Teams* (Scrum.org) e *The Kanban Guide* (2025.5), secções “Kanban Practices” e “Flow Metrics”. kanbanguides.org.
 - GitHub Docs: “Customizing the board layout”, “About iteration fields”, “Managing your views” e “Managing access to your projects”. docs.github.com.
 - AHMAD, M. O.; MARKKULA, J.; OIVO, M. “Kanban in software development: A systematic literature review”. In: *39th Euromicro Conference on Software Engineering and Advanced Applications (SEAA)*, 2013, pp. 9–16. DOI: 10.1109/SEAA.2013.28.
+- SOMMERVILLE, I. *Software Engineering*. 10.ª ed. Harlow: Pearson, 2016.
+- PRESSMAN, R. S.; MAXIM, B. R. *Software Engineering: A Practitioner's Approach*. 9.ª ed. Nova Iorque: McGraw-Hill Education, 2020.
+- WIEGERS, K.; BEATTY, J. *Software Requirements*. 3.ª ed. Redmond: Microsoft Press, 2013.
+- COCKBURN, A. *Writing Effective Use Cases*. Boston: Addison-Wesley, 2001.
+- LARMAN, C. *Applying UML and Patterns*. 3.ª ed. Upper Saddle River: Prentice Hall, 2004.
+- OMG. *Unified Modeling Language (UML), version 2.5.1*. Object Management Group, 2017.
+- ANGOLA. Lei n.º 22/11, de 17 de Junho: Lei da Protecção de Dados Pessoais.
+- NIELSEN, J. *10 Usability Heuristics for User Interface Design*. nngroup.com. W3C. *Web Content Accessibility Guidelines (WCAG) 2.2*. w3.org/TR/WCAG22.
