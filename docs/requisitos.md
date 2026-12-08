@@ -12,7 +12,7 @@ O Lab #03 define actor como o papel desempenhado por alguém — ou por algo —
 |---|---|---|---|---|
 | Coordenador de Turno | Humano | Utilizador principal; regista ocorrências e acompanha medidas. | `coordenador` | Tudo: gerir utilizadores, turmas, alunos, ocorrências, medidas e relatórios. |
 | Direcção | Humano | Consulta indicadores e históricos para decisões. | `direcao` | Só leitura: turmas, alunos, histórico, ocorrências e relatórios. |
-| Funcionário | Humano | Testemunha e apoio no registo diário. | `funcionario` | Regista, Editar e consulta turmas, alunos, ocorrências e medidas; não gere utilizadores nem vê relatórios. |
+| Funcionário | Humano | Testemunha e apoio no registo diário. | `funcionario` | Regista, edita e consulta turmas, alunos, ocorrências e medidas; não gere utilizadores nem vê relatórios. |
 | Tempo | Não humano | Acciona os prazos e a geração automática de lembretes quando uma medida se aproxima do fim do prazo. | — (não se autentica) | Gera os lembretes de prazos. |
 
 **Interessados que não são actores** (não interagem com o sistema nesta versão):
