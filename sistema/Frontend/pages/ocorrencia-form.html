@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Registar ocorrência — Caderneta Digital</title>
+  <link rel="stylesheet" href="../css/global.css" />
+  <link rel="stylesheet" href="../css/layout.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+  <div id="app">
+    <form id="ocorrencia-form" novalidate>
+      <section class="card mb-2">
+        <div class="card__header"><h2>1. Informação geral</h2></div>
+        <div class="form-grid">
+          <div class="field full">
+            <label for="titulo">Título <span aria-hidden="true">*</span></label>
+            <input id="titulo" name="titulo" type="text" required maxlength="200" placeholder="Resumo curto da ocorrência" />
+            <span class="error-msg" aria-live="polite"></span>
+          </div>
+          <div class="field">
+            <label for="data">Data <span aria-hidden="true">*</span></label>
+            <input id="data" name="data" type="date" required />
+            <span class="error-msg" aria-live="polite"></span>
+          </div>
+          <div class="field">
+            <label for="gravidade">Gravidade <span aria-hidden="true">*</span></label>
+            <select id="gravidade" name="gravidade" required>
+              <option value="">Seleccione…</option>
+              <option value="leve">Leve</option>
+              <option value="media">Média</option>
+              <option value="grave">Grave</option>
+              <option value="muito_grave">Muito grave</option>
+            </select>
+            <span class="error-msg" aria-live="polite"></span>
+          </div>
+          <div class="field full">
+            <label for="descricao">Descrição detalhada <span aria-hidden="true">*</span></label>
+            <textarea id="descricao" name="descricao" rows="6" required placeholder="Descreva o que aconteceu, o contexto e as consequências."></textarea>
+            <span class="error-msg" aria-live="polite"></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="card mb-2">
+        <div class="card__header"><h2>2. Alunos envolvidos</h2></div>
+        <div class="field">
+          <label for="student-search">Pesquisar alunos</label>
+          <input id="student-search" type="search" placeholder="Nome ou n.º de processo…" autocomplete="off" />
+          <input type="hidden" name="alunos" id="alunos" value="" />
+          <div id="student-results" class="search-results hidden" role="listbox"></div>
+          <span class="error-msg" aria-live="polite"></span>
+        </div>
+        <div id="selected-students" class="mt-2" aria-live="polite"></div>
+      </section>
+
+      <section class="card mb-2">
+        <div class="card__header">
+          <h2>3. Testemunhas</h2>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-add-witness">Adicionar testemunha</button>
+        </div>
+        <div id="witnesses-list"></div>
+      </section>
+
+      <section class="card mb-2">
+        <div class="card__header">
+          <h2>4. Intervenientes</h2>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-add-actor">Adicionar interveniente</button>
+        </div>
+        <div id="actors-list"></div>
+      </section>
+
+      <div class="form-actions">
+        <a class="btn btn-secondary" href="ocorrencias.html">Cancelar</a>
+        <button type="submit" class="btn btn-primary">Guardar ocorrência</button>
+      </div>
+    </form>
+  </div>
+  <script type="module" src="../js/occurrence-form.js"></script>
+</body>
+</html>

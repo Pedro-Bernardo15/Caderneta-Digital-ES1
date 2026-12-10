@@ -1,22 +1,85 @@
 <!DOCTYPE html>
 <html lang="pt">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Caderneta Digital do Coordenador de Turno">
-  <title>Caderneta Digital</title>
-  <link rel="stylesheet" href="css/style.css">
-  <script src="js/app.js" defer></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Caderneta Digital — gestão de ocorrências e acompanhamento escolar" />
+  <title>Entrar — Caderneta Digital</title>
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
 </head>
 <body>
-  <main class="container">
-    <section class="welcome-card">
-      <div class="brand-mark" aria-hidden="true">CD</div>
-      <p class="eyebrow">GESTÃO ESCOLAR</p>
-      <h1>Caderneta Digital</h1>
-      <p class="subtitle">Sistema de apoio à gestão do Coordenador de Turno.</p>
-      <span class="status">Frontend em desenvolvimento</span>
-    </section>
-  </main>
+  <div class="login-page">
+    <aside class="login-hero" aria-hidden="false">
+      <div class="login-hero__content">
+        <div class="login-hero__brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19V5a2 2 0 0 1 2-2h9l5 5v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M14 3v4h4"/><path d="M8 13h8M8 17h5"/></svg>
+          </span>
+          <div>
+            <h1>Caderneta Digital</h1>
+            <p>Gestão escolar</p>
+          </div>
+        </div>
+        <h2>Organização, confiança e acompanhamento</h2>
+        <p>
+          Plataforma institucional para registar ocorrências, acompanhar medidas
+          disciplinares e consultar o histórico dos alunos.
+        </p>
+      </div>
+      <p class="login-hero__footer">Acesso restrito a pessoal autorizado da escola.</p>
+    </aside>
+
+    <div class="login-panel">
+      <div class="login-card">
+        <h2>Iniciar sessão</h2>
+        <p class="lead">Introduza as suas credenciais para aceder ao sistema.</p>
+
+        <div id="login-alert" class="alert alert-danger hidden" role="alert"></div>
+
+        <form id="login-form" novalidate>
+          <div class="field">
+            <label for="username">Utilizador</label>
+            <input
+              id="username"
+              name="username"
+              type="text"
+              autocomplete="username"
+              required
+              placeholder="nome.utilizador"
+            />
+            <span class="error-msg" aria-live="polite"></span>
+          </div>
+
+          <div class="field">
+            <label for="password">Palavra-passe</label>
+            <div class="password-field">
+              <input
+                id="password"
+                name="password"
+                type="password"
+                autocomplete="current-password"
+                required
+                placeholder="••••••••"
+              />
+              <button
+                type="button"
+                class="password-toggle"
+                id="toggle-password"
+                aria-label="Mostrar palavra-passe"
+              ></button>
+            </div>
+            <span class="error-msg" aria-live="polite"></span>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">Entrar</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/login.js"></script>
 </body>
 </html>

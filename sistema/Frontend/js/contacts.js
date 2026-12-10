@@ -1,0 +1,166 @@
+import { initAppShell, setPageActions, showApiError } from './layout.js';
+import { http } from './api.js';
+import { canManageGuardians } from './permissions.js';
+import {
+  loadingHtml, emptyHtml, openModal, toast, applyFieldErrors, clearFieldErrors,
+  setButtonLoading,
+} from './components.js';
+import { escapeHtml, formatDateTime, debounce, todayISO } from './utils.js';
+import { icon } from './icons.js';
+
+const MEIOS = ['telefone', 'sms', 'whatsapp', 'email', 'presencial', 'carta', 'outro'];
+const root = document.getElementById('contactos-root');
+
+async function boot() {
+  const user = await initAppShell({
+    page: 'contactos',
+    title: 'Contactos realizados',
+    breadcrumbs: [{ label: 'Contactos' }],
+    access: 'read',
+  });
+  if (!user) return;
+
+  if (canManageGuardians(user)) {
+    setPageActions(`<button type="button" class="btn btn-primary" id="btn-new">${icon('plus')} Registar contacto</button>`);
+    document.getElementById('btn-new')?.addEventListener('click', openCreate);
+  }
+
+  root.innerHTML = `
+    <div class="filters">
+      <div class="field">
+        <label for="aluno-search">Aluno</label>
+        <input id="aluno-search" type="search" placeholder="Pesquisar aluno para ver contactos…" />
+        <div id="aluno-results" class="search-results hidden"></div>
+      </div>
+    </div>
+    <div id="list">
+      <div class="alert alert-info">Pesquise um aluno para consultar os contactos realizados.</div>
+    </div>
+  `;
+
+  const results = document.getElementById('aluno-results');
+  document.getElementById('aluno-search')?.addEventListener('input', debounce(async (e) => {
+    const q = e.target.value.trim();
+    if (q.length < 2) {
+      results.classList.add('hidden');
+      return;
+    }
+    try {
+      const res = await http.get(`/api/students?search=${encodeURIComponent(q)}&limit=8`);
+      const rows = res.data || [];
+      results.innerHTML = rows.map((s) => `
+        <button type="button" data-id="${escapeHtml(s.id)}">${escapeHtml(s.nome)} · ${escapeHtml(s.numeroProcesso)}</button>
+      `).join('') || '<button type="button" disabled>Sem resultados</button>';
+      results.classList.remove('hidden');
+      results.querySelectorAll('button[data-id]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          results.classList.add('hidden');
+          document.getElementById('aluno-search').value = btn.textContent;
+          loadForStudent(btn.dataset.id);
+        });
+      });
+    } catch (err) {
+      showApiError(err);
+    }
+  }, 280));
+}
+
+async function loadForStudent(alunoId) {
+  const list = document.getElementById('list');
+  list.innerHTML = loadingHtml();
+  try {
+    const res = await http.get(`/api/students/${alunoId}/contacts`);
+    const rows = res.data || [];
+    if (!rows.length) {
+      list.innerHTML = emptyHtml('Sem contactos', 'Ainda não há contactos registados para este aluno.');
+      return;
+    }
+    list.innerHTML = `
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Data</th><th>Meio</th><th>Encarregado</th><th>Resumo</th></tr></thead>
+          <tbody>
+            ${rows.map((c) => `
+              <tr>
+                <td>${formatDateTime(c.data)}</td>
+                <td>${escapeHtml(c.meioContacto)}</td>
+                <td>${escapeHtml(c.encarregadoNome || '—')}</td>
+                <td>${escapeHtml(c.resumo)}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    `;
+  } catch (err) {
+    showApiError(err);
+    list.innerHTML = emptyHtml('Erro', err.message);
+  }
+}
+
+function openCreate() {
+  const modal = openModal({
+    title: 'Registar contacto',
+    contentHtml: `
+      <form id="form-c">
+        <div class="field mb-2">
+          <label>Aluno (ID)</label>
+          <input name="alunoId" required placeholder="Cole o ID ou use a ficha do aluno" />
+          <span class="error-msg"></span>
+        </div>
+        <div class="field mb-2">
+          <label>Encarregado (ID)</label>
+          <input name="encarregadoId" required />
+          <span class="error-msg"></span>
+        </div>
+        <div class="field mb-2">
+          <label>Data</label>
+          <input name="data" type="datetime-local" value="${todayISO()}T09:00" required />
+          <span class="error-msg"></span>
+        </div>
+        <div class="field mb-2">
+          <label>Meio de contacto</label>
+          <select name="meioContacto" required>
+            ${MEIOS.map((m) => `<option value="${m}">${m}</option>`).join('')}
+          </select>
+          <span class="error-msg"></span>
+        </div>
+        <div class="field">
+          <label>Resumo</label>
+          <textarea name="resumo" required></textarea>
+          <span class="error-msg"></span>
+        </div>
+      </form>
+    `,
+    footerHtml: `<button type="button" class="btn btn-secondary" data-close-modal>Cancelar</button>
+      <button type="button" class="btn btn-primary" id="save">Guardar</button>`,
+  });
+  modal.el.querySelector('[data-close-modal]')?.addEventListener('click', modal.close);
+  modal.el.querySelector('#save')?.addEventListener('click', async () => {
+    const form = modal.el.querySelector('#form-c');
+    const btn = modal.el.querySelector('#save');
+    clearFieldErrors(form);
+    setButtonLoading(btn, true, 'A guardar…');
+    try {
+      let data = form.data.value;
+      if (data && data.includes('T')) data = data.slice(0, 16);
+      await http.post('/api/contacts', {
+        alunoId: form.alunoId.value.trim(),
+        encarregadoId: form.encarregadoId.value.trim(),
+        data,
+        meioContacto: form.meioContacto.value,
+        resumo: form.resumo.value.trim(),
+      });
+      toast('Contacto registado.', { type: 'success' });
+      modal.close();
+      if (form.alunoId.value) loadForStudent(form.alunoId.value.trim());
+    } catch (err) {
+      showApiError(err);
+      if (err.errors) applyFieldErrors(form, err.errors);
+    } finally {
+      setButtonLoading(btn, false);
+    }
+  });
+}
+
+boot();
