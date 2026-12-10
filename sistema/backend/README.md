@@ -2,7 +2,7 @@
 
 API REST em **Node.js puro** (sem dependências) para gestão de ocorrências escolares, medidas disciplinares, acompanhamento de prazos e consulta do histórico individual dos alunos.
 
-- Node.js **18 ou superior** · JavaScript · JSON · persistência em `data/database.json`
+- Node.js **18 ou superior** · JavaScript · JSON · persistência em `data/database.json` (local) ou **Supabase/Postgres** (online)
 - **Sem `npm install`**: só módulos nativos (`http`, `crypto`, `fs`, `node:test`)
 - Sessões por cookie `HttpOnly` + `SameSite=Strict`, palavras-passe com `crypto.scrypt` + salt
 
@@ -29,6 +29,13 @@ Variáveis de ambiente (todas opcionais):
 | `REMINDER_DAYS` | `3` | Dias de antecedência para lembretes de prazo |
 | `DEADLINE_CHECK_MINUTES` | `60` | Intervalo da verificação automática de prazos |
 | `LOG_LEVEL` / `LOG_REQUESTS` | `info` / `true` | Registo (`silent`, `error`, `info`) |
+| `SUPABASE_URL` + `SUPABASE_SERVICE_KEY` | — | Se ambas existirem, os dados vão para o Supabase em vez do ficheiro JSON |
+| `ADMIN_USERNAME` / `ADMIN_PASSWORD` / `ADMIN_NAME` | — | Cria o primeiro Coordenador (sem contas públicas de demonstração). **Obrigatório com `NODE_ENV=production`** |
+| `CRON_SECRET` | — | Protege `GET /api/cron/check-deadlines` (verificação diária de prazos na Vercel) |
+| `COOKIE_SAMESITE` | `Strict` | `Strict`, `Lax` ou `None` (`None` força `Secure`) |
+| `TRUST_PROXY` | `true` na Vercel | Usa `X-Forwarded-For` como IP do cliente |
+
+> **Publicar online (Supabase + Vercel):** ver [`DEPLOY.md`](DEPLOY.md). Sem as variáveis do Supabase o projecto continua a funcionar só com `data/database.json`, sem dependências.
 
 ## Credenciais de demonstração
 
@@ -54,7 +61,9 @@ backend/
 ├── server.js                 arranque + agendador de prazos ("Tempo")
 ├── app.js                    composição da aplicação (testável)
 ├── config/                   config.js · constants.js · permissions.js (matriz de acessos)
-├── db/                       database.js (JSON, transacções, escrita atómica) · collection.js
+├── api/index.js              entrada da Vercel (função serverless) · vercel.json (rotas + cron)
+├── supabase/schema.sql       tabelas e funções SQL para o Supabase
+├── db/                       database.js (transacções) · fileDriver.js (JSON) · supabaseDriver.js · collection.js
 ├── routes/                   um ficheiro por módulo (auth, users, shifts, … reports)
 ├── controllers/              tradução HTTP → serviços (sem regras de negócio)
 ├── services/                 regras de negócio (user, auth, academic, student, occurrence,
@@ -118,6 +127,7 @@ Perfis: **C** Coordenador · **D** Direcção · **F** Funcionário.
 | `GET /api/notifications` | C D F | Notificações **do próprio** utilizador (`?lida&tipo`) |
 | `PATCH /api/notifications/:id/read` | C D F | Marcar como lida |
 | `POST /api/notifications/check` | C | Acciona manualmente a verificação de prazos |
+| `GET /api/cron/check-deadlines` | `CRON_SECRET` | Mesma verificação, chamada pelo Vercel Cron (`Authorization: Bearer …`) |
 | `GET /api/reports/occurrences-by-class` | C D | Alunos/ocorrências por turma e classe + gravidade (`?anoLectivo&turnoId&de&ate`) |
 | `GET /api/reports/measures` | C D | Medidas por cumprir/cumpridas/vencidas (`?turmaId`) |
 | `GET /api/reports/summary` | C D | Indicadores gerais |
@@ -150,5 +160,7 @@ O "Tempo" (`services/scheduler.service.js`) verifica as medidas no arranque e a 
 
 - **Leitura para todos os perfis** em turnos, cursos, classes, encarregados, contactos e reuniões: são dados que já aparecem no histórico individual, que os três perfis consultam. A escrita segue as regras RN04–RN07.
 - **Estrutura base** (turnos, cursos, classes) é criada só pelo Coordenador; **turmas** também pelo Funcionário (RN06).
-- **Sessões em memória**: reiniciar o servidor exige novo login. Expiram ao fim de 8 h (duração máxima) ou 2 h sem actividade; os valores estão em `config/config.js`.
+- **Sessões na base de dados** (colecção `sessions`, guardando só o SHA-256 do token): sobrevivem a reinícios e funcionam em serverless. Expiram ao fim de 8 h (`config/config.js`); o logout apaga-as.
+- **Modo Supabase**: cada pedido carrega as tabelas, executa e grava só os registos alterados numa transacção SQL (`caderneta_apply`). Pedidos da mesma instância correm um de cada vez. É adequado para demonstração e escolas pequenas; para muito tráfego seria preciso consultar com SQL em vez de carregar tudo.
+- **Limitação do bloqueio de login em serverless**: o contador de tentativas falhadas fica em memória de cada instância, pelo que protege menos do que num servidor único.
 - O servidor deve ficar atrás de HTTPS em produção (`COOKIE_SECURE=true`).

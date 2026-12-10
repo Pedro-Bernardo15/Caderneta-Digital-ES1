@@ -1,7 +1,14 @@
 'use strict';
 
+const crypto = require('node:crypto');
 const { parseCookies } = require('../utils/cookies');
 const { UnauthorizedError, ForbiddenError } = require('../utils/errors');
+
+/** Comparação em tempo constante (compara os SHA-256 para igualar os tamanhos). */
+function safeEqual(a, b) {
+  const hash = (value) => crypto.createHash('sha256').update(String(value)).digest();
+  return crypto.timingSafeEqual(hash(a), hash(b));
+}
 
 /**
  * Autenticação e autorização.
@@ -32,7 +39,18 @@ function createAuthMiddleware({ config, sessions, users }) {
   /** Cadeia de middleware: autenticação + (opcionalmente) autorização por perfil. */
   const protect = (roles) => (roles ? [authenticate, authorize(roles)] : [authenticate]);
 
-  return { authenticate, authorize, protect };
+  /**
+   * Rotas chamadas pelo Vercel Cron: exigem `Authorization: Bearer <CRON_SECRET>`.
+   * Sem CRON_SECRET configurado a rota fica desactivada.
+   */
+  function requireCronSecret(req) {
+    const secret = config.cronSecret;
+    if (!secret || !safeEqual(req.headers.authorization || '', `Bearer ${secret}`)) {
+      throw new UnauthorizedError('Não autorizado.');
+    }
+  }
+
+  return { authenticate, authorize, protect, requireCronSecret };
 }
 
 module.exports = { createAuthMiddleware };

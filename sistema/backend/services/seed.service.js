@@ -4,6 +4,7 @@ const { ROLES } = require('../config/constants');
 const { hashPasswordSync } = require('../utils/password');
 const { newId } = require('../utils/ids');
 const { todayString, addDays } = require('../utils/dates');
+const { AppError } = require('../utils/errors');
 
 /**
  * Contas de demonstração (documentadas no README). Em produção devem ser
@@ -15,9 +16,41 @@ const DEMO_ACCOUNTS = Object.freeze({
   funcionario: { nome: 'Funcionário de Demonstração', username: 'funcionario', password: 'Func#2026', role: ROLES.FUNCIONARIO },
 });
 
+const ADMIN_USERNAME_RE = /^[a-zA-Z0-9._-]{3,40}$/;
+
+const notConfigured = (message) => new AppError(message, { status: 503, code: 'NOT_CONFIGURED' });
+
+/**
+ * Contas a criar quando não há utilizadores:
+ * - ADMIN_USERNAME/ADMIN_PASSWORD definidos → apenas esse Coordenador;
+ * - em produção sem eles → erro (nunca se criam contas públicas online);
+ * - caso contrário (desenvolvimento) → as três contas de demonstração.
+ */
+function initialAccounts(config) {
+  const admin = config.initialAdmin;
+  if (admin) {
+    if (!ADMIN_USERNAME_RE.test(admin.username)) {
+      throw notConfigured('ADMIN_USERNAME inválido: use 3 a 40 caracteres (letras, números, ponto, hífen ou sublinhado).');
+    }
+    if (admin.password.length < 8 || !/[A-Za-z]/.test(admin.password) || !/\d/.test(admin.password)) {
+      throw notConfigured('ADMIN_PASSWORD inválida: use pelo menos 8 caracteres, com letras e números.');
+    }
+    return {
+      coordenador: {
+        nome: admin.nome, username: admin.username, password: admin.password, role: ROLES.COORDENADOR,
+      },
+    };
+  }
+  if (config.env === 'production') {
+    throw notConfigured('Servidor sem utilizadores. Defina ADMIN_USERNAME e ADMIN_PASSWORD para criar o primeiro Coordenador.');
+  }
+  return DEMO_ACCOUNTS;
+}
+
 /**
  * Arranque inicial:
- * - se não existirem utilizadores, cria as três contas de demonstração
+ * - se não existirem utilizadores, cria o primeiro Coordenador (ADMIN_*) ou,
+ *   em desenvolvimento, as três contas de demonstração
  *   (sem elas ninguém conseguiria entrar);
  * - se a base de dados acabou de ser criada e `withDemoData` está activo,
  *   cria também dados escolares totalmente fictícios.
@@ -33,7 +66,7 @@ function seedDatabase({ db, config, clock, withDemoData }) {
     const userIds = {};
 
     if (needsUsers) {
-      for (const [key, account] of Object.entries(DEMO_ACCOUNTS)) {
+      for (const [key, account] of Object.entries(initialAccounts(config))) {
         const user = db.collection('users').insert({
           id: newId(),
           nome: account.nome,
@@ -58,6 +91,8 @@ function seedDemoData({ db, now, today, userIds }) {
   const ago = (days) => addDays(today, -days);
   const ahead = (days) => addDays(today, days);
   const by = userIds.coordenador;
+  // Com um único administrador inicial (ADMIN_*), os registos de exemplo ficam em nome dele.
+  const staffId = userIds.funcionario || userIds.coordenador;
 
   // Estrutura académica
   const manha = add('shifts', { nome: 'Manhã', descricao: 'Das 07h00 às 12h30', createdBy: by });
@@ -128,10 +163,10 @@ function seedDemoData({ db, now, today, userIds }) {
   });
   const o1 = occurrence('Desentendimento físico no recreio',
     'Dois alunos envolveram-se numa discussão que evoluiu para agressão física durante o intervalo.',
-    ago(21), 'grave', [s1, s3], { testemunhas: ['Prof. Armando (Matemática)'], intervenientes: ['Funcionária da cantina'] }, userIds.funcionario);
+    ago(21), 'grave', [s1, s3], { testemunhas: ['Prof. Armando (Matemática)'], intervenientes: ['Funcionária da cantina'] }, staffId);
   const o2 = occurrence('Uso de telemóvel durante a aula',
     'Aluna utilizou o telemóvel repetidamente na aula de Programação, após advertência.',
-    ago(13), 'leve', [s4], { testemunhas: ['Prof.ª Luísa (Programação)'] }, userIds.funcionario);
+    ago(13), 'leve', [s4], { testemunhas: ['Prof.ª Luísa (Programação)'] }, staffId);
   const o3 = occurrence('Danos no laboratório de informática',
     'Três alunos danificaram equipamento do laboratório durante uma aula prática.',
     ago(8), 'media', [s6, s7, s14], { testemunhas: ['Prof. Ricardo (Redes)'] }, userIds.coordenador);
@@ -150,10 +185,10 @@ function seedDemoData({ db, now, today, userIds }) {
   });
   measure(o1, s1, 'Suspensão de 2 dias lectivos', ago(17), ago(18), userIds.coordenador);
   measure(o1, s3, 'Trabalho de interesse comunitário na biblioteca', ago(5), null, userIds.coordenador);
-  measure(o2, s4, 'Advertência verbal e comunicação ao encarregado', ago(12), ago(12), userIds.funcionario);
+  measure(o2, s4, 'Advertência verbal e comunicação ao encarregado', ago(12), ago(12), staffId);
   measure(o3, s6, 'Contribuição para a reparação do material danificado', ahead(2), null, userIds.coordenador);
-  measure(o3, s7, 'Trabalho de interesse comunitário no laboratório', ahead(9), null, userIds.funcionario);
-  measure(o3, s14, 'Participação em palestra sobre conservação de equipamentos', ahead(14), null, userIds.funcionario);
+  measure(o3, s7, 'Trabalho de interesse comunitário no laboratório', ahead(9), null, staffId);
+  measure(o3, s14, 'Participação em palestra sobre conservação de equipamentos', ahead(14), null, staffId);
   measure(o4, s11, 'Suspensão de 3 dias lectivos e reunião com o encarregado', ahead(1), null, userIds.coordenador);
 
   // Contactos e reuniões

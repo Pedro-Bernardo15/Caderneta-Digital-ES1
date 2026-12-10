@@ -2,6 +2,7 @@
 
 const { ok, created } = require('../utils/http');
 const { parseCookies, sessionCookie } = require('../utils/cookies');
+const { clientIp } = require('../utils/clientIp');
 
 /**
  * Controladores: traduzem pedidos HTTP em chamadas aos serviços e devolvem a
@@ -16,7 +17,7 @@ function createControllers({ config, services }) {
   return {
     auth: {
       login: async (req) => {
-        const { user, token, maxAgeSeconds } = await auth.login(req.body, { ip: req.socket.remoteAddress });
+        const { user, token, maxAgeSeconds } = await auth.login(req.body, { ip: clientIp(req, config) });
         return ok({ user }, {
           message: 'Sessão iniciada com sucesso.',
           headers: { 'Set-Cookie': sessionCookie(config, token, maxAgeSeconds) },
@@ -108,6 +109,15 @@ function createControllers({ config, services }) {
     },
 
     health: () => ok({ status: 'ok' }),
+
+    // Raiz da API: evita um 404 confuso ao abrir o endereço no browser.
+    info: () => ok({
+      nome: 'Caderneta Digital API',
+      versao: '1.0.0',
+      estado: 'ok',
+      mensagem: 'Esta é uma API REST. Os recursos estão em /api/... (ex.: POST /api/auth/login).',
+      endpoints: ['/api/health', '/api/auth/login', '/api/auth/me', '/api/students', '/api/occurrences', '/api/measures'],
+    }),
   };
 }
 

@@ -41,7 +41,7 @@ const NOTIFICATION_TYPES = Object.freeze({ REMINDER: 'lembrete', OVERDUE: 'venci
 const COLLECTIONS = Object.freeze([
   'users', 'shifts', 'courses', 'classes', 'turmas', 'students',
   'occurrences', 'measures', 'guardians', 'studentGuardians',
-  'contacts', 'meetings', 'notifications',
+  'contacts', 'meetings', 'notifications', 'sessions',
 ]);
 
 module.exports = {

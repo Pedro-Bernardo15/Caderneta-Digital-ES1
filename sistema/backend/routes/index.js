@@ -22,6 +22,8 @@ const modules = [
 /** Regista todas as rotas da API no router. */
 function registerRoutes(router, { config, services, auth }) {
   const controllers = createControllers({ config, services });
+  router.get('/', controllers.info);
+  router.get('/api', controllers.info);
   router.get('/api/health', controllers.health);
   for (const register of modules) register(router, { controllers, auth });
 }

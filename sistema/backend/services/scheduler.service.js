@@ -2,21 +2,35 @@
 
 /**
  * O actor "Tempo": executa a verificação de prazos no arranque e depois
- * periodicamente. O timer não impede o processo de terminar.
+ * periodicamente (servidor sempre ligado). Em serverless (Vercel) não há
+ * processo permanente: a verificação é chamada pelo Vercel Cron em
+ * GET /api/cron/check-deadlines.
+ *
+ * O timer não impede o processo de terminar.
  */
-function createScheduler({ notifications, config, logger }) {
+function createScheduler({ notifications, db, config, logger }) {
   let timer = null;
 
+  const logResult = (result) => {
+    logger.info(
+      `[prazos] verificadas=${result.verificadas} lembretes=${result.lembretesCriados} vencidas=${result.vencidasCriadas}`,
+    );
+    return result;
+  };
+  const logFailure = (error) => {
+    logger.error('[prazos] falha na verificação:', error);
+    return null;
+  };
+
+  /** Local: síncrono (devolve o resultado). Remoto: devolve uma Promise. */
   function runOnce() {
+    if (db.remote) {
+      return db.exclusive(async () => notifications.checkDeadlines()).then(logResult, logFailure);
+    }
     try {
-      const result = notifications.checkDeadlines();
-      logger.info(
-        `[prazos] verificadas=${result.verificadas} lembretes=${result.lembretesCriados} vencidas=${result.vencidasCriadas}`,
-      );
-      return result;
+      return logResult(notifications.checkDeadlines());
     } catch (error) {
-      logger.error('[prazos] falha na verificação:', error);
-      return null;
+      return logFailure(error);
     }
   }
 

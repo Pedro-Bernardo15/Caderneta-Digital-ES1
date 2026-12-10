@@ -13,7 +13,9 @@ try {
 app.listen()
   .then((port) => {
     console.log(`Caderneta Digital API a escutar em http://${app.config.host}:${port}`);
-    console.log(`Base de dados: ${app.config.dbPath}`);
+    console.log(app.config.storage === 'supabase'
+      ? `Base de dados: Supabase (${app.config.supabase.url})`
+      : `Base de dados: ${app.config.dbPath}`);
     // O "Tempo": verifica prazos no arranque e periodicamente.
     app.scheduler.start();
   })

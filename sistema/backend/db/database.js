@@ -1,7 +1,5 @@
 'use strict';
 
-const fs = require('node:fs');
-const path = require('node:path');
 const { COLLECTIONS } = require('../config/constants');
 const { Collection } = require('./collection');
 
@@ -13,22 +11,41 @@ function emptyData() {
   return data;
 }
 
+/** Garante que todas as colecções existem (compatibilidade com versões anteriores). */
+function normalize(parsed) {
+  const data = { ...emptyData(), ...parsed };
+  for (const name of COLLECTIONS) {
+    if (!Array.isArray(data[name])) data[name] = [];
+  }
+  return data;
+}
+
 /**
- * Base de dados em ficheiro JSON, mantida em memória e persistida de forma
- * atómica (escrita num ficheiro temporário + fsync + rename).
+ * Base de dados mantida em memória, com dois modos de persistência
+ * (escolhidos pelo "driver"):
  *
- * Todas as escritas passam por `transaction()`: se a função lançar um erro, o
- * estado em memória é restaurado e nada é gravado em disco, garantindo que
- * memória e ficheiro nunca ficam inconsistentes.
+ * - Ficheiro (local): carrega o JSON no arranque e grava-o, de forma atómica,
+ *   no fim de cada transacção.
+ * - Remoto (Supabase): o servidor pode ser "serverless" e não guardar estado
+ *   entre pedidos. Por isso, cada pedido (1) recarrega os dados, (2) executa,
+ *   (3) envia à base de dados apenas os registos alterados, numa transacção SQL.
+ *   Os pedidos de uma mesma instância são executados um de cada vez.
+ *
+ * Em ambos os modos, todas as escritas passam por `transaction()`: se a função
+ * lançar um erro, o estado em memória é restaurado e nada é gravado.
  */
 class Database {
-  constructor(filePath) {
-    this.filePath = filePath;
-    this.data = null;
-    this.created = false; // true se o ficheiro foi criado neste arranque
+  constructor(driver) {
+    this.driver = driver;
+    this.remote = driver.remote === true;
+    this.data = emptyData();
+    this.created = false; // true se a base de dados estava vazia ao carregar
+    this.prepare = null; // gancho (remoto): refresh + arranque inicial, definido pela app
     this._depth = 0;
+    this._dirty = new Map();
     this._collections = new Map();
-    this._load();
+    this._tail = Promise.resolve();
+    if (!this.remote) this._loadFromFile();
   }
 
   get inTransaction() {
@@ -41,49 +58,58 @@ class Database {
     return this._collections.get(name);
   }
 
-  _load() {
-    fs.mkdirSync(path.dirname(this.filePath), { recursive: true });
-    const raw = fs.existsSync(this.filePath) ? fs.readFileSync(this.filePath, 'utf8') : '';
+  // ----- Registo de alterações (usado pelo modo remoto) -----
 
-    if (raw.trim() === '') {
+  _entry(name) {
+    let entry = this._dirty.get(name);
+    if (!entry) {
+      entry = { upserts: new Set(), deletes: new Set() };
+      this._dirty.set(name, entry);
+    }
+    return entry;
+  }
+
+  markUpsert(name, id) {
+    const entry = this._entry(name);
+    entry.upserts.add(id);
+    entry.deletes.delete(id);
+  }
+
+  markDelete(name, id) {
+    const entry = this._entry(name);
+    entry.deletes.add(id);
+    entry.upserts.delete(id);
+  }
+
+  _cloneDirty() {
+    const copy = new Map();
+    for (const [name, entry] of this._dirty) {
+      copy.set(name, { upserts: new Set(entry.upserts), deletes: new Set(entry.deletes) });
+    }
+    return copy;
+  }
+
+  // ----- Carregamento -----
+
+  _loadFromFile() {
+    const loaded = this.driver.loadSync();
+    if (loaded === null) {
       this.data = emptyData();
       this.created = true;
-      this._persist();
-      return;
-    }
-
-    let parsed;
-    try {
-      parsed = JSON.parse(raw);
-    } catch {
-      // Nunca sobrescrever um ficheiro corrompido: perder-se-iam os dados.
-      throw new Error(
-        `O ficheiro "${this.filePath}" não contém JSON válido. Corrija-o ou restaure uma cópia antes de arrancar.`,
-      );
-    }
-    if (parsed === null || typeof parsed !== 'object' || Array.isArray(parsed)) {
-      throw new Error(`O ficheiro "${this.filePath}" tem uma estrutura inválida.`);
-    }
-
-    // Garante que todas as colecções existem (compatibilidade com versões anteriores).
-    this.data = { ...emptyData(), ...parsed };
-    for (const name of COLLECTIONS) {
-      if (!Array.isArray(this.data[name])) this.data[name] = [];
+      this.driver.saveSync(this.data);
+    } else {
+      this.data = normalize(loaded);
     }
   }
 
-  /** Escrita atómica: um crash a meio nunca deixa o ficheiro principal truncado. */
-  _persist() {
-    const tmp = `${this.filePath}.${process.pid}.tmp`;
-    const fd = fs.openSync(tmp, 'w');
-    try {
-      fs.writeFileSync(fd, JSON.stringify(this.data, null, 2));
-      fs.fsyncSync(fd);
-    } finally {
-      fs.closeSync(fd);
-    }
-    fs.renameSync(tmp, this.filePath);
+  /** Modo remoto: substitui a memória pelo estado actual da base de dados. */
+  async refresh() {
+    this.data = normalize(await this.driver.load());
+    this._dirty.clear();
+    this.created = COLLECTIONS.every((name) => this.data[name].length === 0);
   }
+
+  // ----- Escrita -----
 
   /**
    * Executa `work` (síncrona) como unidade atómica. Devolve o seu resultado.
@@ -93,21 +119,68 @@ class Database {
     if (this._depth > 0) return work();
 
     const snapshot = structuredClone(this.data);
+    const dirtySnapshot = this._cloneDirty();
     this._depth = 1;
     try {
       const result = work();
       if (result && typeof result.then === 'function') {
         throw new Error('db.transaction() só aceita funções síncronas.');
       }
-      this._persist();
+      if (!this.remote) {
+        this.driver.saveSync(this.data);
+        this._dirty.clear();
+      }
       return result;
     } catch (error) {
       this.data = snapshot;
+      this._dirty = dirtySnapshot;
       throw error;
     } finally {
       this._depth = 0;
     }
   }
+
+  /**
+   * Modo remoto: envia à base de dados os registos alterados desde o último
+   * refresh, todos numa única transacção SQL. Sem alterações não faz pedidos.
+   */
+  async flush() {
+    if (!this.remote || this._dirty.size === 0) return;
+
+    const changes = {};
+    for (const [name, entry] of this._dirty) {
+      const byId = new Map(this.data[name].map((record) => [record.id, record]));
+      const upserts = [...entry.upserts]
+        .map((id) => byId.get(id))
+        .filter(Boolean)
+        .map((record) => ({ id: record.id, data: record }));
+      const deletes = [...entry.deletes];
+      if (upserts.length > 0 || deletes.length > 0) changes[name] = { upserts, deletes };
+    }
+
+    if (Object.keys(changes).length > 0) await this.driver.apply(changes);
+    this._dirty.clear();
+  }
+
+  /**
+   * Corre `work` com acesso exclusivo à base de dados. No modo local é uma
+   * chamada directa. No modo remoto: espera a vez, recarrega os dados, executa
+   * e grava as alterações antes de devolver (importante em serverless, onde a
+   * função pode ser congelada logo após responder).
+   */
+  async exclusive(work) {
+    if (!this.remote) return work();
+
+    const run = this._tail.then(async () => {
+      if (this.prepare) await this.prepare();
+      else await this.refresh();
+      const outcome = await work();
+      await this.flush();
+      return outcome;
+    });
+    this._tail = run.catch(() => {});
+    return run;
+  }
 }
 
-module.exports = { Database };
+module.exports = { Database, emptyData };
