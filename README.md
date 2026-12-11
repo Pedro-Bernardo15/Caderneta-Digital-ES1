@@ -72,6 +72,84 @@ Os requisitos, os actores e os casos de uso seguem o modelo do **Lab #03 — Req
 - [Sprint 2 — 28 de Novembro a 1 de Dezembro de 2026](sprints/sprint-2.md)
 - [Sprint 3 — 2 a 5 de Dezembro de 2026](sprints/sprint-3.md)
 
+## Documentação técnica
+
+**Pré-requisitos:** Node.js 18 ou superior (testado com Node.js 24). O projecto não tem dependências externas, por isso **não é necessário `npm install`**.
+
+1. **Backend** (API REST na porta 3000):
+
+   ```bash
+   cd sistema/backend
+   npm start          # http://127.0.0.1:3000
+   ```
+
+   No primeiro arranque é criado `data/database.json` com as contas de demonstração e dados escolares fictícios. Para arrancar sem esses dados, usar `SEED_DEMO_DATA=false`. As variáveis de ambiente opcionais estão em [`sistema/backend/.env.example`](sistema/backend/.env.example); a publicação online está descrita em [`sistema/backend/DEPLOY.md`](sistema/backend/DEPLOY.md).
+
+2. **Frontend** (servidor estático na porta 3001), noutro terminal:
+
+   ```bash
+   cd sistema/Frontend
+   node serve.mjs     # http://localhost:3001
+   ```
+
+   O CORS do backend já autoriza `localhost:3001` por predefinição. Abrir `http://localhost:3001` no navegador.
+
+3. **Contas de demonstração** (dados fictícios):
+
+   | Perfil | Utilizador | Palavra-passe |
+   |---|---|---|
+   | Coordenador de Turno | `coordenador` | `Coord#2026` |
+   | Direcção | `direcao` | `Direcao#2026` |
+   | Funcionário | `funcionario` | `Func#2026` |
+
+4. **Testes automatizados:**
+
+   ```bash
+   cd sistema/backend
+   npm test           # ou: node --test
+   ```
+
+5. **Estrutura e modelo de dados:** a organização do backend está em [`sistema/backend/README.md`](sistema/backend/README.md); o modelo de dados (colecções, campos e relações) está em [`docs/modelo-de-dados.md`](docs/modelo-de-dados.md).
+
+## Manual do utilizador
+
+A aplicação abre no ecrã de início de sessão. Depois de autenticado, o menu lateral mostra apenas as secções permitidas ao perfil; a sessão dura 8 horas e termina com «Terminar sessão».
+
+| Perfil | Pode fazer |
+|---|---|
+| **Coordenador de Turno** | Tudo: estrutura académica, turmas, alunos, ocorrências, medidas, encarregados, contactos, reuniões, notificações, relatórios e utilizadores. |
+| **Direcção** | Consultar todos os dados, históricos e relatórios; não cria nem altera registos e não gere utilizadores. |
+| **Funcionário** | Consultar dados, criar/editar turmas, alunos, ocorrências e medidas, e acompanhar notificações; não acede a utilizadores nem a relatórios e não escreve encarregados, contactos ou reuniões. |
+
+Fluxos principais:
+
+1. **Turmas e estrutura** — em «Turmas», criar turnos, cursos, classes e turmas; consultar a composição de cada turma.
+2. **Alunos** — em «Alunos», registar um aluno (nome, processo, nascimento, género, turma) ou usar «Editar» para alterar os dados; a ficha do aluno reúne ocorrências, medidas, encarregados, contactos e reuniões.
+3. **Ocorrências** — em «Ocorrências», registar o título, a data, a gravidade, a descrição e **vários alunos**; indicar testemunhas e intervenientes em texto livre.
+4. **Medidas** — na ocorrência, aplicar uma medida a um aluno com prazo; em «Medidas», marcar «Cumprida» quando for cumprida. As medidas por cumprir, próximas do prazo e vencidas aparecem no dashboard.
+5. **Encarregados, contactos e reuniões** — criar um encarregado e associá-lo ao aluno com parentesco; registar contactos e agendar/actualizar reuniões.
+6. **Notificações e relatórios** — o sino mostra as notificações não lidas; «Relatórios» apresenta ocorrências por turma/gravidade e o estado das medidas (Coordenador e Direcção).
+7. **Utilizadores** — o Coordenador cria contas, altera perfil/estado e repõe palavras-passe.
+
+A interface foi verificada com teclado, etiquetas em todos os campos, mensagens de erro que explicam o que corrigir e contraste suficiente; inclui regras responsivas para ecrãs de computador e telemóvel (360 px a 1366 px).
+
+## Relatório de testes
+
+**Testes automatizados do backend** — `cd sistema/backend && npm test` (ou `node --test`). Última execução: **11/12/2026, 90 testes, 90 aprovados, 0 falhas**. Cobrem:
+
+- autenticação, sessões por cookie, logout e bloqueio após tentativas falhadas;
+- palavras-passe (`scrypt` com salt) e validação de datas;
+- matriz de acessos: Coordenador, Direcção (só leitura) e Funcionário (RN04–RN07);
+- CRUD e validação de utilizadores, alunos, turmas, ocorrências, medidas, encarregados, contactos, reuniões e notificações;
+- regras de negócio RN01–RN08, incluindo ocorrências multi-aluno, prazos e transição única da medida;
+- relatórios e indicadores, paginação, router, cookies e erros HTTP.
+
+**Testes manuais no navegador** — fluxos executados com dados fictícios: criar turma; criar e editar aluno; registar ocorrência com vários alunos, testemunhas e intervenientes; aplicar medida e marcá-la como cumprida; criar encarregado e associá-lo; registar contacto; agendar reunião; criar/editar utilizador; marcar notificação como lida. Foram também validados os três perfis (navegação, acções permitidas e redireccionamentos) e a paginação das listas.
+
+**Acessibilidade** — auditoria Lighthouse (WCAG 2.2) às 16 páginas da aplicação (início de sessão + 15 páginas autenticadas): **100 % de acessibilidade em todas**, sem falhas de contraste, etiquetas, nomes acessíveis, cabeçalhos de tabela, ordem de títulos ou landmark principal. Os diálogos têm foco inicial, foco contido e devolvem o foco ao elemento que os abriu.
+
+**Limitações conhecidas** — não há testes E2E automatizados do frontend (a validação é manual e com Lighthouse); a persistência local é um ficheiro JSON; as notificações são apenas dentro da aplicação (o grupo rejeitou SMS/e-mail, com justificação no `processo.md`); não há edição/eliminação de turnos, cursos, classes ou turmas (RF03 pede criar/listar/consultar); os encarregados não têm conta de acesso; o bloqueio de tentativas de login fica em memória por instância em ambiente serverless.
+
 ## Fontes consultadas
 
 - BECK, K. et al. *Manifesto for Agile Software Development* e *Principles behind the Agile Manifesto* (2001). agilemanifesto.org.
