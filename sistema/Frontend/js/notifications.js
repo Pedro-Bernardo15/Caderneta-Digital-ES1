@@ -83,7 +83,7 @@ async function load() {
       <p class="text-muted mb-2">${naoLidas} não lida(s)</p>
       <div class="table-wrap">
         <table class="data-table">
-          <thead><tr><th>Mensagem</th><th>Tipo</th><th>Data</th><th>Estado</th><th></th></tr></thead>
+          <thead><tr><th>Mensagem</th><th>Tipo</th><th>Data</th><th>Estado</th><th><span class="sr-only">Acções</span></th></tr></thead>
           <tbody>
             ${rows.map((n) => `
               <tr style="${n.lida ? '' : 'font-weight:600'}">

@@ -31,6 +31,53 @@ export function toast(message, { type = 'info', title } = {}) {
   setTimeout(close, 5200);
 }
 
+const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+/**
+ * Mantém o foco dentro do diálogo e restaura-o ao elemento que o abriu.
+ * @param {HTMLElement} container
+ * @param {() => void} onEscape
+ */
+function createFocusTrap(container, onEscape) {
+  const previous = document.activeElement;
+  const focusable = () => Array.from(container.querySelectorAll(FOCUSABLE))
+    .filter((el) => !el.hasAttribute('hidden') && (el.offsetWidth || el.offsetHeight || el.getClientRects().length));
+
+  const onKey = (event) => {
+    if (event.key === 'Escape') {
+      onEscape();
+      return;
+    }
+    if (event.key !== 'Tab') return;
+    const items = focusable();
+    if (!items.length) {
+      event.preventDefault();
+      return;
+    }
+    const first = items[0];
+    const last = items[items.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  };
+
+  return {
+    onKey,
+    focusFirst(preferred) {
+      const target = (preferred && container.querySelector(preferred)) || focusable()[0] || container;
+      if (target === container) container.tabIndex = -1;
+      target.focus();
+    },
+    restore() {
+      if (previous instanceof HTMLElement) previous.focus();
+    },
+  };
+}
+
 export function confirmModal({
   title = 'Confirmar',
   message = 'Deseja continuar?',
@@ -59,21 +106,21 @@ export function confirmModal({
 
     const finish = (value) => {
       backdrop.remove();
-      document.removeEventListener('keydown', onKey);
+      document.removeEventListener('keydown', trap.onKey);
+      trap.restore();
       resolve(value);
     };
-    const onKey = (e) => {
-      if (e.key === 'Escape') finish(false);
-    };
+    const trap = createFocusTrap(backdrop, () => finish(false));
 
     backdrop.addEventListener('click', (e) => {
       if (e.target === backdrop) finish(false);
     });
     backdrop.querySelectorAll('[data-cancel]').forEach((btn) => btn.addEventListener('click', () => finish(false)));
     backdrop.querySelector('[data-confirm]').addEventListener('click', () => finish(true));
-    document.addEventListener('keydown', onKey);
+    document.addEventListener('keydown', trap.onKey);
     document.body.appendChild(backdrop);
-    backdrop.querySelector('[data-confirm]').focus();
+    // Focar a acção menos destrutiva; o Tab fica contido no diálogo.
+    trap.focusFirst('[data-cancel]');
   });
 }
 
@@ -95,18 +142,19 @@ export function openModal({ title, contentHtml, footerHtml = '', size = '' }) {
 
   const close = () => {
     backdrop.remove();
-    document.removeEventListener('keydown', onKey);
+    document.removeEventListener('keydown', trap.onKey);
+    trap.restore();
   };
-  const onKey = (e) => {
-    if (e.key === 'Escape') close();
-  };
+  const trap = createFocusTrap(backdrop, close);
 
   backdrop.addEventListener('click', (e) => {
     if (e.target === backdrop) close();
   });
   backdrop.querySelector('[data-close]')?.addEventListener('click', close);
-  document.addEventListener('keydown', onKey);
+  document.addEventListener('keydown', trap.onKey);
   document.body.appendChild(backdrop);
+  // Foco inicial no primeiro campo do formulário; cai para o botão Fechar.
+  trap.focusFirst('input:not([type="hidden"]), select, textarea');
 
   return { el: backdrop, close, body: backdrop.querySelector('.modal__body') };
 }
@@ -124,7 +172,7 @@ export function emptyHtml(title = 'Sem resultados', message = 'Não existem regi
   return `
     <div class="empty-state">
       ${icon('empty')}
-      <h3>${escapeHtml(title)}</h3>
+      <h2>${escapeHtml(title)}</h2>
       <p>${escapeHtml(message)}</p>
     </div>
   `;
@@ -133,7 +181,7 @@ export function emptyHtml(title = 'Sem resultados', message = 'Não existem regi
 export function errorHtml(message = 'Ocorreu um erro.', retryId = null) {
   return `
     <div class="error-state">
-      <h3>Não foi possível carregar</h3>
+      <h2>Não foi possível carregar</h2>
       <p>${escapeHtml(message)}</p>
       ${retryId ? `<button type="button" class="btn btn-secondary" id="${escapeHtml(retryId)}">Tentar novamente</button>` : ''}
     </div>

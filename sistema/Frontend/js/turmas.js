@@ -89,17 +89,17 @@ function render() {
 
     <div class="panel-grid mb-2">
       <section class="card">
-        <div class="card__header"><h3>Turnos</h3></div>
+        <div class="card__header"><h2>Turnos</h2></div>
         ${listSimple(cache.shifts, 'Nenhum turno')}
       </section>
       <section class="card">
-        <div class="card__header"><h3>Cursos</h3></div>
+        <div class="card__header"><h2>Cursos</h2></div>
         ${listSimple(cache.courses, 'Nenhum curso')}
       </section>
     </div>
 
     <section class="card mb-2">
-      <div class="card__header"><h3>Classes</h3></div>
+      <div class="card__header"><h2>Classes</h2></div>
       ${cache.classes.length ? `
         <div class="table-wrap">
           <table class="data-table">
@@ -115,7 +115,7 @@ function render() {
     </section>
 
     <section class="card">
-      <div class="card__header"><h3>Turmas</h3></div>
+      <div class="card__header"><h2>Turmas</h2></div>
       <div id="turmas-table"></div>
     </section>
   `;
@@ -165,7 +165,7 @@ function renderTurmasTable(list) {
             <th>Classe</th>
             <th>Ano lectivo</th>
             <th>Alunos</th>
-            <th></th>
+            <th><span class="sr-only">Acções</span></th>
           </tr>
         </thead>
         <tbody>
@@ -204,7 +204,7 @@ async function openTurmaDetail(id) {
         ${(t.alunos || []).length ? `
           <div class="table-wrap">
             <table class="data-table">
-              <thead><tr><th>Nome</th><th>N.º processo</th><th>Estado</th><th></th></tr></thead>
+              <thead><tr><th>Nome</th><th>N.º processo</th><th>Estado</th><th><span class="sr-only">Acções</span></th></tr></thead>
               <tbody>
                 ${(t.alunos || []).map((a) => `
                   <tr>

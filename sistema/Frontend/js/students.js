@@ -124,7 +124,7 @@ async function loadList() {
               <th>Turma</th>
               <th>Turno</th>
               <th>Estado</th>
-              <th></th>
+              <th><span class="sr-only">Acções</span></th>
             </tr>
           </thead>
           <tbody>

@@ -157,11 +157,16 @@ async function loadNotificationBadge() {
     const count = res.meta?.naoLidas ?? 0;
     const badge = document.getElementById('notif-badge');
     if (!badge) return;
+    const link = document.getElementById('notif-link');
     if (count > 0) {
-      badge.textContent = count > 99 ? '99+' : String(count);
+      const display = count > 99 ? '99+' : String(count);
+      badge.textContent = display;
       badge.classList.remove('hidden');
+      // O nome acessível tem de conter o texto visível do badge (WCAG 2.5.3).
+      link?.setAttribute('aria-label', `Notificações (${display} não lidas)`);
     } else {
       badge.classList.add('hidden');
+      link?.setAttribute('aria-label', 'Notificações');
     }
   } catch {
     // silencioso — badge é auxiliar

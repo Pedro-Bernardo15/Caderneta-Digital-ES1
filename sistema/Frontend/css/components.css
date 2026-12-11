@@ -416,8 +416,8 @@ table.data-table {
   opacity: 0.55;
 }
 
-.empty-state h3,
-.error-state h3 {
+.empty-state h2,
+.error-state h2 {
   margin-bottom: 0.35rem;
 }
 

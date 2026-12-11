@@ -122,7 +122,7 @@ async function loadList() {
               <th>Prazo</th>
               <th>Estado</th>
               <th>Ocorrência</th>
-              <th></th>
+              <th><span class="sr-only">Acções</span></th>
             </tr>
           </thead>
           <tbody>

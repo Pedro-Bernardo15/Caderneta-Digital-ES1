@@ -63,7 +63,7 @@ async function load() {
           <div class="detail-item"><dt>Responsável</dt><dd>${escapeHtml(occurrence.responsavelNome || occurrence.createdByNome || '—')}</dd></div>
           <div class="detail-item"><dt>Total de medidas</dt><dd>${medidas.length}</dd></div>
         </dl>
-        <h3>Descrição</h3>
+        <h2>Descrição</h2>
         <p style="white-space:pre-wrap">${escapeHtml(occurrence.descricao)}</p>
       </section>
 
@@ -73,7 +73,7 @@ async function load() {
           ${alunos.length ? `
             <div class="table-wrap">
               <table class="data-table">
-                <thead><tr><th>Aluno</th><th>Processo</th><th></th></tr></thead>
+                <thead><tr><th>Aluno</th><th>Processo</th><th><span class="sr-only">Acções</span></th></tr></thead>
                 <tbody>
                   ${alunos.map((a) => `
                     <tr>

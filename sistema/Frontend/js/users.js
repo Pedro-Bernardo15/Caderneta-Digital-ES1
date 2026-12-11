@@ -73,7 +73,7 @@ async function load() {
     list.innerHTML = `
       <div class="table-wrap">
         <table class="data-table">
-          <thead><tr><th>Nome</th><th>Utilizador</th><th>Perfil</th><th>Estado</th><th>Criado</th><th></th></tr></thead>
+          <thead><tr><th>Nome</th><th>Utilizador</th><th>Perfil</th><th>Estado</th><th>Criado</th><th><span class="sr-only">Acções</span></th></tr></thead>
           <tbody>
             ${rows.map((u) => `
               <tr>

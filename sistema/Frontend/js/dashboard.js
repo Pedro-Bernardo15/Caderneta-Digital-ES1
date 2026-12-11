@@ -117,7 +117,7 @@ function renderOccurrences(list) {
   return `
     <div class="table-wrap">
       <table class="data-table">
-        <thead><tr><th>Título</th><th>Data</th><th>Gravidade</th><th></th></tr></thead>
+        <thead><tr><th>Título</th><th>Data</th><th>Gravidade</th><th><span class="sr-only">Acções</span></th></tr></thead>
         <tbody>
           ${list.slice(0, 6).map((o) => `
             <tr>
