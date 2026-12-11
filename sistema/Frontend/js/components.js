@@ -174,7 +174,7 @@ export function setButtonLoading(btn, loading, loadingText = 'A processar…') {
   }
 }
 
-export function renderPagination(meta, { onPage }) {
+export function renderPagination(meta, { onPage } = {}) {
   if (!meta || !meta.totalPages || meta.totalPages <= 1) {
     return meta?.total != null
       ? `<div class="pagination"><span>${meta.total} registo(s)</span></div>`

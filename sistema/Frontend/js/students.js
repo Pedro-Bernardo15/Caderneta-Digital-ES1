@@ -39,6 +39,17 @@ async function boot() {
 
   renderShell();
   await loadList();
+
+  // RF04: abrir directamente o formulário de edição (ex.: link da página de detalhes).
+  const editId = getQueryParam('edit');
+  if (editId && canWrite(user)) {
+    try {
+      const res = await http.get(`/api/students/${encodeURIComponent(editId)}`);
+      openStudentForm(res.data);
+    } catch (err) {
+      showApiError(err);
+    }
+  }
 }
 
 function renderShell() {
@@ -125,6 +136,7 @@ async function loadList() {
                 <td>${escapeHtml(a.turnoNome || '—')}</td>
                 <td>${badgeEstadoAluno(a.estado)}</td>
                 <td class="actions">
+                  ${canWrite(currentUser()) ? `<button type="button" class="btn btn-ghost btn-sm" data-edit="${escapeHtml(a.id)}">Editar</button>` : ''}
                   <a class="btn btn-ghost btn-sm" href="aluno-detalhes.html?id=${encodeURIComponent(a.id)}">Detalhes</a>
                 </td>
               </tr>
@@ -137,6 +149,17 @@ async function loadList() {
     bindPagination(document.getElementById('alunos-pag'), (page) => {
       state.page = page;
       loadList();
+    });
+
+    list.querySelectorAll('[data-edit]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        try {
+          const res = await http.get(`/api/students/${encodeURIComponent(btn.dataset.edit)}`);
+          openStudentForm(res.data);
+        } catch (err) {
+          showApiError(err);
+        }
+      });
     });
   } catch (err) {
     showApiError(err);

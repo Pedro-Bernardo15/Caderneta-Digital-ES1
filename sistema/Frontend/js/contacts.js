@@ -10,6 +10,7 @@ import { icon } from './icons.js';
 
 const MEIOS = ['telefone', 'sms', 'whatsapp', 'email', 'presencial', 'carta', 'outro'];
 const root = document.getElementById('contactos-root');
+let selectedStudent = null;
 
 async function boot() {
   const user = await initAppShell({
@@ -56,6 +57,7 @@ async function boot() {
         btn.addEventListener('click', () => {
           results.classList.add('hidden');
           document.getElementById('aluno-search').value = btn.textContent;
+          selectedStudent = rows.find((r) => r.id === btn.dataset.id) || { id: btn.dataset.id, nome: btn.textContent };
           loadForStudent(btn.dataset.id);
         });
       });
@@ -104,13 +106,19 @@ function openCreate() {
     contentHtml: `
       <form id="form-c">
         <div class="field mb-2">
-          <label>Aluno (ID)</label>
-          <input name="alunoId" required placeholder="Cole o ID ou use a ficha do aluno" />
+          <label for="c-aluno">Aluno</label>
+          <input id="c-aluno" type="search" placeholder="Pesquisar por nome ou n.º de processo…" autocomplete="off" />
+          <div id="c-aluno-results" class="search-results hidden"></div>
+          <input type="hidden" name="alunoId" value="${escapeHtml(selectedStudent?.id || '')}" />
+          <p class="hint" id="c-aluno-picked">${selectedStudent ? `Seleccionado: ${escapeHtml(selectedStudent.nome)}` : 'Nenhum aluno seleccionado.'}</p>
           <span class="error-msg"></span>
         </div>
         <div class="field mb-2">
-          <label>Encarregado (ID)</label>
-          <input name="encarregadoId" required />
+          <label for="c-guardian">Encarregado</label>
+          <input id="c-guardian" type="search" placeholder="Pesquisar por nome…" autocomplete="off" />
+          <div id="c-guardian-results" class="search-results hidden"></div>
+          <input type="hidden" name="encarregadoId" />
+          <p class="hint" id="c-guardian-picked">Nenhum encarregado seleccionado.</p>
           <span class="error-msg"></span>
         </div>
         <div class="field mb-2">
@@ -136,24 +144,36 @@ function openCreate() {
       <button type="button" class="btn btn-primary" id="save">Guardar</button>`,
   });
   modal.el.querySelector('[data-close-modal]')?.addEventListener('click', modal.close);
+  bindContactPicker(modal.el, 'c-aluno', 'c-aluno-results', 'c-aluno-picked', 'alunoId', '/api/students', (s) => `${s.numeroProcesso || ''}`);
+  bindContactPicker(modal.el, 'c-guardian', 'c-guardian-results', 'c-guardian-picked', 'encarregadoId', '/api/guardians', (g) => `${g.contacto || g.email || ''}`);
   modal.el.querySelector('#save')?.addEventListener('click', async () => {
     const form = modal.el.querySelector('#form-c');
     const btn = modal.el.querySelector('#save');
     clearFieldErrors(form);
+
+    const missing = [];
+    if (!form.alunoId.value) missing.push({ field: 'alunoId', message: 'Seleccione o aluno.' });
+    if (!form.encarregadoId.value) missing.push({ field: 'encarregadoId', message: 'Seleccione o encarregado.' });
+    if (missing.length) {
+      applyFieldErrors(form, missing);
+      return;
+    }
+
     setButtonLoading(btn, true, 'A guardar…');
     try {
       let data = form.data.value;
       if (data && data.includes('T')) data = data.slice(0, 16);
       await http.post('/api/contacts', {
-        alunoId: form.alunoId.value.trim(),
-        encarregadoId: form.encarregadoId.value.trim(),
+        alunoId: form.alunoId.value,
+        encarregadoId: form.encarregadoId.value,
         data,
         meioContacto: form.meioContacto.value,
         resumo: form.resumo.value.trim(),
       });
       toast('Contacto registado.', { type: 'success' });
+      const alunoId = form.alunoId.value;
       modal.close();
-      if (form.alunoId.value) loadForStudent(form.alunoId.value.trim());
+      if (alunoId) loadForStudent(alunoId);
     } catch (err) {
       showApiError(err);
       if (err.errors) applyFieldErrors(form, err.errors);
@@ -161,6 +181,45 @@ function openCreate() {
       setButtonLoading(btn, false);
     }
   });
+}
+
+/** Pesquisa por nome e guarda o ID escolhido num campo oculto (evita pedir UUIDs ao utilizador). */
+function bindContactPicker(modal, inputId, resultsId, pickedId, fieldName, endpoint, subtitle) {
+  const input = modal.querySelector(`#${inputId}`);
+  const results = modal.querySelector(`#${resultsId}`);
+  const picked = modal.querySelector(`#${pickedId}`);
+  const hidden = modal.querySelector(`[name="${fieldName}"]`);
+  const form = modal.querySelector('#form-c');
+
+  input.addEventListener('input', debounce(async () => {
+    const q = input.value.trim();
+    if (q.length < 2) {
+      results.classList.add('hidden');
+      return;
+    }
+    try {
+      const res = await http.get(`${endpoint}?search=${encodeURIComponent(q)}&limit=6`);
+      const rows = res.data || [];
+      results.innerHTML = rows.map((item) => `
+        <button type="button" data-id="${escapeHtml(item.id)}">
+          <strong>${escapeHtml(item.nome)}</strong>${subtitle(item) ? ` · ${escapeHtml(subtitle(item))}` : ''}
+        </button>
+      `).join('') || '<button type="button" disabled>Sem resultados</button>';
+      results.classList.remove('hidden');
+      results.querySelectorAll('button[data-id]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const item = rows.find((r) => r.id === btn.dataset.id);
+          hidden.value = btn.dataset.id;
+          picked.textContent = item ? `Seleccionado: ${item.nome}` : 'Seleccionado.';
+          input.value = item ? item.nome : btn.textContent.trim();
+          results.classList.add('hidden');
+          clearFieldErrors(form);
+        });
+      });
+    } catch (err) {
+      showApiError(err);
+    }
+  }, 280));
 }
 
 boot();

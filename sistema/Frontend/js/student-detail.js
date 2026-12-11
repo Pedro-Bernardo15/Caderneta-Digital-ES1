@@ -35,6 +35,7 @@ async function boot() {
 
     if (canWrite(currentUser())) {
       setPageActions(`
+        <a class="btn btn-secondary" href="alunos.html?edit=${encodeURIComponent(id)}">Editar aluno</a>
         <a class="btn btn-secondary" href="ocorrencia-form.html?alunoId=${encodeURIComponent(id)}">Registar ocorrência</a>
       `);
     }
