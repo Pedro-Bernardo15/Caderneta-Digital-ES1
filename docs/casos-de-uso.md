@@ -8,7 +8,7 @@ O código-fonte PlantUML está em [`casos-de-uso.puml`](casos-de-uso.puml) e a i
 
 No diagrama, as elipses mostram apenas o **nome** do caso de uso; o identificador `UCxx` fica na tabela seguinte e nas especificações, como manda o UML.
 
-**Método:** Seguimos o Lab #03: um caso de uso é um **objectivo do utilizador**, contado do princípio ao fim. Por isso, **entrar no sistema não é um caso de uso** — é pré-condição de todos os outros — e um passo interno (como associar alunos) não é uma elipse separada. O modelo de especificação tem dez campos: identificador e nome, actor principal, actores secundários, descrição breve, pré-condições, fluxo principal, fluxos alternativos, pós-condições, regras de negócio e requisitos não funcionais.
+**Método:** Um caso de uso é um **objectivo do utilizador**, contado do princípio ao fim. Por isso, **entrar no sistema não é um caso de uso** — é pré-condição de todos os outros — e um passo interno (como associar alunos) não é uma elipse separada. O modelo de especificação tem dez campos: identificador e nome, actor principal, actores secundários, descrição breve, pré-condições, fluxo principal, fluxos alternativos, pós-condições, regras de negócio e requisitos não funcionais.
 
 ## Lista de casos de uso
 
