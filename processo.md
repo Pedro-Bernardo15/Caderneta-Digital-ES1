@@ -243,3 +243,21 @@ Estas regras aplicam-se a texto, código e configuração produzidos com apoio d
 8. **Responsabilidade final humana.** O grupo responde pelo produto, pelo processo e pelo incremento. A IA é uma ferramenta de apoio, como o Git ou o quadro, e não um membro da equipa.
 
 **Usos permitidos e úteis:** gerar exemplos de testes, explicar mensagens de erro, sugerir estruturas de tabelas, rever ortografia e produzir primeiras versões de texto que depois são corrigidas. **Usos proibidos:** inventar resultados, fabricar dados ou referências, gerar registos de sprint que não correspondam ao que aconteceu e alterar o repositório sem revisão humana.
+
+---
+
+## Fecho da Parte II (actividades 9 a 14)
+
+Este ficheiro cobre o acordo de trabalho das actividades 1 a 8. O resto do laboratório está registado nos documentos seguintes:
+
+| Actividade | Onde está |
+|---|---|
+| 9 — Repositório e quadro | [`README.md`](README.md#actividade-9--repositório-e-quadro) |
+| 10 — Lista do produto e casos de uso | [`docs/requisitos.md`](docs/requisitos.md) e [`docs/casos-de-uso.md`](docs/casos-de-uso.md) |
+| 11 a 14 — incremento, sprints, fluxo e fecho | [`docs/actividades-11-14.md`](docs/actividades-11-14.md) |
+| Registo de cada sprint | [`sprints/`](sprints/) |
+| Processo e evidências | [`docs/processo-e-evidencias.md`](docs/processo-e-evidencias.md) |
+| Relatório final | [`docs/relatorio-final.md`](docs/relatorio-final.md) |
+
+O perfil **Funcionário** foi reduzido, em 12/12/2026, a leitura de turmas/alunos e ao registo de ocorrências/medidas. A decisão está justificada em [`docs/requisitos.md`](docs/requisitos.md) e implementada em `sistema/backend/config/permissions.js`.
+

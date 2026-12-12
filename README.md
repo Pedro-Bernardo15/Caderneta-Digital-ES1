@@ -7,9 +7,10 @@ Projecto integrador de **Engenharia de Software I — Lab #02 (Métodos ágeis c
 - **Membros:** `Pedro Bernardo, David De Brito, Faustino Marcos, Guilherme Mota`
 - **Repositório:** `https://github.com/Pedro-Bernardo15/Caderneta-Digital-ES1.git`
 - **Quadro Kanban (GitHub Projects):** [Caderneta Digital — Grupo S/N](https://github.com/users/Pedro-Bernardo15/projects/3)
-- **Aplicação publicada:** — (a versão executável da Sprint 1 está na etiqueta [`sprint-1`](https://github.com/Pedro-Bernardo15/Caderneta-Digital-ES1/tree/sprint-1))
+- **Aplicação:** corre localmente a partir de `sistema/backend` (porta 3000) e `sistema/Frontend` (porta 3001); ver «Documentação técnica».
+- **Relatório final:** [`docs/relatorio-final.md`](docs/relatorio-final.md) · [`ES1_M3_LAB02_Grupo.pdf`](ES1_M3_LAB02_Grupo.pdf)
 
-Este repositório contém os resultados das **actividades 1 a 8** da Parte I do laboratório, registados no ficheiro [`processo.md`](processo.md), conforme pedido no guia:
+Este repositório contém os resultados das **actividades 1 a 14** do laboratório. As actividades 1 a 8 estão no ficheiro [`processo.md`](processo.md), conforme pedido no guia:
 
 - **Actividade 1 — Manifesto Ágil:** secção [“Valores do grupo”](processo.md#valores-do-grupo-actividade-1).
 - **Actividade 2 — Responsabilidades no Scrum:** secção [“Equipa”](processo.md#equipa-actividade-2).
@@ -46,7 +47,7 @@ O repositório e o quadro estão configurados para o trabalho das cinco sprints.
 | Sprint 4 | 6 a 9 de Dezembro de 2026 |
 | Sprint 5 | 10 a 13 de Dezembro de 2026 |
 
-**Imagens para o relatório:** capturar a vista «Lista do Produto», a vista «Sprint actual» e o campo de iteração com as cinco sprints. As capturas acompanham o relatório, não ficam no repositório.
+**Imagens para o relatório:** as capturas reais da aplicação estão em [`docs/capturas/`](docs/capturas/) e são usadas no [`docs/relatorio-final.md`](docs/relatorio-final.md).
 
 ## Actividade 10 — Lista do produto e casos de uso
 
@@ -71,6 +72,15 @@ Os requisitos, os actores e os casos de uso seguem o modelo do **Lab #03 — Req
 - [Sprint 1 — 24 a 27 de Novembro de 2026](sprints/sprint-1.md)
 - [Sprint 2 — 28 de Novembro a 1 de Dezembro de 2026](sprints/sprint-2.md)
 - [Sprint 3 — 2 a 5 de Dezembro de 2026](sprints/sprint-3.md)
+- [Sprint 4 — 6 a 9 de Dezembro de 2026](sprints/sprint-4.md)
+- [Sprint 5 — 10 a 13 de Dezembro de 2026](sprints/sprint-5.md)
+
+## Fecho da Parte II
+
+- [Actividades 11 a 14 — incremento, sprints, fluxo e fecho](docs/actividades-11-14.md)
+- [Processo e evidências — commits, issues, PRs, etiquetas e testes](docs/processo-e-evidencias.md)
+- [Relatório final](docs/relatorio-final.md) · [`ES1_M3_LAB02_Grupo.pdf`](ES1_M3_LAB02_Grupo.pdf)
+- [Capturas da aplicação](docs/capturas/)
 
 ## Documentação técnica
 
