@@ -235,7 +235,7 @@ users 1 ─── N registos criados (createdBy)
 | Uma medida tem prazo válido e não anterior à ocorrência | RN02, no serviço de medidas. |
 | A medida nasce `Por cumprir` e só passa a `Cumprida` pelo endpoint próprio | RN03. |
 | Não é possível remover o último Coordenador activo | RN04. |
-| A Direcção só lê; o Funcionário não acede a utilizadores nem a relatórios | Matriz `ACCESS` (`config/permissions.js`). |
+| A Direcção só lê; o Funcionário não cria nem altera turmas/alunos, não acede a utilizadores nem a relatórios | Matriz `ACCESS` (`config/permissions.js`). |
 | Encarregados, contactos e reuniões são escritos só pelo Coordenador | RN07. |
 | Um contacto exige um encarregado associado ao aluno | RN07, no serviço de contactos. |
 | As referências (`turmaId`, `cursoId`, `alunoIds`, …) têm de existir | Validação dos serviços (422). |

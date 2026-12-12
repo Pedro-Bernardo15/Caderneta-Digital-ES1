@@ -110,9 +110,9 @@ Perfis: **C** Coordenador · **D** Direcção · **F** Funcionário.
 | `GET /api/courses` · `POST /api/courses` | C D F · C | Cursos |
 | `GET /api/classes` · `POST /api/classes` | C D F · C | Classes (`?cursoId=`) |
 | `GET /api/turmas`, `GET /api/turmas/:id` | C D F | Turmas (`?turnoId&cursoId&classeId&anoLectivo`) |
-| `POST /api/turmas` | C F | Registar turma |
+| `POST /api/turmas` | C | Registar turma |
 | `GET /api/students`, `GET /api/students/:id` | C D F | Alunos (`?turmaId&turnoId&estado&search`) |
-| `POST /api/students`, `PUT /api/students/:id` | C F | Registar/editar aluno |
+| `POST /api/students`, `PUT /api/students/:id` | C | Registar/editar aluno |
 | `GET /api/students/:id/history` | C D F | Histórico individual (`?ordem=desc`) |
 | `GET /api/occurrences`, `GET /api/occurrences/:id` | C D F | Ocorrências (`?alunoId&turmaId&gravidade&de&ate&search`) |
 | `POST /api/occurrences`, `PUT /api/occurrences/:id` | C F | Registar/editar (RN01: ≥ 1 aluno) |
@@ -143,7 +143,7 @@ Perfis: **C** Coordenador · **D** Direcção · **F** Funcionário.
 | RN03 | Medida nasce `Por cumprir`. Enviar `estado` ou `dataCumprimento` na criação devolve 422. Só `PATCH …/complete` a passa a `Cumprida` (uma única vez). |
 | RN04 | `/api/users*` só para o Coordenador; nunca se remove o último Coordenador activo; alterar perfil/estado/palavra-passe termina as sessões do utilizador. |
 | RN05 | A Direcção só tem `GET`. |
-| RN06 | O Funcionário não acede a utilizadores nem a relatórios. |
+| RN06 | O Funcionário lê turmas/alunos e regista ocorrências e medidas; não cria nem altera turmas/alunos, não acede a utilizadores nem a relatórios. |
 | RN07 | Encarregados, contactos e reuniões são escritos apenas pelo Coordenador; um contacto exige encarregado associado ao aluno. |
 | RN08 | `testemunhas` e `intervenientes` são texto livre (professores não têm conta). |
 
@@ -159,7 +159,7 @@ O "Tempo" (`services/scheduler.service.js`) verifica as medidas no arranque e a 
 ## Decisões de interpretação
 
 - **Leitura para todos os perfis** em turnos, cursos, classes, encarregados, contactos e reuniões: são dados que já aparecem no histórico individual, que os três perfis consultam. A escrita segue as regras RN04–RN07.
-- **Estrutura base** (turnos, cursos, classes) é criada só pelo Coordenador; **turmas** também pelo Funcionário (RN06).
+- **Estrutura base, turmas e alunos** são criados e alterados só pelo Coordenador; o Funcionário consulta-os e regista ocorrências e medidas (RN06).
 - **Sessões na base de dados** (colecção `sessions`, guardando só o SHA-256 do token): sobrevivem a reinícios e funcionam em serverless. Expiram ao fim de 8 h (`config/config.js`); o logout apaga-as.
 - **Modo Supabase**: cada pedido carrega as tabelas, executa e grava só os registos alterados numa transacção SQL (`caderneta_apply`). Pedidos da mesma instância correm um de cada vez. É adequado para demonstração e escolas pequenas; para muito tráfego seria preciso consultar com SQL em vez de carregar tudo.
 - **Limitação do bloqueio de login em serverless**: o contador de tentativas falhadas fica em memória de cada instância, pelo que protege menos do que num servidor único.

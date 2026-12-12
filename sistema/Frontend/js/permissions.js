@@ -17,8 +17,14 @@ export function can(user, accessKey) {
   return Array.isArray(list) && list.includes(user.role);
 }
 
+/** Registo diário: ocorrências e medidas (Coordenador e Funcionário). */
 export function canWrite(user) {
   return can(user, 'write');
+}
+
+/** Estrutura académica, turmas e alunos: apenas o Coordenador. */
+export function canManageAcademic(user) {
+  return can(user, 'coordinatorOnly');
 }
 
 export function canManageUsers(user) {

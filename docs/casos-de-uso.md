@@ -14,7 +14,7 @@ No diagrama, as elipses mostram apenas o **nome** do caso de uso; o identificado
 
 | UC | Caso de uso | Actor principal | Actores secundários | Fluxo principal (resumo) | RF / RNF / RN | Issue |
 |---|---|---|---|---|---|---|
-| UC01 | Gerir turmas e alunos | Coordenador de Turno, Funcionário | — | Criar turma/turno/curso/classe → registar aluno → consultar lista. | RF03, RF04; RNF01–RNF03 | [#2](https://github.com/Pedro-Bernardo15/Caderneta-Digital-ES1/issues/2) |
+| UC01 | Gerir turmas e alunos | Coordenador de Turno | — | Criar turma/turno/curso/classe → registar aluno → consultar lista. | RF03, RF04; RNF01–RNF03 | [#2](https://github.com/Pedro-Bernardo15/Caderneta-Digital-ES1/issues/2) |
 | UC02 | Registar ocorrência | Coordenador de Turno, Funcionário | — | Preencher descrição e data → seleccionar alunos → indicar testemunhas → guardar. | RF05, RF06; RN01; RNF01–RNF04 | [#3](https://github.com/Pedro-Bernardo15/Caderneta-Digital-ES1/issues/3) |
 | UC03 | Registar medida | Coordenador de Turno, Funcionário | — | Escolher aluno envolvido → descrever medida → definir prazo → guardar. | RF07; RN02, RN03; RNF01–RNF04 | [#4](https://github.com/Pedro-Bernardo15/Caderneta-Digital-ES1/issues/4) |
 | UC04 | Registar cumprimento | Coordenador de Turno, Funcionário | — | Consultar medida → registar cumprimento → actualizar estado. | RF08; RN03; RNF01, RNF04 | [#4](https://github.com/Pedro-Bernardo15/Caderneta-Digital-ES1/issues/4) |

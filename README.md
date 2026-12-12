@@ -119,7 +119,7 @@ A aplicação abre no ecrã de início de sessão. Depois de autenticado, o menu
 |---|---|
 | **Coordenador de Turno** | Tudo: estrutura académica, turmas, alunos, ocorrências, medidas, encarregados, contactos, reuniões, notificações, relatórios e utilizadores. |
 | **Direcção** | Consultar todos os dados, históricos e relatórios; não cria nem altera registos e não gere utilizadores. |
-| **Funcionário** | Consultar dados, criar/editar turmas, alunos, ocorrências e medidas, e acompanhar notificações; não acede a utilizadores nem a relatórios e não escreve encarregados, contactos ou reuniões. |
+| **Funcionário** | Consultar turmas, alunos, históricos e notificações; registar e acompanhar ocorrências e medidas. Não cria nem altera turmas/alunos, não acede a utilizadores nem a relatórios e não escreve encarregados, contactos ou reuniões. |
 
 Fluxos principais:
 
@@ -135,7 +135,7 @@ A interface foi verificada com teclado, etiquetas em todos os campos, mensagens 
 
 ## Relatório de testes
 
-**Testes automatizados do backend** — `cd sistema/backend && npm test` (ou `node --test`). Última execução: **11/12/2026, 90 testes, 90 aprovados, 0 falhas**. Cobrem:
+**Testes automatizados do backend** — `cd sistema/backend && npm test` (ou `node --test`). Última execução: **12/12/2026, 90 testes, 90 aprovados, 0 falhas**. Cobrem:
 
 - autenticação, sessões por cookie, logout e bloqueio após tentativas falhadas;
 - palavras-passe (`scrypt` com salt) e validação de datas;
@@ -144,7 +144,7 @@ A interface foi verificada com teclado, etiquetas em todos os campos, mensagens 
 - regras de negócio RN01–RN08, incluindo ocorrências multi-aluno, prazos e transição única da medida;
 - relatórios e indicadores, paginação, router, cookies e erros HTTP.
 
-**Testes manuais no navegador** — fluxos executados com dados fictícios: criar turma; criar e editar aluno; registar ocorrência com vários alunos, testemunhas e intervenientes; aplicar medida e marcá-la como cumprida; criar encarregado e associá-lo; registar contacto; agendar reunião; criar/editar utilizador; marcar notificação como lida. Foram também validados os três perfis (navegação, acções permitidas e redireccionamentos) e a paginação das listas.
+**Testes manuais no navegador** — fluxos executados com dados fictícios: criar turma; criar e editar aluno (Coordenador); registar ocorrência com vários alunos, testemunhas e intervenientes; aplicar medida e marcá-la como cumprida; criar encarregado e associá-lo; registar contacto; agendar reunião; criar/editar utilizador; marcar notificação como lida. Foram também validados os três perfis (navegação, acções permitidas e redireccionamentos) e a paginação das listas, incluindo a confirmação de que o Funcionário só consulta turmas/alunos e regista ocorrências/medidas.
 
 **Acessibilidade** — auditoria Lighthouse (WCAG 2.2) às 16 páginas da aplicação (início de sessão + 15 páginas autenticadas): **100 % de acessibilidade em todas**, sem falhas de contraste, etiquetas, nomes acessíveis, cabeçalhos de tabela, ordem de títulos ou landmark principal. Os diálogos têm foco inicial, foco contido e devolvem o foco ao elemento que os abriu.
 

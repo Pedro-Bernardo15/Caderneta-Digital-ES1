@@ -1,6 +1,6 @@
 # Documento de requisitos — Caderneta Digital do Coordenador de Turno
 
-Versão: Sprint 1 (27 de Novembro de 2026); revista em 4 de Dezembro de 2026 para alinhar as histórias com as issues #1–#10; reorganizada em 8 de Dezembro de 2026 segundo o método do **Lab #03 — Requisitos e casos de uso**.
+Versão: Sprint 1 (27 de Novembro de 2026); revista em 4 de Dezembro de 2026 para alinhar as histórias com as issues #1–#10; reorganizada em 8 de Dezembro de 2026 segundo o método do **Lab #03 — Requisitos e casos de uso**; ajustada em 12 de Dezembro de 2026 para reduzir o perfil Funcionário à leitura de turmas/alunos e ao registo de ocorrências/medidas.
 
 Base: pedidos do coordenador de turno, cenários e requisitos de interface do enunciado do Lab #02. Método: Lab #03 (requisitos funcionais na forma «O sistema deve permitir que…», com a origem; requisitos não funcionais nas três famílias, mensuráveis; regras de negócio separadas; actores com tipo; casos de uso ao nível do objectivo do utilizador). Referências metodológicas: Sommerville (2016), Pressman e Maxim (2020), Wiegers e Beatty (2013), Cockburn (2001), Larman (2004) e OMG UML 2.5.1 (2017).
 
@@ -12,8 +12,10 @@ O Lab #03 define actor como o papel desempenhado por alguém — ou por algo —
 |---|---|---|---|---|
 | Coordenador de Turno | Humano | Utilizador principal; regista ocorrências e acompanha medidas. | `coordenador` | Tudo: gerir utilizadores, turmas, alunos, ocorrências, medidas e relatórios. |
 | Direcção | Humano | Consulta indicadores e históricos para decisões. | `direcao` | Só leitura: turmas, alunos, histórico, ocorrências e relatórios. |
-| Funcionário | Humano | Testemunha e apoio no registo diário. | `funcionario` | Regista e consulta turmas, alunos, ocorrências e medidas; edita apenas os dados dos alunos (RF04); não gere utilizadores nem vê relatórios. |
+| Funcionário | Humano | Testemunha e apoio no registo diário. | `funcionario` | Consulta turmas, alunos, histórico e notificações; regista e acompanha ocorrências e medidas. Não cria nem altera turmas/alunos, não gere utilizadores nem vê relatórios. |
 | Tempo | Não humano | Acciona os prazos e a geração automática de lembretes quando uma medida se aproxima do fim do prazo. | — (não se autentica) | Gera os lembretes de prazos quando o prazo se aproxima (RF13). |
+
+**Nota sobre o perfil Funcionário.** O enunciado descreve um funcionário apenas como testemunha, sem lhe atribuir um perfil de acesso. O grupo manteve `funcionario` como extensão justificada para apoiar o registo diário de ocorrências e medidas, com permissões mínimas: consulta a estrutura académica e os alunos, mas só o Coordenador os cria e altera.
 
 **Interessados que não são actores** (não interagem com o sistema nesta versão):
 
@@ -30,8 +32,8 @@ Cada requisito segue a forma do Lab #03 — «O sistema deve permitir que *quem*
 |---|---|---|---|---|
 | RF01 | O sistema deve permitir que o utilizador se autentique com utilizador e palavra-passe. | MVP | Autenticação | «autenticação por palavra-passe, com acesso por perfil» (segurança mínima; produto mínimo, n.º 1) |
 | RF02 | O sistema deve permitir que o utilizador aceda apenas às funções e páginas do seu perfil. | MVP | Autenticação | «cada perfil só veja e faça o que lhe é permitido» (segurança mínima) |
-| RF03 | O sistema deve permitir que o coordenador ou o funcionário crie, liste e consulte turnos, cursos, classes e turmas. | MVP | Turmas | «Gerir turnos, cursos, classes e turmas.» (pedidos do coordenador) |
-| RF04 | O sistema deve permitir que o coordenador ou o funcionário registe, edite, liste e consulte alunos associados a uma turma. | MVP | Alunos | «Registar e consultar alunos.» (pedidos) e «gerir os dados dos alunos… turmas» (enquadramento) |
+| RF03 | O sistema deve permitir que o coordenador crie, liste e consulte turnos, cursos, classes e turmas, e que a direcção e o funcionário as consultem. | MVP | Turmas | «Gerir turnos, cursos, classes e turmas.» (pedidos do coordenador) |
+| RF04 | O sistema deve permitir que o coordenador registe, edite, liste e consulte alunos associados a uma turma, e que a direcção e o funcionário os consultem. | MVP | Alunos | «Registar e consultar alunos.» (pedidos) e «gerir os dados dos alunos… turmas» (enquadramento) |
 | RF05 | O sistema deve permitir que o coordenador ou o funcionário registe uma ocorrência com descrição, data, gravidade, testemunhas e intervenientes. | MVP | Ocorrências | «Registar ocorrências escolares.» e «Descrever detalhadamente os acontecimentos.» (pedidos) |
 | RF06 | O sistema deve permitir que o coordenador ou o funcionário associe vários alunos à mesma ocorrência. | MVP | Ocorrências | «Associar vários alunos a uma ocorrência.» (pedidos; cenário 1) |
 | RF07 | O sistema deve permitir que o coordenador ou o funcionário registe medidas ou decisões por ocorrência e por aluno, com prazo. | MVP | Medidas | «Registar medidas e decisões.» (pedidos) |
@@ -71,7 +73,7 @@ As regras seguintes são do negócio do cliente: existiriam mesmo sem sistema in
 | RN03 | O estado de uma medida é «Por cumprir» até ser registado o cumprimento; depois passa a «Cumprida». | «Acompanhar o cumprimento das medidas.» (pedidos) e cenário 2 |
 | RN04 | Só o Coordenador de Turno cria e altera contas de utilizador e atribui perfis. | «Gerir utilizadores e permissões.» (pedidos) e segurança mínima (acesso por perfil) |
 | RN05 | A Direcção só consulta (leitura) turmas, alunos, ocorrências, histórico e relatórios. | Perfis de utilizador; cenário 3 (a direcção pede um resumo) |
-| RN06 | O Funcionário registra e consulta o dia-a-dia, mas não gere utilizadores nem consulta relatórios. | Perfis de utilizador; segurança mínima |
+| RN06 | O Funcionário consulta turmas, alunos, histórico e notificações e registra ocorrências e medidas; não cria nem altera turmas/alunos, não gere utilizadores nem consulta relatórios. | Perfis de utilizador; segurança mínima; decisão do grupo |
 | RN07 | O Encarregado de Educação não acede ao sistema; é contactado pelo Coordenador de Turno. | «Registar contactos com encarregados.» (pedidos) e cenário 2 («se o encarregado já foi contactado») |
 | RN08 | O Professor não acede ao sistema nesta versão; participa como testemunha ou interveniente. | «Descrever detalhadamente os acontecimentos.» (pedidos) e cenário 1 |
 

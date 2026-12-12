@@ -72,6 +72,10 @@ O Scrum Guide 2020 associa um **compromisso** a cada artefacto: o **Product Goal
 > - não há erros críticos nos percursos principais;
 > - a documentação e o `README` foram actualizados.
 
+### Decisão de âmbito: perfil Funcionário
+
+O enunciado não exige um perfil de Funcionário; descreve apenas um funcionário como testemunha. Na revisão de 12 de Dezembro de 2026, o grupo decidiu manter o perfil `funcionario` como extensão de apoio ao registo diário, mas reduzido ao mínimo: consulta turmas, alunos, histórico e notificações e regista ocorrências e medidas. A criação e alteração de turmas/alunos, a gestão de utilizadores e os relatórios ficam reservados ao Coordenador (os relatórios também à Direcção). A decisão está reflectida em `docs/requisitos.md` (actor, RF03, RF04 e RN06), no manual do `README` e na matriz `ACCESS`.
+
 ### Porque cada artefacto tem um compromisso
 
 | Artefacto | Compromisso | Para que serve |

@@ -1,6 +1,6 @@
 import { initAppShell, setPageActions, showApiError, currentUser } from './layout.js';
 import { http } from './api.js';
-import { canWrite } from './permissions.js';
+import { canManageAcademic } from './permissions.js';
 import {
   loadingHtml, emptyHtml, openModal, toast, applyFieldErrors, clearFieldErrors,
   setButtonLoading, renderPagination, bindPagination, personCell,
@@ -21,7 +21,7 @@ async function boot() {
   });
   if (!user) return;
 
-  if (canWrite(user)) {
+  if (canManageAcademic(user)) {
     setPageActions(`<button type="button" class="btn btn-primary" id="btn-new-student">${icon('plus')} Novo aluno</button>`);
     document.getElementById('btn-new-student')?.addEventListener('click', () => openStudentForm());
   }
@@ -42,7 +42,7 @@ async function boot() {
 
   // RF04: abrir directamente o formulário de edição (ex.: link da página de detalhes).
   const editId = getQueryParam('edit');
-  if (editId && canWrite(user)) {
+  if (editId && canManageAcademic(user)) {
     try {
       const res = await http.get(`/api/students/${encodeURIComponent(editId)}`);
       openStudentForm(res.data);
@@ -136,7 +136,7 @@ async function loadList() {
                 <td>${escapeHtml(a.turnoNome || '—')}</td>
                 <td>${badgeEstadoAluno(a.estado)}</td>
                 <td class="actions">
-                  ${canWrite(currentUser()) ? `<button type="button" class="btn btn-ghost btn-sm" data-edit="${escapeHtml(a.id)}">Editar</button>` : ''}
+                  ${canManageAcademic(currentUser()) ? `<button type="button" class="btn btn-ghost btn-sm" data-edit="${escapeHtml(a.id)}">Editar</button>` : ''}
                   <a class="btn btn-ghost btn-sm" href="aluno-detalhes.html?id=${encodeURIComponent(a.id)}">Detalhes</a>
                 </td>
               </tr>

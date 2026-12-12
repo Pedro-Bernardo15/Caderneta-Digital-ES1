@@ -65,20 +65,29 @@ test('RN05: a Direcção não pode criar nem editar registos', async () => {
   forbidden(await direction.post('/api/meetings', {}), 'reunião');
 });
 
-test('RN06: o Funcionário regista e consulta turmas, alunos, ocorrências e medidas', async () => {
-  const turma = await staff.post('/api/turmas', {
+test('RN06: o Funcionário consulta turmas e alunos, mas só o Coordenador os cria e altera', async () => {
+  forbidden(await staff.post('/api/turmas', {
     nome: unique('Turma F'), turnoId: base.turno.id, cursoId: base.curso.id,
     classeId: base.classe.id, anoLectivo: '2026/2027',
-  });
-  assert.equal(turma.status, 201);
-  const aluno = await createStudent(staff, turma.body.data);
-  const ocorrencia = await createOccurrence(staff, [aluno.id]);
+  }), 'criar turma');
+  forbidden(await staff.post('/api/students', {
+    nome: unique('Aluno F'), numeroProcesso: unique('PF'), dataNascimento: '2010-05-20',
+    genero: 'feminino', turmaId: base.turma.id,
+  }), 'criar aluno');
+  forbidden(await staff.put(`/api/students/${student.id}`, { nome: 'Alterado' }), 'editar aluno');
+
+  assert.equal((await staff.get('/api/turmas')).status, 200);
+  assert.equal((await staff.get(`/api/turmas/${base.turma.id}`)).status, 200);
+  assert.equal((await staff.get('/api/students')).status, 200);
+  assert.equal((await staff.get(`/api/students/${student.id}`)).status, 200);
+
+  const ocorrencia = await createOccurrence(staff, [student.id]);
   const medida = await staff.post('/api/measures', {
-    ocorrenciaId: ocorrencia.id, alunoId: aluno.id, descricao: 'Advertência', prazo: daysFromToday(5),
+    ocorrenciaId: ocorrencia.id, alunoId: student.id, descricao: 'Advertência', prazo: daysFromToday(5),
   });
   assert.equal(medida.status, 201);
   assert.equal((await staff.patch(`/api/measures/${medida.body.data.id}/complete`, {})).status, 200);
-  assert.equal((await staff.get(`/api/students/${aluno.id}/history`)).status, 200);
+  assert.equal((await staff.get(`/api/students/${student.id}/history`)).status, 200);
 });
 
 test('RN06: o Funcionário não pode gerir utilizadores nem consultar relatórios', async () => {

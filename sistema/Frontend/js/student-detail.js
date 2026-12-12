@@ -1,6 +1,6 @@
 import { initAppShell, setPageActions, showApiError, currentUser } from './layout.js';
 import { http } from './api.js';
-import { canWrite } from './permissions.js';
+import { canWrite, canManageAcademic } from './permissions.js';
 import { loadingHtml, emptyHtml, toast } from './components.js';
 import {
   escapeHtml, formatDate, formatDateTime, badgeGravidade, badgeMedida,
@@ -33,12 +33,15 @@ async function boot() {
     const aluno = studentRes.data;
     const hist = historyRes.data || {};
 
-    if (canWrite(currentUser())) {
-      setPageActions(`
-        <a class="btn btn-secondary" href="alunos.html?edit=${encodeURIComponent(id)}">Editar aluno</a>
-        <a class="btn btn-secondary" href="ocorrencia-form.html?alunoId=${encodeURIComponent(id)}">Registar ocorrência</a>
-      `);
+    const user = currentUser();
+    const actions = [];
+    if (canManageAcademic(user)) {
+      actions.push(`<a class="btn btn-secondary" href="alunos.html?edit=${encodeURIComponent(id)}">Editar aluno</a>`);
     }
+    if (canWrite(user)) {
+      actions.push(`<a class="btn btn-secondary" href="ocorrencia-form.html?alunoId=${encodeURIComponent(id)}">Registar ocorrência</a>`);
+    }
+    if (actions.length) setPageActions(actions.join(''));
 
     const resumo = hist.resumo || {};
     document.querySelector('.page-header__title h1').textContent = aluno.nome;

@@ -1,6 +1,6 @@
-import { initAppShell, setPageActions, showApiError, currentUser } from './layout.js';
+import { initAppShell, setPageActions, showApiError } from './layout.js';
 import { http } from './api.js';
-import { canWrite, can } from './permissions.js';
+import { canManageAcademic } from './permissions.js';
 import {
   loadingHtml, emptyHtml, openModal, toast, applyFieldErrors, clearFieldErrors, setButtonLoading,
 } from './components.js';
@@ -19,7 +19,7 @@ async function boot() {
   });
   if (!user) return;
 
-  if (canWrite(user)) {
+  if (canManageAcademic(user)) {
     setPageActions(`
       <button type="button" class="btn btn-secondary" id="btn-new-shift">${icon('plus')} Turno</button>
       <button type="button" class="btn btn-secondary" id="btn-new-course">${icon('plus')} Curso</button>
@@ -58,10 +58,6 @@ async function reload() {
 }
 
 function render() {
-  const user = currentUser();
-  const write = canWrite(user);
-  const coord = can(user, 'coordinatorOnly');
-
   root.innerHTML = `
     <div class="filters" id="turma-filters">
       <div class="field">
@@ -141,10 +137,6 @@ function render() {
     if (e.key === 'Enter') applyFilter();
   });
   applyFilter();
-
-  // silence unused for linter-like clarity
-  void write;
-  void coord;
 }
 
 function listSimple(items, empty) {

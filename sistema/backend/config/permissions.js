@@ -9,10 +9,9 @@ const { COORDENADOR, DIRECAO, FUNCIONARIO } = ROLES;
  * as rotas limitam-se a referenciar estas listas.
  *
  * - read: leitura de dados escolares (a Direcção só tem leitura — RN05);
- * - write: registo/alteração operacional de turmas, alunos, ocorrências e
- *   medidas (RN06);
- * - coordinatorOnly: utilizadores (RN04), estrutura base, encarregados,
- *   contactos e reuniões (RN07);
+ * - write: registo/alteração operacional de ocorrências e medidas (RN06);
+ * - coordinatorOnly: utilizadores (RN04), estrutura base, turmas, alunos,
+ *   encarregados, contactos e reuniões (RN07);
  * - reports: relatórios (RN05, RN06).
  */
 const ACCESS = Object.freeze({

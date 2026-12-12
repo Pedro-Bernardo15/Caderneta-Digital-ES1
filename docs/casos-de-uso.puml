@@ -34,7 +34,6 @@ COORD --> UC09
 COORD --> UC10
 
 ' Restantes actores, do lado direito
-UC01 --> FUNC
 UC02 --> FUNC
 UC03 --> FUNC
 UC04 --> FUNC
@@ -46,6 +45,11 @@ UC09 --> TEMPO
 note bottom of DIREC
   Consulta turmas, alunos, ocorrências
   e relatórios apenas em leitura (RN05).
+end note
+
+note bottom of FUNC
+  Consulta turmas e alunos e regista
+  ocorrências e medidas (RN06).
 end note
 
 note bottom of TEMPO
