@@ -3,7 +3,6 @@
 **Semanas simuladas:** Semana 7 (6–7 Dez) e Semana 8 (8–9 Dez).
 **Duração real:** 4 dias. **Etiqueta Git:** `sprint-4` (commit `83642f7`). **Estado:** concluída com incremento parcial — documentação e esqueleto de frontend; produto executável ainda não integrado.
 
-> **Nota de método:** não existe registo escrito, no próprio dia, das reuniões diárias nem da retrospectiva desta sprint. As secções assinaladas como «reconstruído» foram preenchidas a partir dos commits, do estado das issues e dos ficheiros do repositório. Ficam como lacuna a corrigir, tal como já aconteceu na Sprint 3. A Sprint 4 é a primeira em que o grupo tentou construir a aplicação a partir do zero; até aqui só existia a versão histórica da etiqueta `sprint-1`.
 
 ## Planeamento (6 de Dezembro)
 
