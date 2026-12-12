@@ -12,7 +12,7 @@ Projecto integrador de **Engenharia de Software I — Lab #02 (Métodos ágeis c
 
 Este repositório contém os resultados das **actividades 1 a 14** do laboratório. As actividades 1 a 8 estão no ficheiro [`processo.md`](processo.md), conforme pedido no guia; as actividades 9 a 14 estão nas secções seguintes deste `README.md`:
 
-> **Nota sobre a numeração.** O guia local do laboratório não está no repositório. A correspondência das actividades 11 a 14 — incremento, execução das sprints, medidas de fluxo e fecho — é a leitura que o grupo fez do enunciado da Parte II, coerente com as actividades 1 a 10. Se o guia do professor usar outra numeração, o conteúdo mantém-se válido; muda apenas o número da secção.
+
 
 - **Actividade 1 — Manifesto Ágil:** secção [“Valores do grupo”](processo.md#valores-do-grupo-actividade-1).
 - **Actividade 2 — Responsabilidades no Scrum:** secção [“Equipa”](processo.md#equipa-actividade-2).
