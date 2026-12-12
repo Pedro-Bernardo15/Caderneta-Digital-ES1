@@ -60,7 +60,7 @@ A evidência do repositório mostra uma sprint com muito trabalho não integrado
 
 **Mudanças decididas para a Sprint 5:**
 
-1. **Uma única aplicação como base.** O grupo adoptou a aplicação trazida por Guilherme Mota em 10 de Dezembro (backend Node.js sem dependências + frontend) como base da entrega. O esqueleto de 9 de Dezembro e a aplicação histórica da etiqueta `sprint-1` ficaram apenas como referência.
+1. **Uma única aplicação como base.** O grupo adoptou a aplicação trazida por Guilherme Mota em 10 de Dezembro (backend Node.js sem dependências + frontend) como base da entrega. 
 2. **Fechar as cinco issues de produto de uma vez.** #6, #7, #8, #9 e #10 passam a ser o âmbito da Sprint 5, com evidência de implementação e de teste.
 3. **Um PR por issue** e revisão por outro membro antes de integrar.
 4. **Registar as reuniões diárias no próprio dia**, em vez de as reconstruir no fim.
