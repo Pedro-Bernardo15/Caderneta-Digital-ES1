@@ -113,4 +113,4 @@ A evidência do repositório mostra uma sprint com muito trabalho não integrado
 | Etiqueta `sprint-4` | Criada em `83642f7`. |
 | Aplicação na `main` | Ausente; a versão executável continua a ser apenas a da etiqueta `sprint-1`. |
 
-**Destino das issues:** #6, #7, #8, #9 e #10 transitam todas para a Sprint 5 (10 a 13 de Dezembro de 2026), onde são implementadas e fechadas com evidência. As medidas de fluxo consolidadas das cinco sprints estão em [`docs/actividades-11-14.md`](../docs/actividades-11-14.md) e no [`docs/relatorio-final.md`](../docs/relatorio-final.md).
+**Destino das issues:** #6, #7, #8, #9 e #10 transitam todas para a Sprint 5 (10 a 13 de Dezembro de 2026), onde são implementadas e fechadas com evidência. As medidas de fluxo consolidadas das cinco sprints estão na secção 13 do [`README.md`](../README.md#actividade-13--medidas-de-fluxo) e no [`docs/relatorio-final.md`](../docs/relatorio-final.md).

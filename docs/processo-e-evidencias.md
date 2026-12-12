@@ -1,6 +1,6 @@
-# Processo e evidências
+# Anexo A — Evidências
 
-Registo único de tudo o que comprova o trabalho: repositório, quadro, commits, issues, pedidos de integração, testes e limitações. Serve de anexo ao relatório final.
+Registo único de tudo o que comprova o trabalho: repositório, quadro, commits, issues, pedidos de integração, testes e limitações. Serve de anexo ao relatório final e às actividades 11 a 14 descritas no [`README.md`](../README.md#actividade-11--incremento-de-produto-e-produto-mínimo); não substitui essa narrativa, apenas a comprova.
 
 ## 1. Identificação do projecto
 
@@ -37,7 +37,7 @@ Registo único de tudo o que comprova o trabalho: repositório, quadro, commits,
 | 4 | 8 | Faustino Marcos (4), Pedro Bernardo (3), David De Brito (1) | `dbaa1d6`, `30fa2e1`, `ffac268`, `9f2f4af`, `9cc3f41`, `4db5262`, `17e582b`, `83642f7` |
 | 5 | 9 | Pedro Bernardo (5), Guilherme Mota (4) | `eba95a5`, `afbd850`, `2b17186`, `ac68528`, `1824622`, `54954f7`, `c171191`, `907e772`, `77163d9` |
 
-**Commits de fecho (12/12/2026):** registos das sprints 4 e 5, `docs/actividades-11-14.md`, `docs/processo-e-evidencias.md`, `docs/relatorio-final.md`, capturas e ligações no `README.md` e no `processo.md`.
+**Commits de fecho (12/12/2026):** registos das sprints 4 e 5, secções 11 a 14 do `README.md`, este Anexo A, `docs/relatorio-final.md`, capturas e ligações no `README.md` e no `processo.md`.
 
 ## 4. Issues
 

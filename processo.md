@@ -253,10 +253,13 @@ Este ficheiro cobre o acordo de trabalho das actividades 1 a 8. O resto do labor
 | Actividade | Onde está |
 |---|---|
 | 9 — Repositório e quadro | [`README.md`](README.md#actividade-9--repositório-e-quadro) |
-| 10 — Lista do produto e casos de uso | [`docs/requisitos.md`](docs/requisitos.md) e [`docs/casos-de-uso.md`](docs/casos-de-uso.md) |
-| 11 a 14 — incremento, sprints, fluxo e fecho | [`docs/actividades-11-14.md`](docs/actividades-11-14.md) |
+| 10 — Lista do produto e casos de uso | [`README.md`](README.md#actividade-10--lista-do-produto-e-casos-de-uso), [`docs/requisitos.md`](docs/requisitos.md) e [`docs/casos-de-uso.md`](docs/casos-de-uso.md) |
+| 11 — Incremento de produto e produto mínimo | [`README.md`](README.md#actividade-11--incremento-de-produto-e-produto-mínimo) |
+| 12 — Execução das sprints e eventos | [`README.md`](README.md#actividade-12--execução-das-sprints-e-eventos) |
+| 13 — Medidas de fluxo | [`README.md`](README.md#actividade-13--medidas-de-fluxo) |
+| 14 — Fecho, rastreabilidade e relatório | [`README.md`](README.md#actividade-14--fecho-rastreabilidade-e-relatório) |
 | Registo de cada sprint | [`sprints/`](sprints/) |
-| Processo e evidências | [`docs/processo-e-evidencias.md`](docs/processo-e-evidencias.md) |
+| Anexo A — evidências | [`docs/processo-e-evidencias.md`](docs/processo-e-evidencias.md) |
 | Relatório final | [`docs/relatorio-final.md`](docs/relatorio-final.md) |
 
 O perfil **Funcionário** foi reduzido, em 12/12/2026, a leitura de turmas/alunos e ao registo de ocorrências/medidas. A decisão está justificada em [`docs/requisitos.md`](docs/requisitos.md) e implementada em `sistema/backend/config/permissions.js`.

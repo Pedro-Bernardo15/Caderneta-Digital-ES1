@@ -225,7 +225,7 @@ Objectivo: consolidar a aplicação e fechar #6–#10.
 
 ## 6. Actividades 11 a 14
 
-O detalhe está em [`docs/actividades-11-14.md`](actividades-11-14.md). Em resumo:
+O detalhe está nas secções 11 a 14 do [`README.md`](../README.md#actividade-11--incremento-de-produto-e-produto-mínimo) e a comprovação no [Anexo A — Evidências](processo-e-evidencias.md). Em resumo:
 
 - **Actividade 11 — incremento:** aplicação executável com 45 rotas, 15 páginas, três perfis, 90 testes, acessibilidade e dados fictícios.
 - **Actividade 12 — execução das sprints:** cinco registos de sprint, eventos adaptados, issues e PRs. Lacuna assumida: as dailies das sprints 2 a 4 foram reconstruídas.
@@ -371,7 +371,7 @@ O processo não foi linear. As sprints 2 a 4 não entregaram produto e o WIP est
 
 ---
 
-## Anexo A — Capturas da aplicação
+## Anexo — Capturas da aplicação
 
 ![Início de sessão](capturas/login.png)
 

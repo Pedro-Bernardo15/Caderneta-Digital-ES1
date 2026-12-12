@@ -114,7 +114,7 @@ A revisão foi feita sobre a aplicação a correr localmente, com dados fictíci
 | `907e772` | 11/12 20:58 | Pedro Bernardo | «Algumas alterações feitas» | **commit vazio** (0 ficheiros) |
 | `77163d9` | 12/12 02:36 | Pedro Bernardo | Reduz permissões do Funcionário a leitura e registo diário | 16 ficheiros, +73/−53 |
 
-**Etiqueta `sprint-5`:** criada no commit final da entrega, que inclui este registo, as actividades 11–14 e o relatório final.
+**Etiqueta `sprint-5`:** criada no commit final da entrega, que inclui este registo, as secções 11–14 do `README.md` e o relatório final.
 
 ## Medidas de fluxo da sprint
 
@@ -137,4 +137,4 @@ A revisão foi feita sobre a aplicação a correr localmente, com dados fictíci
 | Aplicação na `main` | Presente em `sistema/backend` e `sistema/Frontend`. |
 | Relatório final | [`docs/relatorio-final.md`](../docs/relatorio-final.md) e `ES1_M3_LAB02_Grupo.pdf`. |
 
-As medidas de fluxo consolidadas das cinco sprints estão em [`docs/actividades-11-14.md`](../docs/actividades-11-14.md) e no [`docs/relatorio-final.md`](../docs/relatorio-final.md).
+As medidas de fluxo consolidadas das cinco sprints estão na secção 13 do [`README.md`](../README.md#actividade-13--medidas-de-fluxo) e no [`docs/relatorio-final.md`](../docs/relatorio-final.md).
