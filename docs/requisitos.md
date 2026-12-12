@@ -1,6 +1,6 @@
 # Documento de requisitos — Caderneta Digital do Coordenador de Turno
 
-Versão: Sprint 1 (27 de Novembro de 2026); revista em 4 de Dezembro de 2026 para alinhar as histórias com as issues #1–#10; reorganizada em 8 de Dezembro de 2026 segundo o método do **Lab #03 — Requisitos e casos de uso**; ajustada em 12 de Dezembro de 2026 para reduzir o perfil Funcionário à leitura de turmas/alunos e ao registo de ocorrências/medidas.
+Versão: Sprint 1 (27 de Novembro de 2026); revista em 4 de Dezembro de 2026 para alinhar as histórias com as issues #1–#10; reorganizada em 8 de Dezembro de 2026 segundo o método do **Lab #03 — Requisitos e casos de uso**; ajustada em 12 de Dezembro de 2026 para reduzir o perfil Funcionário à leitura de turmas/alunos e ao registo de ocorrências/medidas; fecho das issues #6–#10 registado em 12 de Dezembro de 2026.
 
 Base: pedidos do coordenador de turno, cenários e requisitos de interface do enunciado do Lab #02. Método: Lab #03 (requisitos funcionais na forma «O sistema deve permitir que…», com a origem; requisitos não funcionais nas três famílias, mensuráveis; regras de negócio separadas; actores com tipo; casos de uso ao nível do objectivo do utilizador). Referências metodológicas: Sommerville (2016), Pressman e Maxim (2020), Wiegers e Beatty (2013), Cockburn (2001), Larman (2004) e OMG UML 2.5.1 (2017).
 
@@ -145,11 +145,11 @@ A lista do produto está registada nas issues do repositório: [Lista de issues]
 | [#3](https://github.com/Pedro-Bernardo15/Caderneta-Digital-ES1/issues/3) | Registo de ocorrências com vários alunos | `MVP`, `sprint-1` | Sprint 1 | Fechada |
 | [#4](https://github.com/Pedro-Bernardo15/Caderneta-Digital-ES1/issues/4) | Registo de medidas e acompanhamento do cumprimento | `MVP`, `sprint-1` | Sprint 1 | Fechada |
 | [#5](https://github.com/Pedro-Bernardo15/Caderneta-Digital-ES1/issues/5) | Consulta do histórico individual do aluno | `MVP`, `sprint-1` | Sprint 1 | Fechada |
-| [#6](https://github.com/Pedro-Bernardo15/Caderneta-Digital-ES1/issues/6) | Registo de encarregados de educação e contactos | — | Sprint 2 | Aberta |
-| [#7](https://github.com/Pedro-Bernardo15/Caderneta-Digital-ES1/issues/7) | Agendar reuniões de acompanhamento | — | Sprint 3 | Aberta |
-| [#8](https://github.com/Pedro-Bernardo15/Caderneta-Digital-ES1/issues/8) | Relatórios e indicadores por turma | — | Sprint 4 | Aberta |
-| [#9](https://github.com/Pedro-Bernardo15/Caderneta-Digital-ES1/issues/9) | Notificações e lembretes de prazos | — | Sprint 4 | Aberta |
-| [#10](https://github.com/Pedro-Bernardo15/Caderneta-Digital-ES1/issues/10) | Gerir utilizadores e perfis | — | Sprint 5 | Aberta |
+| [#6](https://github.com/Pedro-Bernardo15/Caderneta-Digital-ES1/issues/6) | Registo de encarregados de educação e contactos | — | Sprint 2 → 5 | Fechada (Sprint 5) |
+| [#7](https://github.com/Pedro-Bernardo15/Caderneta-Digital-ES1/issues/7) | Agendar reuniões de acompanhamento | — | Sprint 3 → 5 | Fechada (Sprint 5) |
+| [#8](https://github.com/Pedro-Bernardo15/Caderneta-Digital-ES1/issues/8) | Relatórios e indicadores por turma | — | Sprint 4 → 5 | Fechada (Sprint 5) |
+| [#9](https://github.com/Pedro-Bernardo15/Caderneta-Digital-ES1/issues/9) | Notificações e lembretes de prazos | — | Sprint 4 → 5 | Fechada (Sprint 5) |
+| [#10](https://github.com/Pedro-Bernardo15/Caderneta-Digital-ES1/issues/10) | Gerir utilizadores e perfis | — | Sprint 5 | Fechada (Sprint 5) |
 
 As issues #11–#15 são tarefas de apoio da Sprint 1 (documentação, testes e registo do processo), não fazem parte da lista do produto.
 
