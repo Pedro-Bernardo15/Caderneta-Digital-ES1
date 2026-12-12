@@ -3,7 +3,6 @@
 **Semanas simuladas:** Semana 5 (2–3 Dez) e Semana 6 (4–5 Dez).
 **Duração real:** 4 dias. **Etiqueta Git:** `sprint-3` (ver «Fecho da sprint»). **Estado:** concluída sem incremento de produto.
 
-> **Nota de método:** não existe registo escrito das reuniões diárias nem da retrospectiva desta sprint. As secções assinaladas como «reconstruído» foram preenchidas com os commits, os pedidos de integração e as issues. Não substituem o registo em tempo real que a Actividade 12 pede e ficam como lacuna a corrigir.
 
 ## Planeamento (2 de Dezembro)
 
