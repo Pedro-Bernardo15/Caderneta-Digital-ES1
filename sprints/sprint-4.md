@@ -27,7 +27,7 @@
 | Data | Semana | Plano do dia (a partir do trabalho registado) | Impedimentos e decisões |
 |---|---|---|---|
 | 6 de Dezembro | Semana 7 | Arrancar o modelo de dados e preparar as issues #8 e #9. | Nenhum commit registado. O arranque do backend não deixou evidência no repositório. |
-| 7 de Dezembro | Semana 7 | Continuar o modelo de dados e a estrutura do backend. | Nenhum commit registado. O trabalho ficou na máquina de cada membro e não foi integrado. |
+| 7 de Dezembro | Semana 7 | Continuar o modelo de dados e a estrutura do backend. | Nenhum commit registado. O trabalho ficou na máquina de cada membro e não foi integrado no github. |
 | 8 de Dezembro | Semana 8 | Alinhar requisitos, casos de uso e diagrama com o método do Lab #03. | O diagrama tinha nomes com `UCxx` e actores só de um lado; foi corrigido. O trabalho de produto continuou sem integração. |
 | 9 de Dezembro | Semana 8 | Criar a estrutura inicial do frontend e rever permissões. | O frontend ficou reduzido a cinco ficheiros estáticos (`index.html`, `css/style.css`, `js/app.js`) sem backend associado. Ficou claro que a aplicação teria de ser reconstruída na Sprint 5. |
 
