@@ -8,7 +8,7 @@ O código-fonte PlantUML está em [`casos-de-uso.puml`](casos-de-uso.puml) e a i
 
 No diagrama, as elipses mostram apenas o **nome** do caso de uso; o identificador `UCxx` fica na tabela seguinte e nas especificações, como manda o UML.
 
-**Método.** Seguimos o Lab #03: um caso de uso é um **objectivo do utilizador**, contado do princípio ao fim. Por isso, **entrar no sistema não é um caso de uso** — é pré-condição de todos os outros — e um passo interno (como associar alunos) não é uma elipse separada. O modelo de especificação tem dez campos: identificador e nome, actor principal, actores secundários, descrição breve, pré-condições, fluxo principal, fluxos alternativos, pós-condições, regras de negócio e requisitos não funcionais.
+**Método:** Seguimos o Lab #03: um caso de uso é um **objectivo do utilizador**, contado do princípio ao fim. Por isso, **entrar no sistema não é um caso de uso** — é pré-condição de todos os outros — e um passo interno (como associar alunos) não é uma elipse separada. O modelo de especificação tem dez campos: identificador e nome, actor principal, actores secundários, descrição breve, pré-condições, fluxo principal, fluxos alternativos, pós-condições, regras de negócio e requisitos não funcionais.
 
 ## Lista de casos de uso
 
@@ -91,7 +91,7 @@ O Lab #03 recomenda especificar primeiro os casos de uso que são o centro do ne
 ## Nota sobre o diagrama
 
 - **Entrar no sistema** não aparece como caso de uso: é pré-condição, como manda o Lab #03.
-- **Associar vários alunos** não aparece como elipse nem como `<<include>>`: é um passo de UC02, tal como o Lab #03 faz com «verificar se o aluno tem menos de três livros».
+- **Associar vários alunos** não aparece como elipse nem como `<<include>>`: é um passo de UC02, tal como  «verificar se o aluno tem menos de três livros».
 - O actor **Tempo** (não humano) está ligado a UC09, porque é ele que acciona a geração automática dos lembretes quando um prazo se aproxima.
 - O **Encarregado de Educação** e o **Professor** não são actores: não têm conta nem acesso ao sistema nesta versão. São entidades de dados, registadas pelo coordenador.
 - A **Direcção** só aparece ligada aos casos de uso de consulta (UC05 e UC08), para não sugerir permissão de escrita. A aplicação aplica o perfil só de leitura (RN05).
