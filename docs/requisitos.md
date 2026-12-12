@@ -6,7 +6,7 @@ Base: pedidos do coordenador de turno, cenários e requisitos de interface do en
 
 ## 1. Actores
 
-O Lab #03 define actor como o papel desempenhado por alguém — ou por algo — que está **fora** do sistema e **interage** com ele. Por isso, quem não tem acesso à aplicação não é actor: aparece na tabela de interessados, no fim desta secção.
+Define-se actor como o papel desempenhado por alguém — ou por algo — que está **fora** do sistema e **interage** com ele. Por isso, quem não tem acesso à aplicação não é actor: aparece na tabela de interessados, no fim desta secção.
 
 | Actor | Tipo | Descrição | Perfil no sistema | Permissões |
 |---|---|---|---|---|
