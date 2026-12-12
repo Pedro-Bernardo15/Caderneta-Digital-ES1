@@ -327,7 +327,7 @@ A tabela completa, com RNF e RN, está em [`docs/requisitos.md`](requisitos.md) 
 
 1. As reuniões diárias e as retrospectivas das sprints 2 a 4 foram reconstruídas; não há actas em tempo real.
 2. As etiquetas `sprint-2` e `sprint-3` não foram criadas.
-3. O quadro foi actualizado manualmente; o token disponível não tem o âmbito `project`.
+3. O quadro não foi actualizado por API; o token disponível não tem o âmbito `project`. Os cartões e o campo `Iteration` ficam como lacuna.
 4. O commit `907e772` está vazio.
 5. As notificações são apenas dentro da aplicação; SMS/correio foram rejeitados por falta de credenciais.
 6. Não há testes E2E automatizados do frontend.

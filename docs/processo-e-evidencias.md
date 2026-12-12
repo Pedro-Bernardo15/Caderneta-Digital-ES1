@@ -127,7 +127,7 @@ As capturas foram feitas na aplicação local autenticada como Coordenador, com 
 
 1. **Actas diárias:** só a Sprint 1 tem registo em tempo real. As sprints 2 a 4 foram reconstruídas a partir dos commits.
 2. **Etiquetas:** `sprint-2` e `sprint-3` não chegaram a ser criadas.
-3. **GitHub Projects:** o token disponível não tem `read:project`/`project`; os cartões foram movidos manualmente e o campo `Iteration` não pôde ser corrigido por API.
+3. **GitHub Projects:** o token disponível não tem `read:project`/`project`; os cartões não foram movidos e o campo `Iteration` não pôde ser corrigido por API. Fica como lacuna.
 4. **Commit vazio:** `907e772` não altera ficheiros.
 5. **Notificações externas:** SMS/correio rejeitados por falta de credenciais; só notificações dentro da aplicação.
 6. **Testes do frontend:** não há E2E automatizados; a validação é manual e com Lighthouse.

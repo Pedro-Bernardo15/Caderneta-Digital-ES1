@@ -158,7 +158,7 @@ Exemplo: **RF05/RF06** → **UC02 Registar ocorrência** → **RN01, RNF01–RNF
 | PR #28 | Encerrado por redundância (o #29 já integrou a correcção) |
 | Etiquetas `sprint-4` e `sprint-5` | Criadas e publicadas |
 | Etiquetas `sprint-2` e `sprint-3` | **Não criadas** — lacuna assumida |
-| Cartões do GitHub Projects | Actualizados manualmente; a API não tem âmbito `project` |
+| Cartões do GitHub Projects | **Não actualizados** — a API não tem âmbito `project`; fica como lacuna |
 
 ### Relatório final
 

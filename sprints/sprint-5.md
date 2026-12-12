@@ -44,7 +44,7 @@
 
 - **Plano do dia:** reduzir as permissões do Funcionário, repetir os testes e preparar o relatório final.
 - **O que ficou registado:** `77163d9` reduziu o Funcionário a leitura de turmas/alunos e ao registo de ocorrências/medidas (16 ficheiros, +73/−53); a suite `node --test` voltou a passar **90/90**; o smoke test devolveu **403** nas rotas de gestão e **200** nas rotas de leitura/registo permitidas.
-- **Impedimento:** o token GitHub disponível não tem os âmbitos `read:project`/`project`, pelo que os cartões do GitHub Projects não puderam ser movidos por API. O quadro foi actualizado manualmente; as issues e as etiquetas foram tratadas por API.
+- **Impedimento:** o token GitHub disponível não tem os âmbitos `read:project`/`project`, pelo que os cartões do GitHub Projects não puderam ser movidos por API nem o campo `Iteration` corrigido. O quadro fica como lacuna; as issues e as etiquetas foram tratadas por API.
 
 ### 13 de Dezembro — Semana 10
 
