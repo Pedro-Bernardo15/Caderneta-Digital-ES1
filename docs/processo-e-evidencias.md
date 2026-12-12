@@ -131,5 +131,4 @@ As capturas foram feitas na aplicação local autenticada como Coordenador, com 
 4. **Commit vazio:** `907e772` não altera ficheiros.
 5. **Notificações externas:** SMS/correio rejeitados por falta de credenciais; só notificações dentro da aplicação.
 6. **Testes do frontend:** não há E2E automatizados; a validação é manual e com Lighthouse.
-7. **Publicação online:** não foi feita; a aplicação corre localmente.
-8. **Dados:** todos fictícios, em cumprimento da Lei n.º 22/11.
+7. **Dados:** todos fictícios, em cumprimento da Lei n.º 22/11.
