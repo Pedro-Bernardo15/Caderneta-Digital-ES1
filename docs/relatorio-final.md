@@ -277,6 +277,8 @@ Não há testes E2E automatizados do frontend. A validação é manual e com Lig
 | 5 | 5 | 0 | 9 |
 | **Total** | **10** | **5** | **75** |
 
+Os 75 commits contam o trabalho das cinco sprints (até `77163d9`), incluindo os merges; os commits de fecho, só de documentação e capturas, ficam de fora.
+
 ### 8.2 Tempo de ciclo
 
 | Issues | Criação | Fecho | Tempo de ciclo |

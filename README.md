@@ -139,7 +139,7 @@ As medidas foram calculadas a partir das datas reais dos commits e das issues, n
 
 **Leitura:** o débito não é uniforme. As sprints 2, 3 e 4 produziram documentação e estrutura, mas nenhuma issue de produto fechada. A Sprint 5 concentra metade do produto porque acumulou a dívida das três sprints anteriores.
 
-*Nota: a coluna «Commits» conta todos os commits do intervalo, incluindo os commits de integração (merge) dos PRs.*
+*Nota: a coluna «Commits» conta todos os commits do intervalo, incluindo os commits de integração (merge) dos PRs. Os 75 commits são os do trabalho das sprints (até `77163d9`); os commits de fecho, só de documentação e capturas, não entram nesta contagem.*
 
 ### Tempo de ciclo e lead time
 
