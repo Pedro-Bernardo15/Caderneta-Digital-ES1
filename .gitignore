@@ -1,0 +1,5 @@
+# Ficheiros temporários do Word (locks de documento aberto)
+~$*
+
+# HTML intermédio gerado a partir do Markdown para produzir o PDF do relatório
+docs/relatorio-final.html

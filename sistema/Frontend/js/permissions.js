@@ -8,6 +8,7 @@ export const ACCESS = Object.freeze({
   read: [COORDENADOR, DIRECAO, FUNCIONARIO],
   write: [COORDENADOR, FUNCIONARIO],
   coordinatorOnly: [COORDENADOR],
+  followUp: [COORDENADOR, DIRECAO],
   reports: [COORDENADOR, DIRECAO],
 });
 
@@ -33,6 +34,11 @@ export function canManageUsers(user) {
 
 export function canSeeReports(user) {
   return can(user, 'reports');
+}
+
+/** Acompanhamento do aluno (encarregados, contactos e reuniões). */
+export function canFollowUp(user) {
+  return can(user, 'followUp');
 }
 
 export function canManageGuardians(user) {
@@ -62,9 +68,9 @@ export const NAV_ITEMS = [
   {
     section: 'Acompanhamento',
     items: [
-      { id: 'encarregados', label: 'Encarregados', href: 'encarregados.html', access: 'read', icon: 'guardian' },
-      { id: 'contactos', label: 'Contactos', href: 'contactos.html', access: 'read', icon: 'contact' },
-      { id: 'reunioes', label: 'Reuniões', href: 'reunioes.html', access: 'read', icon: 'meeting' },
+      { id: 'encarregados', label: 'Encarregados', href: 'encarregados.html', access: 'followUp', icon: 'guardian' },
+      { id: 'contactos', label: 'Contactos', href: 'contactos.html', access: 'followUp', icon: 'contact' },
+      { id: 'reunioes', label: 'Reuniões', href: 'reunioes.html', access: 'followUp', icon: 'meeting' },
       { id: 'notificacoes', label: 'Notificações', href: 'notificacoes.html', access: 'read', icon: 'bell' },
     ],
   },

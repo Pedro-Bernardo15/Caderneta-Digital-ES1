@@ -61,7 +61,7 @@ function createControllers({ config, services }) {
       create: (req) => created(students.create(req.body, req.user), { message: 'Aluno registado com sucesso.' }),
       get: (req) => ok(students.getById(req.params.id)),
       update: (req) => ok(students.update(req.params.id, req.body, req.user), { message: 'Aluno actualizado com sucesso.' }),
-      history: (req) => ok(history.getStudentHistory(req.params.id, req.query)),
+      history: (req) => ok(history.getStudentHistory(req.params.id, req.query, req.user)),
     },
 
     occurrences: {

@@ -17,7 +17,7 @@ async function boot() {
     page: 'contactos',
     title: 'Contactos realizados',
     breadcrumbs: [{ label: 'Contactos' }],
-    access: 'read',
+    access: 'followUp',
   });
   if (!user) return;
 

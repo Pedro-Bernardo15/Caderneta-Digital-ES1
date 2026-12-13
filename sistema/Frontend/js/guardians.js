@@ -17,7 +17,7 @@ async function boot() {
     page: 'encarregados',
     title: 'Encarregados de Educação',
     breadcrumbs: [{ label: 'Encarregados' }],
-    access: 'read',
+    access: 'followUp',
   });
   if (!user) return;
 

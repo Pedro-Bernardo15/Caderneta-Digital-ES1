@@ -2,9 +2,15 @@
 
 const { NotFoundError } = require('../utils/errors');
 const { todayString } = require('../utils/dates');
+const { ROLES } = require('../config/constants');
 
 // Ordem de desempate entre eventos do mesmo dia na linha cronológica.
 const EVENT_ORDER = ['ocorrencia', 'medida_aplicada', 'contacto', 'reuniao', 'medida_cumprida'];
+
+// O acompanhamento (encarregados, contactos e reuniões) é dados pessoais:
+// só Coordenador e Direcção o podem ler. O Funcionário recebe apenas a parte
+// operacional do histórico (ocorrências e medidas).
+const FOLLOW_UP_ROLES = Object.freeze([ROLES.COORDENADOR, ROLES.DIRECAO]);
 
 /** Histórico individual do aluno, num único resultado e por ordem cronológica. */
 function createHistoryService({ db, config, presenters }) {
@@ -23,10 +29,11 @@ function createHistoryService({ db, config, presenters }) {
   const byDate = (field) => (a, b) => String(a[field]).localeCompare(String(b[field]))
     || String(a.createdAt).localeCompare(String(b.createdAt));
 
-  function getStudentHistory(studentId, query = {}) {
+  function getStudentHistory(studentId, query = {}, user = null) {
     const student = students.findById(studentId);
     if (!student) throw new NotFoundError('Aluno não encontrado.');
 
+    const canFollowUp = FOLLOW_UP_ROLES.includes(user && user.role);
     const descending = query.ordem === 'desc';
     const order = (list) => (descending ? list.reverse() : list);
     const todayStr = presenters.today();
@@ -53,19 +60,21 @@ function createHistoryService({ db, config, presenters }) {
           .map((m) => presenters.measure(m, todayStr)),
       }));
 
-    const guardianList = links.filter((l) => l.alunoId === studentId).map((l) => {
+    const guardianList = canFollowUp ? links.filter((l) => l.alunoId === studentId).map((l) => {
       const g = guardians.findById(l.encarregadoId);
       return g ? { ...g, parentesco: l.parentesco } : null;
-    }).filter(Boolean);
+    }).filter(Boolean) : [];
 
-    const contactList = contacts.filter((c) => c.alunoId === studentId)
+    const contactList = canFollowUp ? contacts.filter((c) => c.alunoId === studentId)
       .sort(byDate('data'))
       .map((c) => {
         const g = guardians.findById(c.encarregadoId);
         return { ...c, encarregadoNome: g ? g.nome : null };
-      });
+      }) : [];
 
-    const meetingList = meetings.filter((r) => r.alunoIds.includes(studentId)).sort(byDate('data'));
+    const meetingList = canFollowUp
+      ? meetings.filter((r) => r.alunoIds.includes(studentId)).sort(byDate('data'))
+      : [];
 
     // Linha cronológica unificada de todos os eventos do aluno.
     const timeline = [];
@@ -101,7 +110,7 @@ function createHistoryService({ db, config, presenters }) {
     for (const o of studentOccurrences) gravidades[o.gravidade] = (gravidades[o.gravidade] || 0) + 1;
     const presentedMeasures = studentMeasures.map((m) => presenters.measure(m, todayStr));
 
-    return {
+    const history = {
       aluno: {
         id: student.id,
         nome: student.nome,
@@ -126,17 +135,24 @@ function createHistoryService({ db, config, presenters }) {
         medidasPorCumprir: presentedMeasures.filter((m) => m.estado === 'Por cumprir').length,
         medidasCumpridas: presentedMeasures.filter((m) => m.estado === 'Cumprida').length,
         medidasVencidas: presentedMeasures.filter((m) => m.vencida).length,
-        totalContactos: contactList.length,
-        totalReunioes: meetingList.length,
         geradoEm: todayString(new Date(), config.timezone),
       },
       ocorrencias: order(studentOccurrences),
       medidas: order(presentedMeasures),
-      encarregados: guardianList,
-      contactos: order(contactList),
-      reunioes: order(meetingList),
       cronologia: order(timeline),
     };
+
+    // Acompanhamento: apenas Coordenador e Direcção. Para o Funcionário as
+    // chaves nem sequer existem, para não expor contagens de dados pessoais.
+    if (canFollowUp) {
+      history.resumo.totalContactos = contactList.length;
+      history.resumo.totalReunioes = meetingList.length;
+      history.encarregados = guardianList;
+      history.contactos = order(contactList);
+      history.reunioes = order(meetingList);
+    }
+
+    return history;
   }
 
   return { getStudentHistory };

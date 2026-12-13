@@ -20,7 +20,7 @@
 
 A Caderneta Digital é uma aplicação web para o coordenador de turno registar ocorrências escolares, aplicar medidas com prazo, acompanhar o seu cumprimento e consultar o histórico individual dos alunos. O trabalho seguiu Scrum para dar cadência às sprints e Kanban para tornar visível o fluxo de trabalho, com um quadro de cinco colunas e um limite de duas issues em curso.
 
-O produto final tem **45 rotas REST**, **15 páginas autenticadas** e **três perfis** (Coordenador, Direcção e Funcionário), com **90 testes automatizados aprovados**, autenticação por cookie `HttpOnly`, palavras-passe com `scrypt` e salt, dados fictícios e uma auditoria de acessibilidade Lighthouse de **100 %** nas páginas revistas. As dez issues de produto (#1–#10) estão fechadas e as cinco de produto que faltavam (#6–#10) foram entregues na Sprint 5.
+O produto final tem **45 rotas REST**, **15 páginas autenticadas** e **três perfis** (Coordenador, Direcção e Funcionário), com **92 testes automatizados aprovados**, autenticação por cookie `HttpOnly`, palavras-passe com `scrypt` e salt, dados fictícios e uma auditoria de acessibilidade Lighthouse de **100 %** nas páginas revistas. As dez issues de produto (#1–#10) estão fechadas e as cinco de produto que faltavam (#6–#10) foram entregues na Sprint 5.
 
 O processo teve uma falha clara: as sprints 2, 3 e 4 não produziram incremento de produto. As cinco issues de produto estiveram abertas **15 dias** e o WIP real esteve quase sempre em 5, contra um limite de 2. O relatório não esconde essa lacuna; mostra-a com os dados do repositório e explica a decisão que a resolveu — consolidar uma única aplicação na Sprint 5 e fechar as cinco issues em bloco.
 
@@ -100,7 +100,7 @@ Uma experiência concreta foi registada: a resposta de uma ferramenta de IA sobr
 |---|---|---|
 | Coordenador de Turno | Humano | Completo |
 | Direcção | Humano | Só leitura, incluindo relatórios |
-| Funcionário | Humano | Lê turmas/alunos; registra ocorrências e medidas |
+| Funcionário | Humano | Lê turmas/alunos e o histórico operacional; registra ocorrências e medidas; não lê encarregados, contactos ou reuniões |
 | Tempo | Não humano | Acciona prazos e geração de lembretes |
 
 O Encarregado de Educação e o Professor são **interessados**, não actores: não têm acesso ao sistema nesta versão.
@@ -147,13 +147,15 @@ Regras centrais: uma ocorrência tem pelo menos um aluno (RN01); cada medida tem
 - Palavras-passe guardadas com `crypto.scrypt` + salt.
 - Bloqueio após tentativas de autenticação falhadas.
 - Matriz única de acessos em `config/permissions.js`; todas as rotas protegidas a consultam.
+- O histórico do aluno é filtrado pelo perfil: o Funcionário recebe ocorrências e medidas, mas não encarregados, contactos, reuniões nem os respectivos eventos de cronologia.
 
 | Operação | Coordenador | Direcção | Funcionário |
 |---|---|---|---|
 | Ler dados escolares | Sim | Sim | Sim |
 | Criar/editar turmas e alunos | Sim | Não | Não |
 | Registar ocorrências e medidas | Sim | Não | Sim |
-| Encarregados, contactos e reuniões | Sim | Não | Não |
+| Ler encarregados, contactos e reuniões | Sim | Sim | Não |
+| Gerir encarregados, contactos e reuniões | Sim | Não | Não |
 | Relatórios | Sim | Sim | Não |
 | Utilizadores e perfis | Sim | Não | Não |
 
@@ -217,9 +219,9 @@ Objectivo: consolidar a aplicação e fechar #6–#10.
 - **10/12:** Guilherme Mota integrou o backend (login e registo), a base de dados e o frontend (`afbd850`, `2b17186`, `ac68528`). A aplicação passou a ser a base da entrega.
 - **11/12:** correcção da paginação, da edição de alunos e dos contactos (`1824622`); correcção de acessibilidade (`54954f7`); modelo de dados, manual e relatório de testes (`c171191`).
 - **12/12:** redução das permissões do Funcionário (`77163d9`); suite **90/90**; smoke test dos três perfis; fecho das issues #6–#10.
-- **13/12:** entrega formal do PDF.
+- **13/12:** restrição do acesso a encarregados, contactos e reuniões, retirados do histórico do Funcionário e das rotas de leitura; suite **92/92**; entrega formal do PDF.
 
-**Revisão:** os três perfis foram exercitados na aplicação local. O Funcionário recebeu 403 nas rotas de gestão e 200 nas de leitura/registo permitidas. A Direcção ficou só com leitura. O Coordenador manteve o acesso completo.
+**Revisão:** os três perfis foram exercitados na aplicação local. O Funcionário recebeu 403 nas rotas de gestão e de acompanhamento e 200 nas de leitura/registo permitidas. A Direcção ficou só com leitura. O Coordenador manteve o acesso completo.
 
 ---
 
@@ -227,7 +229,7 @@ Objectivo: consolidar a aplicação e fechar #6–#10.
 
 O detalhe está nas secções 11 a 14 do [`README.md`](../README.md#actividade-11--incremento-de-produto-e-produto-mínimo) e a comprovação no [Anexo A — Evidências](processo-e-evidencias.md). Em resumo:
 
-- **Actividade 11 — incremento:** aplicação executável com 45 rotas, 15 páginas, três perfis, 90 testes, acessibilidade e dados fictícios.
+- **Actividade 11 — incremento:** aplicação executável com 45 rotas, 15 páginas, três perfis, 92 testes, acessibilidade e dados fictícios.
 - **Actividade 12 — execução das sprints:** cinco registos de sprint, eventos adaptados, issues e PRs. Lacuna assumida: as dailies das sprints 2 a 4 foram reconstruídas.
 - **Actividade 13 — medidas de fluxo:** débito, tempo de ciclo, WIP e idade do item, calculados com datas reais.
 - **Actividade 14 — fecho:** rastreabilidade RF → UC → issue → commit → teste, etiquetas, fecho de issues e PR, relatório final.
@@ -243,16 +245,16 @@ O detalhe está nas secções 11 a 14 do [`README.md`](../README.md#actividade-1
 | Métrica | Valor |
 |---|---|
 | Ficheiros de teste | 13 |
-| Testes | **90** |
-| Aprovados | **90** |
+| Testes | **92** |
+| Aprovados | **92** |
 | Falhas | **0** |
-| Duração | ≈ 9,8 s (12/12/2026) |
+| Duração | ≈ 10,7 s (13/12/2026) |
 
 Cobrem autenticação, sessões, palavras-passe, datas, permissões, CRUD de todas as entidades, regras RN01–RN08, relatórios, notificações, paginação, router, cookies e erros HTTP.
 
 ### 7.2 Testes manuais
 
-Fluxos executados com dados fictícios: criar turma; criar e editar aluno; registar ocorrência com vários alunos; aplicar medida e marcá-la como cumprida; criar encarregado e associá-lo; registar contacto; agendar reunião; criar/editar utilizador; marcar notificação como lida. Os três perfis foram validados, incluindo os redireccionamentos e a paginação.
+Fluxos executados com dados fictícios: criar turma; criar e editar aluno; registar ocorrência com vários alunos; aplicar medida e marcá-la como cumprida; criar encarregado e associá-lo; registar contacto; agendar reunião; criar/editar utilizador; marcar notificação como lida. Os três perfis foram validados, incluindo os redireccionamentos, a paginação e a confirmação de que o Funcionário não vê encarregados, contactos ou reuniões.
 
 ### 7.3 Acessibilidade
 
@@ -348,7 +350,7 @@ A tabela completa, com RNF e RN, está em [`docs/requisitos.md`](requisitos.md) 
 
 ## 11. Conclusão
 
-A Caderneta Digital cumpre o produto mínimo e acrescenta os módulos de acompanhamento, relatórios, notificações e gestão de utilizadores. Os três perfis estão separados por uma matriz de permissões testada, a aplicação tem 90 testes aprovados e a interface foi revista para acessibilidade.
+A Caderneta Digital cumpre o produto mínimo e acrescenta os módulos de acompanhamento, relatórios, notificações e gestão de utilizadores. Os três perfis estão separados por uma matriz de permissões testada, a aplicação tem 92 testes aprovados e a interface foi revista para acessibilidade.
 
 O processo não foi linear. As sprints 2 a 4 não entregaram produto e o WIP esteve acima do limite. O grupo reconhece a falha, documenta-a com os dados do repositório e corrigiu-a na Sprint 5, quando consolidou uma única aplicação e fechou as cinco issues em aberto. A lição para o futuro é simples: menos trabalho em curso, mais trabalho terminado.
 

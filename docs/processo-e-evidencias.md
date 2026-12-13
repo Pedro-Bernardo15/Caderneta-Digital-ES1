@@ -21,10 +21,10 @@ Registo único de tudo o que comprova o trabalho: repositório, quadro, commits,
 | Verificação | Resultado |
 |---|---|
 | Ramo principal | `main` |
-| Último commit de produto | `77163d9` — «Reduz permissões do Funcionário a leitura e registo diário» |
+| Último commit de produto | «Restringe encarregados, contactos e reuniões ao Coordenador e à Direcção» (13/12/2026) |
 | Commit de fecho | Inclui este documento, as sprints 4 e 5, as actividades 11–14 e o relatório |
 | Árvore de trabalho | Limpa após o commit de fecho |
-| Commits totais | 75 antes do fecho |
+| Commits totais | 80 antes desta correcção; 81 com ela |
 | Contribuintes | `Pedro-Bernardo15` (63), `Mota35` (5), `DAVID-947` (4), `Fmarcos2023` (4) |
 
 ## 3. Commits por sprint
@@ -38,6 +38,8 @@ Registo único de tudo o que comprova o trabalho: repositório, quadro, commits,
 | 5 | 9 | Pedro Bernardo (5), Guilherme Mota (4) | `eba95a5`, `afbd850`, `2b17186`, `ac68528`, `1824622`, `54954f7`, `c171191`, `907e772`, `77163d9` |
 
 **Commits de fecho (12/12/2026):** registos das sprints 4 e 5, secções 11 a 14 do `README.md`, este Anexo A, `docs/relatorio-final.md`, capturas e ligações no `README.md` e no `processo.md`.
+
+**Correcção de permissões (13/12/2026):** o acesso do Funcionário a encarregados, contactos e reuniões foi retirado, tanto nas rotas como no histórico do aluno, e a alteração foi coberta por testes.
 
 ## 4. Issues
 
@@ -83,9 +85,9 @@ Registo único de tudo o que comprova o trabalho: repositório, quadro, commits,
 
 | Verificação | Resultado | Como reproduzir |
 |---|---|---|
-| Testes automatizados do backend | **90/90 aprovados, 0 falhas** | `cd sistema/backend && node --test` |
+| Testes automatizados do backend | **92/92 aprovados, 0 falhas** | `cd sistema/backend && node --test` |
 | Cobertura funcional | Autenticação, permissões, turmas, alunos, ocorrências, medidas, histórico, encarregados, contactos, reuniões, notificações, relatórios, utilizadores, persistência e utilitários | 13 ficheiros em `sistema/backend/tests/` |
-| Smoke test dos perfis | Funcionário: 403 em criação de turmas/alunos e utilizadores; 200 na leitura e no registo permitido | Manual, com `curl`/navegador |
+| Smoke test dos perfis | Funcionário: 403 na criação de turmas/alunos, utilizadores e leitura de encarregados/contactos/reuniões; 200 na leitura e no registo permitido | Manual, com `curl`/navegador |
 | Coordenador | Cria e edita turmas, alunos e registos de acompanhamento | Manual |
 | Direcção | Só leitura; sem escrita e sem utilizadores | Manual |
 | Acessibilidade | **100 % Lighthouse** em turmas, alunos, ficha do aluno, ocorrências e medidas | Lighthouse no navegador |
@@ -100,11 +102,12 @@ Fonte: `sistema/backend/config/permissions.js`.
 | Ler turmas, alunos, ocorrências, medidas, histórico | Sim | Sim | Sim |
 | Criar/editar turmas e alunos | Sim | Não | **Não** |
 | Registar/actualizar ocorrências e medidas | Sim | Não | **Sim** |
+| Ler encarregados, contactos e reuniões (incl. histórico) | Sim | Sim | **Não** |
 | Gerir encarregados, contactos e reuniões | Sim | Não | Não |
 | Ver relatórios | Sim | Sim | **Não** |
 | Gerir utilizadores e perfis | Sim | Não | Não |
 
-**Decisão do grupo:** o perfil Funcionário não é exigido literalmente pelo enunciado; foi acrescentado para representar quem apoia o registo diário. A redução de permissões (apenas leitura de turmas/alunos e registo de ocorrências/medidas) foi implementada em `77163d9` e coberta por `permissions.test.js`.
+**Decisão do grupo:** o perfil Funcionário não é exigido literalmente pelo enunciado; foi acrescentado para representar quem apoia o registo diário. A redução de permissões (apenas leitura de turmas/alunos e registo de ocorrências/medidas) foi implementada em `77163d9` e coberta por `permissions.test.js`. Em 13/12/2026 o acesso foi apertado: encarregados, contactos e reuniões deixaram de ser lidos pelo Funcionário, tanto nas rotas como no histórico, e a restrição passou a ser coberta por `permissions.test.js` e `history.test.js`.
 
 ## 9. Capturas
 

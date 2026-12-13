@@ -81,7 +81,7 @@ Os requisitos, os actores e os casos de uso seguem o modelo do **Lab #03 — Req
 | Frontend | 15 páginas autenticadas + login, 5 525 linhas de JS/CSS/HTML | `sistema/Frontend/pages/` |
 | Perfis | Coordenador, Direcção e Funcionário | `sistema/backend/config/permissions.js` |
 | Base de dados | Ficheiro JSON local ou Supabase/Postgres | `sistema/backend/db/`, [`docs/modelo-de-dados.md`](docs/modelo-de-dados.md) |
-| Testes | **90 testes, 90 aprovados** (`node --test`) | `sistema/backend/tests/` |
+| Testes | **92 testes, 92 aprovados** (`node --test`) | `sistema/backend/tests/` |
 | Acessibilidade | **100 % Lighthouse** nas páginas revistas | [`docs/capturas/`](docs/capturas/), relatório final |
 | Dados | Apenas fictícios (Lei n.º 22/11) | `sistema/backend/services/seed.service.js` |
 
@@ -283,15 +283,15 @@ A aplicação abre no ecrã de início de sessão. Depois de autenticado, o menu
 |---|---|
 | **Coordenador de Turno** | Tudo: estrutura académica, turmas, alunos, ocorrências, medidas, encarregados, contactos, reuniões, notificações, relatórios e utilizadores. |
 | **Direcção** | Consultar todos os dados, históricos e relatórios; não cria nem altera registos e não gere utilizadores. |
-| **Funcionário** | Consultar turmas, alunos, históricos e notificações; registar e acompanhar ocorrências e medidas. Não cria nem altera turmas/alunos, não acede a utilizadores nem a relatórios e não escreve encarregados, contactos ou reuniões. |
+| **Funcionário** | Consultar turmas, alunos, o histórico operacional (ocorrências e medidas) e as suas notificações; registar e acompanhar ocorrências e medidas. Não cria nem altera turmas/alunos, não acede a utilizadores, relatórios, encarregados, contactos ou reuniões. |
 
 Fluxos principais:
 
 1. **Turmas e estrutura** — em «Turmas», criar turnos, cursos, classes e turmas; consultar a composição de cada turma.
-2. **Alunos** — em «Alunos», registar um aluno (nome, processo, nascimento, género, turma) ou usar «Editar» para alterar os dados; a ficha do aluno reúne ocorrências, medidas, encarregados, contactos e reuniões.
+2. **Alunos** — em «Alunos», registar um aluno (nome, processo, nascimento, género, turma) ou usar «Editar» para alterar os dados; a ficha do aluno reúne ocorrências e medidas e, para o Coordenador e a Direcção, também encarregados, contactos e reuniões.
 3. **Ocorrências** — em «Ocorrências», registar o título, a data, a gravidade, a descrição e **vários alunos**; indicar testemunhas e intervenientes em texto livre.
 4. **Medidas** — na ocorrência, aplicar uma medida a um aluno com prazo; em «Medidas», marcar «Cumprida» quando for cumprida. As medidas por cumprir, próximas do prazo e vencidas aparecem no dashboard.
-5. **Encarregados, contactos e reuniões** — criar um encarregado e associá-lo ao aluno com parentesco; registar contactos e agendar/actualizar reuniões.
+5. **Encarregados, contactos e reuniões** — o Coordenador cria um encarregado e associa-o ao aluno com parentesco, registra contactos e agenda/actualiza reuniões; o Coordenador e a Direcção consultam estes dados, que não são mostrados ao Funcionário.
 6. **Notificações e relatórios** — o sino mostra as notificações não lidas; «Relatórios» apresenta ocorrências por turma/gravidade e o estado das medidas (Coordenador e Direcção).
 7. **Utilizadores** — o Coordenador cria contas, altera perfil/estado e repõe palavras-passe.
 
@@ -299,7 +299,7 @@ A interface foi verificada com teclado, etiquetas em todos os campos, mensagens 
 
 ## Relatório de testes
 
-**Testes automatizados do backend** — `cd sistema/backend && npm test` (ou `node --test`). Última execução: **12/12/2026, 90 testes, 90 aprovados, 0 falhas**. Cobrem:
+**Testes automatizados do backend** — `cd sistema/backend && npm test` (ou `node --test`). Última execução: **13/12/2026, 92 testes, 92 aprovados, 0 falhas**. Cobrem:
 
 - autenticação, sessões por cookie, logout e bloqueio após tentativas falhadas;
 - palavras-passe (`scrypt` com salt) e validação de datas;
@@ -308,7 +308,7 @@ A interface foi verificada com teclado, etiquetas em todos os campos, mensagens 
 - regras de negócio RN01–RN08, incluindo ocorrências multi-aluno, prazos e transição única da medida;
 - relatórios e indicadores, paginação, router, cookies e erros HTTP.
 
-**Testes manuais no navegador** — fluxos executados com dados fictícios: criar turma; criar e editar aluno (Coordenador); registar ocorrência com vários alunos, testemunhas e intervenientes; aplicar medida e marcá-la como cumprida; criar encarregado e associá-lo; registar contacto; agendar reunião; criar/editar utilizador; marcar notificação como lida. Foram também validados os três perfis (navegação, acções permitidas e redireccionamentos) e a paginação das listas, incluindo a confirmação de que o Funcionário só consulta turmas/alunos e regista ocorrências/medidas.
+**Testes manuais no navegador** — fluxos executados com dados fictícios: criar turma; criar e editar aluno (Coordenador); registar ocorrência com vários alunos, testemunhas e intervenientes; aplicar medida e marcá-la como cumprida; criar encarregado e associá-lo; registar contacto; agendar reunião; criar/editar utilizador; marcar notificação como lida. Foram também validados os três perfis (navegação, acções permitidas e redireccionamentos) e a paginação das listas, incluindo a confirmação de que o Funcionário só consulta turmas/alunos, regista ocorrências/medidas e não vê encarregados, contactos ou reuniões.
 
 **Acessibilidade** — auditoria Lighthouse (WCAG 2.2) às 16 páginas da aplicação (início de sessão + 15 páginas autenticadas): **100 % de acessibilidade em todas**, sem falhas de contraste, etiquetas, nomes acessíveis, cabeçalhos de tabela, ordem de títulos ou landmark principal. Os diálogos têm foco inicial, foco contido e devolvem o foco ao elemento que os abriu.
 

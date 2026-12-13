@@ -103,6 +103,25 @@ test('RN07: contactos e encarregados são geridos apenas pelo Coordenador', asyn
   forbidden(await staff.post('/api/meetings', {}), 'reunião');
 });
 
+test('RN06/RN07: o Funcionário não lê encarregados, contactos nem reuniões', async () => {
+  for (const path of [
+    '/api/guardians',
+    `/api/students/${student.id}/guardians`,
+    `/api/students/${student.id}/contacts`,
+    '/api/meetings',
+  ]) {
+    forbidden(await staff.get(path), path);
+  }
+
+  // Coordenador e Direcção mantêm a leitura do acompanhamento.
+  for (const client of [coordinator, direction]) {
+    assert.equal((await client.get('/api/guardians')).status, 200);
+    assert.equal((await client.get(`/api/students/${student.id}/guardians`)).status, 200);
+    assert.equal((await client.get(`/api/students/${student.id}/contacts`)).status, 200);
+    assert.equal((await client.get('/api/meetings')).status, 200);
+  }
+});
+
 test('RN03: o perfil enviado pelo cliente é ignorado (a autoridade é o backend)', async () => {
   const res = await staff.post('/api/users', {
     nome: 'Intruso', username: 'intruso1', password: 'Segura#123', role: 'coordenador',

@@ -62,7 +62,7 @@ before(async () => {
 after(async () => { await t.close(); });
 
 test('o histórico reúne tudo num único resultado', async () => {
-  const res = await staff.get(`/api/students/${student.id}/history`);
+  const res = await coordinator.get(`/api/students/${student.id}/history`);
   assert.equal(res.status, 200);
   const h = res.body.data;
 
@@ -95,8 +95,23 @@ test('o histórico reúne tudo num único resultado', async () => {
   assert.equal(h.resumo.medidasCumpridas, 1);
 });
 
+test('o Funcionário recebe o histórico operacional sem dados de acompanhamento', async () => {
+  const res = await staff.get(`/api/students/${student.id}/history`);
+  assert.equal(res.status, 200);
+  const h = res.body.data;
+
+  assert.equal(h.ocorrencias.length, 2);
+  assert.equal(h.medidas.length, 2);
+  assert.ok(!('encarregados' in h), 'sem encarregados');
+  assert.ok(!('contactos' in h), 'sem contactos');
+  assert.ok(!('reunioes' in h), 'sem reuniões');
+  assert.ok(!('totalContactos' in h.resumo), 'sem contagem de contactos');
+  assert.ok(!('totalReunioes' in h.resumo), 'sem contagem de reuniões');
+  assert.ok(h.cronologia.every((e) => e.tipo !== 'contacto' && e.tipo !== 'reuniao'));
+});
+
 test('o histórico está ordenado cronologicamente (mais antigo primeiro) e suporta ordem inversa', async () => {
-  const h = (await staff.get(`/api/students/${student.id}/history`)).body.data;
+  const h = (await coordinator.get(`/api/students/${student.id}/history`)).body.data;
   assert.deepEqual(h.ocorrencias.map((o) => o.titulo), ['Ocorrência antiga', 'Ocorrência recente']);
 
   const dates = h.cronologia.map((e) => e.data);
@@ -106,7 +121,7 @@ test('o histórico está ordenado cronologicamente (mais antigo primeiro) e supo
     new Set(['ocorrencia', 'medida_aplicada', 'medida_cumprida', 'contacto', 'reuniao']),
   );
 
-  const desc = (await staff.get(`/api/students/${student.id}/history?ordem=desc`)).body.data;
+  const desc = (await coordinator.get(`/api/students/${student.id}/history?ordem=desc`)).body.data;
   assert.deepEqual(desc.ocorrencias.map((o) => o.titulo), ['Ocorrência recente', 'Ocorrência antiga']);
 });
 

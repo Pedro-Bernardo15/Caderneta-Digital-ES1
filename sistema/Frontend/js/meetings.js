@@ -18,7 +18,7 @@ async function boot() {
     page: 'reunioes',
     title: 'Reuniões',
     breadcrumbs: [{ label: 'Reuniões' }],
-    access: 'read',
+    access: 'followUp',
   });
   if (!user) return;
 

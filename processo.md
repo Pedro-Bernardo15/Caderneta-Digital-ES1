@@ -74,7 +74,7 @@ O Scrum Guide 2020 associa um **compromisso** a cada artefacto: o **Product Goal
 
 ### Decisão de âmbito: perfil Funcionário
 
-O enunciado não exige um perfil de Funcionário; descreve apenas um funcionário como testemunha. Na revisão de 12 de Dezembro de 2026, o grupo decidiu manter o perfil `funcionario` como extensão de apoio ao registo diário, mas reduzido ao mínimo: consulta turmas, alunos, histórico e notificações e regista ocorrências e medidas. A criação e alteração de turmas/alunos, a gestão de utilizadores e os relatórios ficam reservados ao Coordenador (os relatórios também à Direcção). A decisão está reflectida em `docs/requisitos.md` (actor, RF03, RF04 e RN06), no manual do `README` e na matriz `ACCESS`.
+O enunciado não exige um perfil de Funcionário; descreve apenas um funcionário como testemunha. Na revisão de 12 de Dezembro de 2026, o grupo decidiu manter o perfil `funcionario` como extensão de apoio ao registo diário, mas reduzido ao mínimo: consulta turmas, alunos, o histórico operacional (ocorrências e medidas) e as suas próprias notificações, e regista ocorrências e medidas. Em 13 de Dezembro de 2026 o acesso foi apertado: os encarregados, contactos e reuniões passaram a ser visíveis apenas ao Coordenador e à Direcção, deixando de constar do histórico do Funcionário. A criação e alteração de turmas/alunos, a gestão de utilizadores e os relatórios ficam reservados ao Coordenador (os relatórios também à Direcção). A decisão está reflectida em `docs/requisitos.md` (actor, RF09, RN06 e RN07), no manual do `README` e na matriz `ACCESS`.
 
 ### Porque cada artefacto tem um compromisso
 
@@ -262,5 +262,5 @@ Este ficheiro cobre o acordo de trabalho das actividades 1 a 8. O resto do labor
 | Anexo A — evidências | [`docs/processo-e-evidencias.md`](docs/processo-e-evidencias.md) |
 | Relatório final | [`docs/relatorio-final.md`](docs/relatorio-final.md) |
 
-O perfil **Funcionário** foi reduzido, em 12/12/2026, a leitura de turmas/alunos e ao registo de ocorrências/medidas. A decisão está justificada em [`docs/requisitos.md`](docs/requisitos.md) e implementada em `sistema/backend/config/permissions.js`.
+O perfil **Funcionário** foi reduzido, em 12/12/2026, a leitura de turmas/alunos e ao registo de ocorrências/medidas. Em 13/12/2026 foi também retirado o acesso a encarregados, contactos e reuniões, que ficaram reservados ao Coordenador e à Direcção. A decisão está justificada em [`docs/requisitos.md`](docs/requisitos.md) e implementada em `sistema/backend/config/permissions.js` e no histórico do aluno.
 

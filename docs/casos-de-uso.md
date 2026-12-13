@@ -18,7 +18,7 @@ No diagrama, as elipses mostram apenas o **nome** do caso de uso; o identificado
 | UC02 | Registar ocorrência | Coordenador de Turno, Funcionário | — | Preencher descrição e data → seleccionar alunos → indicar testemunhas → guardar. | RF05, RF06; RN01; RNF01–RNF04 | [#3](https://github.com/Pedro-Bernardo15/Caderneta-Digital-ES1/issues/3) |
 | UC03 | Registar medida | Coordenador de Turno, Funcionário | — | Escolher aluno envolvido → descrever medida → definir prazo → guardar. | RF07; RN02, RN03; RNF01–RNF04 | [#4](https://github.com/Pedro-Bernardo15/Caderneta-Digital-ES1/issues/4) |
 | UC04 | Registar cumprimento | Coordenador de Turno, Funcionário | — | Consultar medida → registar cumprimento → actualizar estado. | RF08; RN03; RNF01, RNF04 | [#4](https://github.com/Pedro-Bernardo15/Caderneta-Digital-ES1/issues/4) |
-| UC05 | Consultar histórico do aluno | Coordenador de Turno, Direcção, Funcionário | — | Abrir aluno → ver ocorrências, medidas e encarregados. | RF09; RN05, RN06; RNF01–RNF03 | [#5](https://github.com/Pedro-Bernardo15/Caderneta-Digital-ES1/issues/5) |
+| UC05 | Consultar histórico do aluno | Coordenador de Turno, Direcção, Funcionário | — | Abrir aluno → ver ocorrências e medidas; o Coordenador e a Direcção vêem também encarregados, contactos e reuniões. | RF09; RN05, RN06, RN07; RNF01–RNF03 | [#5](https://github.com/Pedro-Bernardo15/Caderneta-Digital-ES1/issues/5) |
 | UC06 | Gerir encarregados e contactos | Coordenador de Turno | — | Criar encarregado → associar a aluno → registar contactos (data, meio e resumo). | RF10, RF11; RN07; RNF01–RNF05 | [#6](https://github.com/Pedro-Bernardo15/Caderneta-Digital-ES1/issues/6) |
 | UC07 | Agendar reunião | Coordenador de Turno | — | Definir data, participantes e objectivo → guardar. | RF12; RN07; RNF01–RNF03 | [#7](https://github.com/Pedro-Bernardo15/Caderneta-Digital-ES1/issues/7) |
 | UC08 | Consultar relatórios | Coordenador de Turno, Direcção | — | Escolher turma → ver ocorrências por turma e medidas por cumprir. | RF14; RN05, RN06; RNF01–RNF03 | [#8](https://github.com/Pedro-Bernardo15/Caderneta-Digital-ES1/issues/8) |
@@ -81,7 +81,7 @@ O Lab #03 recomenda especificar primeiro os casos de uso que são o centro do ne
 | UC02 | Registar ocorrência | RF05, RF06 | RNF01, RNF02, RNF03, RNF04 | RN01 | [#3](https://github.com/Pedro-Bernardo15/Caderneta-Digital-ES1/issues/3) | Sim |
 | UC03 | Registar medida | RF07 | RNF01, RNF02, RNF03, RNF04 | RN02, RN03 | [#4](https://github.com/Pedro-Bernardo15/Caderneta-Digital-ES1/issues/4) | Sim |
 | UC04 | Registar cumprimento | RF08 | RNF01, RNF04 | RN03 | [#4](https://github.com/Pedro-Bernardo15/Caderneta-Digital-ES1/issues/4) | Sim |
-| UC05 | Consultar histórico do aluno | RF09 | RNF01, RNF02, RNF03 | RN05, RN06 | [#5](https://github.com/Pedro-Bernardo15/Caderneta-Digital-ES1/issues/5) | Sim |
+| UC05 | Consultar histórico do aluno | RF09 | RNF01, RNF02, RNF03 | RN05, RN06, RN07 | [#5](https://github.com/Pedro-Bernardo15/Caderneta-Digital-ES1/issues/5) | Sim |
 | UC06 | Gerir encarregados e contactos | RF10, RF11 | RNF01, RNF02, RNF03, RNF04, RNF05 | RN07 | [#6](https://github.com/Pedro-Bernardo15/Caderneta-Digital-ES1/issues/6) | Não (Sprint 2) |
 | UC07 | Agendar reunião | RF12 | RNF01, RNF02, RNF03 | RN07 | [#7](https://github.com/Pedro-Bernardo15/Caderneta-Digital-ES1/issues/7) | Não (Sprint 3) |
 | UC08 | Consultar relatórios | RF14 | RNF01, RNF02, RNF03 | RN05, RN06 | [#8](https://github.com/Pedro-Bernardo15/Caderneta-Digital-ES1/issues/8) | Não (Sprint 4) |
@@ -95,3 +95,4 @@ O Lab #03 recomenda especificar primeiro os casos de uso que são o centro do ne
 - O actor **Tempo** (não humano) está ligado a UC09, porque é ele que acciona a geração automática dos lembretes quando um prazo se aproxima.
 - O **Encarregado de Educação** e o **Professor** não são actores: não têm conta nem acesso ao sistema nesta versão. São entidades de dados, registadas pelo coordenador.
 - A **Direcção** só aparece ligada aos casos de uso de consulta (UC05 e UC08), para não sugerir permissão de escrita. A aplicação aplica o perfil só de leitura (RN05).
+- O **Funcionário** consulta o histórico operacional (ocorrências e medidas), mas os encarregados, contactos e reuniões ficam reservados ao Coordenador e à Direcção (RN06, RN07).

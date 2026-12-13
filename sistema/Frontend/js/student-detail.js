@@ -1,6 +1,6 @@
 import { initAppShell, setPageActions, showApiError, currentUser } from './layout.js';
 import { http } from './api.js';
-import { canWrite, canManageAcademic } from './permissions.js';
+import { canWrite, canManageAcademic, canFollowUp } from './permissions.js';
 import { loadingHtml, emptyHtml, toast } from './components.js';
 import {
   escapeHtml, formatDate, formatDateTime, badgeGravidade, badgeMedida,
@@ -34,6 +34,10 @@ async function boot() {
     const hist = historyRes.data || {};
 
     const user = currentUser();
+    const followUp = canFollowUp(user);
+    const tabs = followUp
+      ? ['pessoais', 'ocorrencias', 'medidas', 'encarregados', 'contactos', 'reunioes']
+      : ['pessoais', 'ocorrencias', 'medidas'];
     const actions = [];
     if (canManageAcademic(user)) {
       actions.push(`<a class="btn btn-secondary" href="alunos.html?edit=${encodeURIComponent(id)}">Editar aluno</a>`);
@@ -70,7 +74,7 @@ async function boot() {
       </div>
 
       <div class="tabs" role="tablist">
-        ${['pessoais', 'ocorrencias', 'medidas', 'encarregados', 'contactos', 'reunioes'].map((t, i) => `
+        ${tabs.map((t, i) => `
           <button type="button" class="tab-btn ${i === 0 ? 'is-active' : ''}" role="tab" data-tab="${t}" aria-selected="${i === 0}">
             ${tabLabel(t)}
           </button>
@@ -98,6 +102,7 @@ async function boot() {
       <div class="tab-panel" data-panel="medidas" hidden>
         <section class="card">${renderMeasures(hist.medidas || [])}</section>
       </div>
+      ${followUp ? `
       <div class="tab-panel" data-panel="encarregados" hidden>
         <section class="card">${renderGuardians(hist.encarregados || [])}</section>
       </div>
@@ -107,6 +112,7 @@ async function boot() {
       <div class="tab-panel" data-panel="reunioes" hidden>
         <section class="card">${renderMeetings(hist.reunioes || [])}</section>
       </div>
+      ` : ''}
     `;
 
     document.querySelectorAll('.tab-btn').forEach((btn) => {
