@@ -24,7 +24,7 @@ Registo único de tudo o que comprova o trabalho: repositório, quadro, commits,
 | Último commit de produto | «Restringe encarregados, contactos e reuniões ao Coordenador e à Direcção» (13/12/2026) |
 | Commit de fecho | Inclui este documento, as sprints 4 e 5, as actividades 11–14 e o relatório |
 | Árvore de trabalho | Limpa após o commit de fecho |
-| Commits totais | 80 antes desta correcção; 81 com ela |
+| Commits totais | 94 no fecho: 80 até 12/12, 13 de revisão feita directamente no GitHub e 1 desta correcção de permissões |
 | Contribuintes | `Pedro-Bernardo15` (63), `Mota35` (5), `DAVID-947` (4), `Fmarcos2023` (4) |
 
 ## 3. Commits por sprint
