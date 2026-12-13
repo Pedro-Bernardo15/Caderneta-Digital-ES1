@@ -71,18 +71,18 @@ Os requisitos, os actores e os casos de uso seguem o modelo do **Lab #03 — Req
 
 ## Actividade 11 — Ramos, pedidos de integração e revisão de código
 
-O grupo usou um ramo por assunto e pedidos de integração para a `main`, com `Closes #n` no corpo. Dos **15 pedidos** (#16–#30), **13 foram integrados** e **2 foram encerrados sem integração** (#26 e #28). A lista completa, com datas e comentários, está no relatório final, secção 6.3.
+O grupo usou um ramo por assunto e pedidos de integração para a `main`, com `Closes #n` no corpo. Dos **18 pedidos** (#16–#33), **16 foram integrados** e **2 foram encerrados sem integração** (#26 e #28). A lista completa, com datas e comentários, está no relatório final, secção 6.3.
 
 | Membro | Pedidos de integração |
 |---|---|
 | **Pedro Bernardo** (`Pedro-Bernardo15`) | #16 aplicação da Sprint 1 · #17 processo da Parte I · #18 requisitos e casos de uso · #19 modelo de dados e protótipo · #20 registo da Sprint 1 · #21 ajustes finais · #22 evidências finais · #23 README · #24 versão limpa · #27 coerência da Sprint 2 · #29 tabela da Sprint 2 · #30 registo da Sprint 3. |
-| **David De Brito** (`DAVID-947`) | #25 lista do produto e casos de uso (integrado) · #26 alinhamento da Sprint 2 (encerrado sem integração) · #28 alinhamento da Sprint 2 (encerrado sem integração, redundante com o #29). |
+| **David De Brito** (`DAVID-947`) | #25 lista do produto e casos de uso (integrado) · #26 alinhamento da Sprint 2 (encerrado sem integração) · #28 alinhamento da Sprint 2 (encerrado sem integração, redundante com o #29) · #31 capa institucional do relatório final (integrado) · #32 correcção dos 7 erros verificados no sistema (integrado) · #33 botão para remover aluno da ocorrência (integrado). |
 | **Faustino Marcos** (`Fmarcos2023`) | Sem pedidos próprios; contribuiu com commits directos na Sprint 4. |
 | **Guilherme Mota** (`Mota35`) | Sem pedidos próprios; a base da aplicação foi integrada por commits directos. |
 
-**Revisões.** O #25 tem uma revisão de Pedro Bernardo («Verificação feita e validada pelo grupo»); a resposta de David De Brito a explicar as correcções (`76421f7`) está registada antes dessa revisão formal. Os #16–#23 foram revistos pelo próprio autor — uma revisão fraca, sem segundo par. Os #24, #26, #27, #28, #29 e #30 não têm revisão registada. **Oito dos doze pedidos de Pedro Bernardo foram auto-revistos**, pelo que a Definição de Pronto só foi cumprida em parte.
+**Revisões.** O #25, o #31, o #32 e o #33 têm revisão registada de outro membro (`Pedro-Bernardo15`): «Verificação feita e validada pelo grupo» (#25), «Actualização na capa do relatório» (#31), «Erros do sistema corrigidos» (#32) e aprovação sem comentário no #33; no #25, a resposta de David De Brito a explicar as correcções (`76421f7`) está registada antes dessa revisão formal. Os #16–#23 foram revistos pelo próprio autor — uma revisão fraca, sem segundo par. Os #24, #26, #27, #28, #29 e #30 não têm revisão registada. **Oito dos doze pedidos de Pedro Bernardo foram auto-revistos**, pelo que a Definição de Pronto só foi cumprida em parte.
 
-**Classificação dos comentários.** Foram analisados os dez comentários disponíveis: sete de verificação/conformidade, um de solução alternativa/melhoria, um de defeito/omissão, três de processo (alguns acumulados com verificação) e um de partilha de conhecimento. Não houve comentários em linha sobre código; todos foram comentários gerais no pedido. O padrão confirma a conclusão de Bacchelli e Bird (2013) de que a revisão moderna é leve e produz poucos defeitos, mas fica abaixo do estudo no ponto essencial: a revisão deve ser feita por outra pessoa. A melhoria para o futuro é **um revisor diferente do autor em todos os pedidos**.
+**Classificação dos comentários.** Foram analisados os doze comentários disponíveis: nove de verificação/conformidade (incluindo os dos PRs #31 e #32), um de solução alternativa/melhoria, um de defeito/omissão, três de processo (alguns acumulados com verificação) e um de partilha de conhecimento. Não houve comentários em linha sobre código; todos foram comentários gerais no pedido. O padrão confirma a conclusão de Bacchelli e Bird (2013) de que a revisão moderna é leve e produz poucos defeitos, mas fica abaixo do estudo nos pedidos sem segundo revisor. A melhoria para o futuro é **um revisor diferente do autor em todos os pedidos**.
 
 **Evidências:** [`pull-requests-final.png`](docs/evidencias/pull-requests-final.png) (lista no fecho), [`pr-16-revisao-recorte.png`](docs/evidencias/pr-16-revisao-recorte.png) (auto-revisão) e [`pr-25-revisao-recorte.png`](docs/evidencias/pr-25-revisao-recorte.png) (revisão por outro membro).
 
@@ -98,7 +98,7 @@ O grupo usou um ramo por assunto e pedidos de integração para a `main`, com `C
 | Frontend | 15 páginas autenticadas + login, 5 525 linhas de JS/CSS/HTML | `sistema/Frontend/pages/` |
 | Perfis | Coordenador, Direcção e Funcionário | `sistema/backend/config/permissions.js` |
 | Base de dados | Ficheiro JSON local ou Supabase/Postgres | `sistema/backend/db/`, [`docs/modelo-de-dados.md`](docs/modelo-de-dados.md) |
-| Testes | **92 testes, 92 aprovados** (`node --test`) | `sistema/backend/tests/` |
+| Testes | **94 testes, 94 aprovados** (`node --test`) | `sistema/backend/tests/` |
 | Acessibilidade | **100 % Lighthouse** nas páginas revistas | [`docs/capturas/`](docs/capturas/), relatório final |
 | Dados | Apenas fictícios (Lei n.º 22/11) | `sistema/backend/services/seed.service.js` |
 
@@ -135,7 +135,7 @@ O grupo adaptou a duração dos eventos a quatro dias de sprint simulada: planea
 
 - Issues de produto: #1–#10, todas fechadas.
 - Issues de apoio: #11–#15, fechadas na Sprint 1.
-- Pedidos de integração: #16–#30; o #28 ficou aberto e redundante, sendo encerrado no fecho (ver Actividade 14).
+- Pedidos de integração: #16–#33; o #28 ficou aberto e redundante, sendo encerrado no fecho (ver Actividade 14).
 - Etiquetas Git: `sprint-1` (histórica), `sprint-4` em `83642f7` e `sprint-5` no commit final.
 - As etiquetas `sprint-2` e `sprint-3` não chegaram a ser criadas. Fica registado como lacuna; os commits dessas sprints estão identificados por data nos respectivos ficheiros.
 
@@ -233,7 +233,7 @@ Exemplo: **RF05/RF06** → **UC02 Registar ocorrência** → **RN01, RNF01–RNF
 
 ### Reflexão final
 
-O plano da Sprint 1 era um protótipo com os cinco módulos mínimos; a entrega da Sprint 5 tem esses cinco módulos e mais cinco extensões, 45 rotas, 15 páginas autenticadas, três perfis e 92 testes aprovados. O que mudou não foi o âmbito, foi o **momento** em que o produto foi construído: as sprints 2, 3 e 4 produziram documentação e estrutura, mas nenhuma issue de produto fechada, e a aplicação final só apareceu quando o grupo consolidou uma única base.
+O plano da Sprint 1 era um protótipo com os cinco módulos mínimos; a entrega da Sprint 5 tem esses cinco módulos e mais cinco extensões, 45 rotas, 15 páginas autenticadas, três perfis e 94 testes aprovados. O que mudou não foi o âmbito, foi o **momento** em que o produto foi construído: as sprints 2, 3 e 4 produziram documentação e estrutura, mas nenhuma issue de produto fechada, e a aplicação final só apareceu quando o grupo consolidou uma única base.
 
 O Scrum deu cadência e um momento para decidir; o Kanban mostrou, com números, o que estava a travar. O WIP de 5 contra um limite de 2 e a idade crescente das issues foram o sinal mais claro de que o trabalho não estava a ser puxado. As sprints 2 a 4 não produziram incremento, as dailies foram reconstruídas e as etiquetas `sprint-2` e `sprint-3` nunca foram criadas. A revisão de código também ficou aquém: oito dos doze pedidos de Pedro Bernardo foram auto-revistos.
 
@@ -314,17 +314,17 @@ Fluxos principais:
 
 1. **Turmas e estrutura** — em «Turmas», criar turnos, cursos, classes e turmas; consultar a composição de cada turma.
 2. **Alunos** — em «Alunos», registar um aluno (nome, processo, nascimento, género, turma) ou usar «Editar» para alterar os dados; a ficha do aluno reúne ocorrências e medidas e, para o Coordenador e a Direcção, também encarregados, contactos e reuniões.
-3. **Ocorrências** — em «Ocorrências», registar o título, a data, a gravidade, a descrição e **vários alunos**; indicar testemunhas e intervenientes em texto livre.
+3. **Ocorrências** — em «Ocorrências», registar o título, a data, a gravidade, a descrição e **vários alunos activos** (alunos inactivos ou transferidos mantêm o histórico, mas não podem receber novas ocorrências); indicar testemunhas e intervenientes em texto livre.
 4. **Medidas** — na ocorrência, aplicar uma medida a um aluno com prazo; em «Medidas», marcar «Cumprida» quando for cumprida. As medidas por cumprir, próximas do prazo e vencidas aparecem no dashboard.
 5. **Encarregados, contactos e reuniões** — o Coordenador cria um encarregado e associa-o ao aluno com parentesco, registra contactos e agenda/actualiza reuniões; o Coordenador e a Direcção consultam estes dados, que não são mostrados ao Funcionário.
 6. **Notificações e relatórios** — o sino mostra as notificações não lidas; «Relatórios» apresenta ocorrências por turma/gravidade e o estado das medidas (Coordenador e Direcção).
-7. **Utilizadores** — o Coordenador cria contas, altera perfil/estado e repõe palavras-passe.
+7. **Utilizadores** — o Coordenador cria contas, altera perfil/estado e repõe palavras-passe (por segurança, não pode desactivar nem alterar o perfil da sua própria conta).
 
 A interface foi verificada com teclado, etiquetas em todos os campos, mensagens de erro que explicam o que corrigir e contraste suficiente; inclui regras responsivas para ecrãs de computador e telemóvel (360 px a 1366 px).
 
 ## Relatório de testes
 
-**Testes automatizados do backend** — `cd sistema/backend && npm test` (ou `node --test`). Última execução: **13/12/2026, 92 testes, 92 aprovados, 0 falhas, 12,6 s**, em 13 ficheiros de teste. Cobrem:
+**Testes automatizados do backend** — `cd sistema/backend && npm test` (ou `node --test`). Última execução: **13/12/2026, 94 testes, 94 aprovados, 0 falhas, 11,7 s**, em 13 ficheiros de teste. Cobrem:
 
 - autenticação, sessões por cookie, logout e bloqueio após tentativas falhadas;
 - palavras-passe (`scrypt` com salt) e validação de datas;

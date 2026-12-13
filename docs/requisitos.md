@@ -1,6 +1,6 @@
 # Documento de requisitos — Caderneta Digital do Coordenador de Turno
 
-Versão: Sprint 1 (27 de Novembro de 2026); revista em 4 de Dezembro de 2026 para alinhar as histórias com as issues #1–#10; reorganizada em 8 de Dezembro de 2026 segundo o método do **Lab #03 — Requisitos e casos de uso**; ajustada em 12 de Dezembro de 2026 para reduzir o perfil Funcionário à leitura de turmas/alunos e ao registo de ocorrências/medidas; revista em 13 de Dezembro de 2026 para excluir encarregados, contactos e reuniões do acesso do Funcionário; fecho das issues #6–#10 registado em 12 de Dezembro de 2026.
+Versão: Sprint 1 (27 de Novembro de 2026); revista em 4 de Dezembro de 2026 para alinhar as histórias com as issues #1–#10; reorganizada em 8 de Dezembro de 2026 segundo o método do **Lab #03 — Requisitos e casos de uso**; ajustada em 12 de Dezembro de 2026 para reduzir o perfil Funcionário à leitura de turmas/alunos e ao registo de ocorrências/medidas; revista em 13 de Dezembro de 2026 para excluir encarregados, contactos e reuniões do acesso do Funcionário e acrescentar a protecção de alunos inactivos/transferidos e de auto-edição do Coordenador; fecho das issues #6–#10 registado em 12 de Dezembro de 2026.
 
 Base: pedidos do coordenador de turno, cenários e requisitos de interface do enunciado do Lab #02. Método: Lab #03 (requisitos funcionais na forma «O sistema deve permitir que…», com a origem; requisitos não funcionais nas três famílias, mensuráveis; regras de negócio separadas; actores com tipo; casos de uso ao nível do objectivo do utilizador). Referências metodológicas: Sommerville (2016), Pressman e Maxim (2020), Wiegers e Beatty (2013), Cockburn (2001), Larman (2004) e OMG UML 2.5.1 (2017).
 
@@ -68,10 +68,10 @@ As regras seguintes são do negócio do cliente: existiriam mesmo sem sistema in
 
 | ID | Regra de negócio | De onde veio |
 |---|---|---|
-| RN01 | Cada ocorrência tem pelo menos um aluno associado. | «Associar vários alunos a uma ocorrência.» (pedidos) e cenário 1 (três alunos numa discussão) |
+| RN01 | Cada ocorrência tem pelo menos um aluno associado. Novas ocorrências (ou novas associações) aceitam apenas alunos com estado «Activo»; alunos «Inactivo» ou «Transferido» mantêm o histórico e as ocorrências já registadas. | «Associar vários alunos a uma ocorrência.» (pedidos) e cenário 1 (três alunos numa discussão) |
 | RN02 | Cada medida aplicada tem um prazo. | «Acompanhar o cumprimento das medidas.» (pedidos) e cenário 2 (uma semana depois, saber se a medida foi cumprida) |
 | RN03 | O estado de uma medida é «Por cumprir» até ser registado o cumprimento; depois passa a «Cumprida». | «Acompanhar o cumprimento das medidas.» (pedidos) e cenário 2 |
-| RN04 | Só o Coordenador de Turno cria e altera contas de utilizador e atribui perfis. | «Gerir utilizadores e permissões.» (pedidos) e segurança mínima (acesso por perfil) |
+| RN04 | Só o Coordenador de Turno cria e altera contas de utilizador e atribui perfis. Por segurança, um Coordenador não pode desactivar a própria conta nem alterar o próprio perfil. | «Gerir utilizadores e permissões.» (pedidos) e segurança mínima (acesso por perfil) |
 | RN05 | A Direcção só consulta (leitura) turmas, alunos, ocorrências, histórico, encarregados, contactos, reuniões e relatórios. | Perfis de utilizador; cenário 3 (a direcção pede um resumo) |
 | RN06 | O Funcionário consulta turmas, alunos, o histórico operacional (ocorrências e medidas) e as suas próprias notificações, e registra ocorrências e medidas; não cria nem altera turmas/alunos, não lê encarregados, contactos ou reuniões, não gere utilizadores nem consulta relatórios. | Perfis de utilizador; segurança mínima; decisão do grupo |
 | RN07 | O Encarregado de Educação não acede ao sistema; é contactado pelo Coordenador de Turno. Apenas o Coordenador e a Direcção consultam os encarregados, contactos e reuniões; o Funcionário não acede a estes dados. | «Registar contactos com encarregados.» (pedidos), cenário 2 («se o encarregado já foi contactado») e Lei n.º 22/11 (dados pessoais) |

@@ -21,11 +21,11 @@ Registo único de tudo o que comprova o trabalho: repositório, quadro, commits,
 | Verificação | Resultado |
 |---|---|
 | Ramo principal | `main` |
-| Último commit de produto | «Restringe encarregados, contactos e reuniões ao Coordenador e à Direcção» (13/12/2026) |
-| Commit de fecho | Inclui este documento, as sprints 4 e 5, as actividades 11–14 e o relatório |
+| Último commit de produto | «fix: torna visivel o botao para remover aluno da ocorrencia» (`42bd04e` / PR #33, 13/12/2026), após as correcções do PR #32 (`82a6ce9`) |
+| Commit de fecho | Inclui este documento, as sprints 4 e 5, as actividades 11–14 e o relatório actualizado |
 | Árvore de trabalho | Limpa após o commit de fecho |
-| Commits totais | 96 no fecho, incluindo o commit de entrega do relatório e das evidências |
-| Contribuintes | `Pedro-Bernardo15` (79), `Mota35` (5), `DAVID-947` (7), `Fmarcos2023` (5) |
+| Commits totais | 102 antes da nova entrega (mais o commit de actualização do relatório e das evidências) |
+| Contribuintes | `Pedro-Bernardo15` (82), `DAVID-947` (10), `Fmarcos2023` (5), `Mota35` (5) |
 
 ## 3. Commits por sprint
 
@@ -42,6 +42,12 @@ Registo único de tudo o que comprova o trabalho: repositório, quadro, commits,
 **Commit de entrega (13/12/2026):** relatório final em Markdown e PDF, evidências do quadro, dos pedidos de integração, das sprints e do histórico do Git, e actualização das ligações para `ES1_M3_LAB02_G06.pdf`.
 
 **Correcção de permissões (13/12/2026):** o acesso do Funcionário a encarregados, contactos e reuniões foi retirado, tanto nas rotas como no histórico do aluno, e a alteração foi coberta por testes.
+
+**Actualizações finais de produto (13/12/2026, PRs #32 e #33):**
+- Impedida a associação de alunos `inactivo` ou `transferido` a novas ocorrências (mantendo o histórico e edições antigas);
+- Impedida a auto-desactivação e auto-alteração de perfil pelo Coordenador;
+- Testemunhas/intervenientes formatados como texto livre até 200 caracteres (RN08) e exposição de `createdByNome` nas ocorrências e `turmaNome` nas medidas;
+- Correcção das tabelas e totais em relatórios, listagem de alunos associados em encarregados, rótulos de contactos e botão visível para remover aluno na ocorrência.
 
 ## 4. Issues
 
@@ -72,6 +78,9 @@ Registo único de tudo o que comprova o trabalho: repositório, quadro, commits,
 | #28 | Sprint 2: alinhar o registo com a Actividade 10 | **Encerrado por redundância** | O #29 já integrou a correcção |
 | #29 | Sprint 2: completar a tabela | Fechado | 5/12/2026 |
 | #30 | Sprint 3: registo com dados verificáveis | Fechado | 5/12/2026 |
+| #31 | Capa institucional do relatório final (`DAVID-947`, revisto por `Pedro-Bernardo15`) | Fechado | 13/12/2026 |
+| #32 | Corrige os 7 erros verificados no sistema (`DAVID-947`, revisto por `Pedro-Bernardo15`) | Fechado | 13/12/2026 |
+| #33 | Corrige o botão para remover aluno da ocorrência (`DAVID-947`, revisto por `Pedro-Bernardo15`) | Fechado | 13/12/2026 |
 
 ## 6. Etiquetas Git
 
@@ -87,7 +96,7 @@ Registo único de tudo o que comprova o trabalho: repositório, quadro, commits,
 
 | Verificação | Resultado | Como reproduzir |
 |---|---|---|
-| Testes automatizados do backend | **92/92 aprovados, 0 falhas, 12,6 s** (13/12/2026) | `cd sistema/backend && node --test` |
+| Testes automatizados do backend | **94/94 aprovados, 0 falhas, 11,7 s** (13/12/2026) | `cd sistema/backend && node --test` |
 | Cobertura funcional | Autenticação, permissões, turmas, alunos, ocorrências, medidas, histórico, encarregados, contactos, reuniões, notificações, relatórios, utilizadores, persistência e utilitários | 13 ficheiros em `sistema/backend/tests/` |
 | Smoke test dos perfis | Funcionário: 403 na criação de turmas/alunos, utilizadores e leitura de encarregados/contactos/reuniões; 200 na leitura e no registo permitido | Manual, com `curl`/navegador |
 | Coordenador | Cria e edita turmas, alunos e registos de acompanhamento | Manual |

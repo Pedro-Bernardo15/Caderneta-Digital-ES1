@@ -300,18 +300,18 @@ As especificações completas de **UC02 — Registar ocorrência** e **UC03 — 
 
 ### 6.3 Actividade 11 — Ramos, pedidos de integração e revisão
 
-O grupo trabalhou com ramos por assunto e pedidos de integração para a `main`, com `Closes #n` no corpo. Dos 15 pedidos, 13 foram integrados e 2 foram encerrados sem integração. A tabela lista os pedidos por membro.
+O grupo trabalhou com ramos por assunto e pedidos de integração para a `main`, com `Closes #n` no corpo. Dos 18 pedidos, 16 foram integrados e 2 foram encerrados sem integração. A tabela lista os pedidos por membro.
 
 | Membro | Pedidos de integração |
 |---|---|
 | **Pedro Bernardo** (`Pedro-Bernardo15`) | [#16](https://github.com/Pedro-Bernardo15/Caderneta-Digital-ES1/pull/16) aplicação da Sprint 1 · [#17](https://github.com/Pedro-Bernardo15/Caderneta-Digital-ES1/pull/17) processo da Parte I · [#18](https://github.com/Pedro-Bernardo15/Caderneta-Digital-ES1/pull/18) requisitos e casos de uso · [#19](https://github.com/Pedro-Bernardo15/Caderneta-Digital-ES1/pull/19) modelo de dados e protótipo · [#20](https://github.com/Pedro-Bernardo15/Caderneta-Digital-ES1/pull/20) registo da Sprint 1 · [#21](https://github.com/Pedro-Bernardo15/Caderneta-Digital-ES1/pull/21) ajustes finais · [#22](https://github.com/Pedro-Bernardo15/Caderneta-Digital-ES1/pull/22) evidências finais · [#23](https://github.com/Pedro-Bernardo15/Caderneta-Digital-ES1/pull/23) README · [#24](https://github.com/Pedro-Bernardo15/Caderneta-Digital-ES1/pull/24) versão limpa · [#27](https://github.com/Pedro-Bernardo15/Caderneta-Digital-ES1/pull/27) coerência da Sprint 2 · [#29](https://github.com/Pedro-Bernardo15/Caderneta-Digital-ES1/pull/29) tabela da Sprint 2 · [#30](https://github.com/Pedro-Bernardo15/Caderneta-Digital-ES1/pull/30) registo da Sprint 3. |
-| **David De Brito** (`DAVID-947`) | [#25](https://github.com/Pedro-Bernardo15/Caderneta-Digital-ES1/pull/25) lista do produto e casos de uso (integrado) · [#26](https://github.com/Pedro-Bernardo15/Caderneta-Digital-ES1/pull/26) alinhamento da Sprint 2 (encerrado sem integração) · [#28](https://github.com/Pedro-Bernardo15/Caderneta-Digital-ES1/pull/28) alinhamento da Sprint 2 (encerrado sem integração, redundante com o #29). |
+| **David De Brito** (`DAVID-947`) | [#25](https://github.com/Pedro-Bernardo15/Caderneta-Digital-ES1/pull/25) lista do produto e casos de uso (integrado) · [#26](https://github.com/Pedro-Bernardo15/Caderneta-Digital-ES1/pull/26) alinhamento da Sprint 2 (encerrado sem integração) · [#28](https://github.com/Pedro-Bernardo15/Caderneta-Digital-ES1/pull/28) alinhamento da Sprint 2 (encerrado sem integração, redundante com o #29) · [#31](https://github.com/Pedro-Bernardo15/Caderneta-Digital-ES1/pull/31) capa institucional do relatório final (integrado) · [#32](https://github.com/Pedro-Bernardo15/Caderneta-Digital-ES1/pull/32) correcção dos 7 erros verificados no sistema (integrado) · [#33](https://github.com/Pedro-Bernardo15/Caderneta-Digital-ES1/pull/33) botão para remover aluno da ocorrência (integrado). |
 | **Faustino Marcos** (`Fmarcos2023`) | Sem pedidos de integração próprios; contribuiu com commits directos na Sprint 4. |
 | **Guilherme Mota** (`Mota35`) | Sem pedidos de integração próprios; a aplicação que serviu de base à Sprint 5 foi integrada por commits directos. |
 
-**Revisões.** O #25 tem uma revisão registada de Pedro Bernardo, com o comentário «Verificação feita e validada pelo grupo». A resposta de David De Brito que explica as correcções do commit `76421f7` é anterior a essa revisão formal — está registada às 22h10 e a revisão às 22h39 —, pelo que a ordem dos comentários não deve ser lida como revisão seguida de resposta. Os #16–#23 foram revistos pelo próprio autor, com um comentário de verificação — uma revisão fraca, porque não houve segundo par. O #24, o #26, o #27, o #28, o #29 e o #30 não têm revisão registada. **Oito dos doze pedidos de Pedro Bernardo foram auto-revistos.** Esta é a maior fragilidade da Actividade 11: a Definição de Pronto exigia revisão por outro membro e, em parte dos pedidos, não foi cumprida.
+**Revisões.** Os pedidos #25, #31, #32 e #33 (abertos por David De Brito) têm revisão registada de outro membro (Pedro Bernardo): «Verificação feita e validada pelo grupo» (#25), «Actualização na capa do relatório» (#31), «Erros do sistema corrigidos» (#32) e aprovação formal no #33; no #25, a resposta de David De Brito que explica as correcções do commit `76421f7` é anterior a essa revisão formal — está registada às 22h10 e a revisão às 22h39 —, pelo que a ordem dos comentários não deve ser lida como revisão seguida de resposta. Os #16–#23 foram revistos pelo próprio autor, com um comentário de verificação — uma revisão fraca, porque não houve segundo par. O #24, o #26, o #27, o #28, o #29 e o #30 não têm revisão registada. **Oito dos doze pedidos de Pedro Bernardo foram auto-revistos.** Esta é a maior fragilidade da Actividade 11: a Definição de Pronto exigia revisão por outro membro e, em parte dos pedidos, não foi cumprida (situação corrigida nos pedidos finais #31–#33).
 
-**Classificação dos comentários.** Foram analisados os dez comentários de revisão disponíveis (nove revisões e uma resposta do autor). A classificação segue as categorias pedidas no enunciado e inspiradas em Bacchelli e Bird (2013).
+**Classificação dos comentários.** Foram analisados os doze comentários de revisão disponíveis (onze revisões e uma resposta do autor). A classificação segue as categorias pedidas no enunciado e inspiradas em Bacchelli e Bird (2013).
 
 | PR | Autor do comentário | Tipo predominante | Conteúdo |
 |---|---|---|---|
@@ -325,14 +325,16 @@ O grupo trabalhou com ramos por assunto e pedidos de integração para a `main`,
 | #23 | Pedro (autor) | Verificação + processo | Confirma o README limpo; repete a sugestão da etiqueta. |
 | #25 | David (autor) | Partilha de conhecimento | Explica as correcções feitas no commit `76421f7` e o que ficou para um PR separado (comentário anterior à revisão formal). |
 | #25 | Pedro (revisor) | Verificação / conformidade | «Verificação feita e validada pelo grupo», sem comentário substantivo. |
+| #31 | Pedro (revisor) | Verificação / conformidade | «Actualização na capa do relatório» (aprovação da capa institucional e do PDF). |
+| #32 | Pedro (revisor) | Verificação / conformidade | «Erros do sistema corrigidos» (aprovação das correcções de sistema e novos testes). |
 
-**Contagem por tipo.** Verificação/conformidade: 7 comentários; solução alternativa/melhoria: 1; defeito/omissão: 1; processo: 3 (incluídos nos comentários que acumulam verificação); partilha de conhecimento: 1. Nenhum comentário foi feito em linha sobre uma alteração de código; todos foram comentários gerais no pedido de integração.
+**Contagem por tipo.** Verificação/conformidade: 9 comentários; solução alternativa/melhoria: 1; defeito/omissão: 1; processo: 3 (incluídos nos comentários que acumulam verificação); partilha de conhecimento: 1. Nenhum comentário foi feito em linha sobre uma alteração de código; todos foram comentários gerais no pedido de integração.
 
-**Comparação com Bacchelli e Bird (2013).** O estudo acompanhou revisões na Microsoft e mostrou que a revisão moderna é leve e informal, que os defeitos são apenas uma parte dos comentários e que a partilha de conhecimento e a consciência da equipa são resultados importantes; mostrou também uma diferença entre o que os programadores esperam da revisão — encontrar defeitos — e o que ela realmente produz. O padrão do grupo é coerente com a primeira conclusão: a maioria dos comentários foi de verificação e conformidade e apenas um apontou um defeito ou omissão. Mas o grupo fica abaixo do estudo noutro ponto: a revisão deve ser feita por outra pessoa, e a auto-revisão de oito pedidos não cria nem o segundo par nem a partilha de conhecimento que o estudo descreve. A resposta do David no #25 é o único exemplo claro de partilha de conhecimento. A melhoria para o futuro é simples: **um revisor diferente do autor em todos os pedidos**, com pelo menos um comentário em linha quando há código.
+**Comparação com Bacchelli e Bird (2013).** O estudo acompanhou revisões na Microsoft e mostrou que a revisão moderna é leve e informal, que os defeitos são apenas uma parte dos comentários e que a partilha de conhecimento e a consciência da equipa são resultados importantes; mostrou também uma diferença entre o que os programadores esperam da revisão — encontrar defeitos — e o que ela realmente produz. O padrão do grupo é coerente com a primeira conclusão: a maioria dos comentários foi de verificação e conformidade e apenas um apontou um defeito ou omissão. Mas o grupo fica abaixo do estudo nos pedidos sem segundo revisor: a auto-revisão de oito pedidos não cria nem o segundo par nem a partilha de conhecimento que o estudo descreve. A resposta do David no #25 é o único exemplo claro de partilha de conhecimento, e os #31–#33 já seguiram a revisão por outro membro. A melhoria para o futuro é simples: **um revisor diferente do autor em todos os pedidos**, com pelo menos um comentário em linha quando há código.
 
 ![Lista de pedidos de integração no fecho](evidencias/pull-requests-final.png)
 
-*Figura 6 — Lista de pedidos de integração no fecho: 15 pedidos, 0 abertos, 15 fechados (13 integrados e 2 encerrados sem integração).*
+*Figura 6 — Lista de pedidos de integração no fecho: 18 pedidos, 0 abertos, 18 fechados (16 integrados e 2 encerrados sem integração).*
 
 ![Revisão do PR #16](evidencias/pr-16-revisao-recorte.png)
 
@@ -526,9 +528,9 @@ O grupo trabalhou com ramos por assunto e pedidos de integração para a `main`,
 #### Semana 10 (12–13 de Dezembro)
 
 - **12/12.** Redução das permissões do Funcionário (`77163d9`); a suite `node --test` passou **90/90**; o smoke test devolveu 403 nas rotas de gestão e 200 nas rotas de leitura/registo permitidas; as issues #6–#10 foram fechadas com comentário de evidência. O token GitHub não tinha os âmbitos `read:project`/`project`.
-- **13/12.** O acesso do Funcionário a encarregados, contactos e reuniões foi retirado das rotas e do histórico; a suite passou a **92/92**. Entrega formal do relatório até às 23h59.
+- **13/12.** O acesso do Funcionário a encarregados, contactos e reuniões foi retirado das rotas e do histórico (`c620447`). De seguida, os PRs **#32** (`82a6ce9`) e **#33** (`42bd04e`) corrigiram os sete erros verificados no sistema: bloqueio de novas ocorrências para alunos inactivos ou transferidos (mantendo o histórico), protecção contra auto-desactivação e auto-alteração de perfil do Coordenador, formatação de testemunhas/intervenientes em texto livre até 200 caracteres (RN08), exposição de `createdByNome` nas ocorrências e `turmaNome` nas medidas, correcção das tabelas/totais de relatórios, listagem de alunos associados em encarregados, textos explicativos em contactos e botão visível para remover aluno na ocorrência. A suite passou a **94/94** (11,7 s). Entrega formal do relatório até às 23h59.
 
-**Revisão (12/12).** A revisão foi feita sobre a aplicação a correr localmente, com dados fictícios e os três perfis. Backend: 45 rotas; frontend: 15 páginas autenticadas e o ecrã de início de sessão. O Coordenador cria e edita tudo; a Direcção só lê; o Funcionário recebe 403 na criação de turmas/alunos, na gestão de utilizadores e no acesso a acompanhamento, e 200 na leitura e no registo permitidos. A auditoria Lighthouse deu 100 % nas páginas revistas. O Product Owner representou o coordenador e validou os cinco fluxos do manual; não houve reunião presencial registada. Após a correcção de 13/12, os testes passaram de 90 para 92.
+**Revisão (12–13/12).** A revisão foi feita sobre a aplicação a correr localmente, com dados fictícios e os três perfis. Backend: 45 rotas; frontend: 15 páginas autenticadas e o ecrã de início de sessão. O Coordenador cria e edita tudo (sem poder desactivar ou alterar o próprio perfil); a Direcção só lê; o Funcionário recebe 403 na criação de turmas/alunos, na gestão de utilizadores e no acesso a acompanhamento, e 200 na leitura e no registo permitidos. A auditoria Lighthouse deu 100 % nas páginas revistas. O Product Owner representou o coordenador e validou os cinco fluxos do manual; não houve reunião presencial registada. Após as correcções de 13/12 (permissões e PRs #32–#33), os testes passaram de 90 para **94**.
 
 **Retrospectiva.** Correu bem: a decisão de consolidar numa única aplicação desbloqueou a entrega; as cinco issues de produto foram implementadas e cobertas por testes; a suite cresceu e passou a ser executada antes de cada integração; a acessibilidade foi tratada como requisito; as permissões passaram a ter uma matriz única e testes próprios. Não correu bem: as sprints 2 a 4 não produziram incremento; #6–#10 estiveram abertas 15 dias; o WIP esteve quase sempre acima do limite; as permissões foram corrigidas duas vezes; houve um commit vazio; as dailies continuaram a ser reconstruídas; as etiquetas `sprint-2` e `sprint-3` não foram criadas. **Melhoria concreta:** planear pela capacidade real, com um máximo de duas issues em curso e um pedido por issue.
 
@@ -536,9 +538,9 @@ O grupo trabalhou com ramos por assunto e pedidos de integração para a `main`,
 
 | Membro | Contribuição registada | Revisão |
 |---|---|---|
-| Pedro Bernardo | Aplicação consolidada e corrigida (`1824622`, `54954f7`, `77163d9`); modelo de dados, manual e testes (`c171191`); relatório e registos. | Revisão da aplicação, dos testes e da matriz de permissões. |
+| Pedro Bernardo | Aplicação consolidada e corrigida (`1824622`, `54954f7`, `77163d9`, `82a6ce9`, `42bd04e`); modelo de dados, manual e testes (`c171191`); relatório e registos. | Revisão da aplicação, dos testes, da matriz de permissões e dos PRs #31–#33. |
 | Guilherme Mota | Base da aplicação: backend, base de dados e frontend (`eba95a5`, `afbd850`, `2b17186`, `ac68528`). | Nenhuma revisão formal. |
-| David De Brito | Sem commits; contribuiu para requisitos e casos de uso (PR #25). | Revisão do PR #25. |
+| David De Brito | Requisitos e casos de uso (PR #25) e pedidos finais de capa e correcções (#31–#33). | Revisão do PR #25 (resposta do autor). |
 | Faustino Marcos | Sem commits; contribuiu para requisitos e esqueleto de frontend (`17e582b`). | Nenhuma. |
 
 **Medidas de fluxo.** Débito: **5 issues de produto** (#6–#10). WIP: **5 → 0**; o pico de 5 continuou acima do limite. Tempo de ciclo: **15 dias** por issue. Idade do item mais antigo no início: **13 dias**. Commits: **9** em três dias com actividade. Retrabalho: **2 correcções** de permissões (`83642f7` e `77163d9`).
@@ -591,7 +593,7 @@ As medidas foram calculadas a partir das datas reais dos commits e das issues, n
 | Processo e evidências | [`processo.md`](../processo.md) e [`docs/processo-e-evidencias.md`](processo-e-evidencias.md) | Completo, com lacunas assumidas |
 | Registos das sprints | [`sprints/`](../sprints/) | Cinco ficheiros |
 | Relatório | `docs/relatorio-final.md` e `ES1_M3_LAB02_G06.pdf` | Este documento |
-| Testes | `sistema/backend/tests/` | 13 ficheiros, 92 testes |
+| Testes | `sistema/backend/tests/` | 13 ficheiros, 94 testes |
 | Capturas | [`docs/capturas/`](capturas/) e [`docs/evidencias/`](evidencias/) | Aplicação, quadro, PRs, sprints e Git |
 
 ### 7.2 Arquitectura
@@ -609,7 +611,7 @@ O backend não tem dependências externas: usa apenas módulos nativos do Node.j
 
 ### 7.3 Modelo de dados
 
-As colecções principais são `users`, `shifts`, `courses`, `classes`, `turmas`, `students`, `occurrences`, `measures`, `guardians`, `studentGuardians`, `contacts`, `meetings`, `notifications` e `sessions`. As relações e as regras de integridade estão em [`docs/modelo-de-dados.md`](modelo-de-dados.md). Regras centrais: uma ocorrência tem pelo menos um aluno (RN01); cada medida tem prazo (RN02); o estado da medida passa de «Por cumprir» para «Cumprida» uma única vez (RN03); os encarregados, contactos e reuniões só são visíveis ao Coordenador e à Direcção (RN07).
+As colecções principais são `users`, `shifts`, `courses`, `classes`, `turmas`, `students`, `occurrences`, `measures`, `guardians`, `studentGuardians`, `contacts`, `meetings`, `notifications` e `sessions`. As relações e as regras de integridade estão em [`docs/modelo-de-dados.md`](modelo-de-dados.md). Regras centrais: uma ocorrência tem pelo menos um aluno activo (RN01 — alunos inactivos ou transferidos mantêm o histórico e as ocorrências antigas, mas não entram em novos registos); testemunhas e intervenientes são guardados em texto livre até 200 caracteres (RN08); cada medida tem prazo (RN02); o estado da medida passa de «Por cumprir» para «Cumprida» uma única vez (RN03); apenas o Coordenador gere contas, não podendo desactivar nem alterar o próprio perfil (RN04); os encarregados, contactos e reuniões só são visíveis ao Coordenador e à Direcção (RN07).
 
 ### 7.4 Permissões
 
@@ -627,7 +629,7 @@ A restrição do Funcionário foi implementada em duas fases: `77163d9` (12/12) 
 
 ### 7.5 Interface e acessibilidade
 
-A interface tem 15 páginas autenticadas e um ecrã de início de sessão. O menu lateral mostra apenas as secções permitidas ao perfil. Os formulários têm etiquetas em todos os campos, mensagens de erro que indicam o campo e a correcção, foco contido nos diálogos e navegação por teclado. A auditoria Lighthouse (WCAG 2.2) às páginas revistas — turmas, alunos, ficha do aluno, ocorrências e medidas — deu **100 % de acessibilidade**. O layout foi verificado de 360 px a 1366 px.
+A interface tem 15 páginas autenticadas e um ecrã de início de sessão. O menu lateral mostra apenas as secções permitidas ao perfil. Os formulários têm etiquetas em todos os campos, mensagens de erro que indicam o campo e a correcção, foco contido nos diálogos e navegação por teclado. As actualizações finais (PRs #32 e #33) reforçaram a clareza operacional: botão circular visível para remover alunos seleccionados na ocorrência, explicação dos estados de aluno e dos fluxos de contactos, aviso de segurança quando o Coordenador edita a própria conta e relatórios com notas de leitura, totais por turma e coluna de turma nas medidas vencidas. A auditoria Lighthouse (WCAG 2.2) às páginas revistas — turmas, alunos, ficha do aluno, ocorrências e medidas — deu **100 % de acessibilidade**. O layout foi verificado de 360 px a 1366 px.
 
 ![Início de sessão](capturas/login.png)
 
@@ -646,17 +648,17 @@ A interface tem 15 páginas autenticadas e um ecrã de início de sessão. O men
 | Métrica | Valor |
 |---|---|
 | Ficheiros de teste | 13 |
-| Testes | **92** |
-| Aprovados | **92** |
+| Testes | **94** |
+| Aprovados | **94** |
 | Falhas | **0** |
-| Duração | 12,6 s (13/12/2026) |
+| Duração | 11,7 s (13/12/2026) |
 | Comando | `cd sistema/backend && node --test` |
 
 Os testes cobrem autenticação, sessões, palavras-passe, datas, permissões, CRUD de todas as entidades, regras RN01–RN08, relatórios, notificações, paginação, router, cookies e erros HTTP. Foram também executados testes manuais no navegador com os três perfis, incluindo os redireccionamentos, a paginação e a confirmação de que o Funcionário não vê encarregados, contactos ou reuniões. Não há testes E2E automatizados do frontend; a validação é manual e com Lighthouse. A persistência local é um ficheiro JSON e o bloqueio de tentativas de login fica em memória por instância em ambiente serverless.
 
 ## 8. Conclusão — reflexão final (actividade 14)
 
-**O que foi planeado na Sprint 1 e o que foi entregue na Sprint 5.** Na Sprint 1, o grupo planeou um protótipo com os cinco módulos mínimos — autenticação por perfil, turmas e alunos, ocorrências multi-aluno, medidas com prazo e histórico — acompanhado de testes e da documentação da Parte I. A sprint cumpriu esse objectivo: as dez issues foram fechadas, a aplicação ficou na etiqueta `sprint-1` e o quadro mostrou dez itens concluídos. Mas o protótipo não foi a base da entrega: nas sprints 2, 3 e 4 o produto ficou parado, e a aplicação final só apareceu na Sprint 5, quando o grupo consolidou uma única base e fechou #6–#10. No fim, o produto tem os cinco módulos mínimos e mais cinco extensões, 45 rotas, 15 páginas autenticadas, três perfis, 92 testes aprovados e uma auditoria de acessibilidade de 100 % nas páginas revistas. O que mudou entre o plano e a entrega não foi o âmbito: foi o **momento** em que o produto foi construído e a consciência de que a documentação, sozinha, não substitui software a funcionar.
+**O que foi planeado na Sprint 1 e o que foi entregue na Sprint 5.** Na Sprint 1, o grupo planeou um protótipo com os cinco módulos mínimos — autenticação por perfil, turmas e alunos, ocorrências multi-aluno, medidas com prazo e histórico — acompanhado de testes e da documentação da Parte I. A sprint cumpriu esse objectivo: as dez issues foram fechadas, a aplicação ficou na etiqueta `sprint-1` e o quadro mostrou dez itens concluídos. Mas o protótipo não foi a base da entrega: nas sprints 2, 3 e 4 o produto ficou parado, e a aplicação final só apareceu na Sprint 5, quando o grupo consolidou uma única base e fechou #6–#10. No fim, o produto tem os cinco módulos mínimos e mais cinco extensões, 45 rotas, 15 páginas autenticadas, três perfis, 94 testes aprovados e uma auditoria de acessibilidade de 100 % nas páginas revistas. O que mudou entre o plano e a entrega não foi o âmbito: foi o **momento** em que o produto foi construído e a consciência de que a documentação, sozinha, não substitui software a funcionar.
 
 **O que funcionou no Scrum e no Kanban.** O Scrum deu cadência e um momento para decidir. O Objectivo da Sprint, a Definição de Pronto e a revisão impediram que o grupo chamasse «concluído» ao que não estava integrado. A retrospectiva da Sprint 4 foi o ponto de viragem: ao olhar para os oito commits e para a ausência de backend, o grupo percebeu que tinha três bases diferentes e escolheu uma. O Kanban deu visibilidade a essa falha antes de o grupo a verbalizar: o WIP de 5 contra um limite de 2 e a idade crescente das issues mostraram, com números, que o trabalho não estava a ser puxado. As duas práticas complementaram-se: o Scrum disse **quando** decidir; o Kanban mostrou **o que** estava a travar.
 
@@ -710,7 +712,7 @@ O grupo utilizou **inteligência artificial como ferramenta de apoio**, nunca co
 |---|---|---|
 | Resposta sobre Scrum e eventos | Comparar com o Guia e retirar regras de verificação | Quatro divergências identificadas e corrigidas com o Scrum Guide 2020 (secções «Scrum Team», «The Sprint», «Scrum Artifacts» e «Scrum Events»). |
 | Redacção e revisão do relatório | Organizar texto, tabelas e referências | Conteúdo revisto, corrigido e assumido pelo grupo; factos conferidos no repositório, nos ficheiros das sprints e nas capturas. |
-| Sugestões de código e testes | Apoiar correcções e novos testes | Código lido e executado; `node --test` com 92/92 antes da entrega; revisão registada nos pedidos de integração. |
+| Sugestões de código e testes | Apoiar correcções e novos testes | Código lido e executado; `node --test` com 94/94 antes da entrega; revisão registada nos pedidos de integração. |
 | Organização de evidências | Ligar imagens, páginas e secções | Cada imagem foi capturada do repositório, do quadro ou da aplicação local; não foram geradas imagens fictícias. |
 
 Não foram usados dados pessoais reais em ferramentas de IA. Os dados da demonstração são fictícios, em cumprimento da **Lei n.º 22/11**. Nenhuma acção no GitHub foi feita em nome de outra pessoa: issues, ramos, commits, pedidos e revisões foram assinados pelas contas dos membros. A responsabilidade final pelo produto, pelo processo, pelas fontes e por este relatório é do grupo.
@@ -721,7 +723,7 @@ Não foram usados dados pessoais reais em ferramentas de IA. Os dados da demonst
 
 ### 10.1 Anexo A — Histórico do Git
 
-O histórico foi gerado com `git log --oneline --graph --decorate --all` em 13/12/2026, até ao commit `929aae0` (fecho dos registos). Os commits seguintes apenas publicam este relatório e as imagens, pelo que não alteram a narrativa.
+O histórico foi gerado com `git log --oneline --graph --decorate --all` em 13/12/2026, até ao commit `602808b` (PR #33). Os commits seguintes apenas publicam este relatório actualizado e as imagens, pelo que não alteram a narrativa.
 
 ![Histórico do Git — primeira metade](evidencias/git-log-graph-1.png)
 
