@@ -35,7 +35,10 @@ async function boot() {
       </div>
     </div>
     <div id="list">
-      <div class="alert alert-info">Pesquise um aluno para consultar os contactos realizados.</div>
+      <div class="alert alert-info">
+        Pesquise um aluno para consultar os contactos realizados com o seu <strong>Encarregado de Educação</strong>.
+        O contacto é sempre com o encarregado; o aluno serve apenas para associar o registo ao processo dele.
+      </div>
     </div>
   `;
 
@@ -80,7 +83,7 @@ async function loadForStudent(alunoId) {
     list.innerHTML = `
       <div class="table-wrap">
         <table class="data-table">
-          <thead><tr><th>Data</th><th>Meio</th><th>Encarregado</th><th>Resumo</th></tr></thead>
+          <thead><tr><th>Data</th><th>Meio</th><th>Encarregado contactado</th><th>Resumo do contacto</th></tr></thead>
           <tbody>
             ${rows.map((c) => `
               <tr>
@@ -102,9 +105,13 @@ async function loadForStudent(alunoId) {
 
 function openCreate() {
   const modal = openModal({
-    title: 'Registar contacto',
+    title: 'Registar contacto com o encarregado',
     contentHtml: `
       <form id="form-c">
+        <div class="alert alert-info mb-2">
+          O contacto é feito com o <strong>Encarregado de Educação</strong> do aluno (telefone, SMS, WhatsApp,
+          email ou presencialmente). O aluno é identificado apenas para ligar o contacto ao seu processo.
+        </div>
         <div class="field mb-2">
           <label for="c-aluno">Aluno</label>
           <input id="c-aluno" type="search" placeholder="Pesquisar por nome ou n.º de processo…" autocomplete="off" />
@@ -114,8 +121,8 @@ function openCreate() {
           <span class="error-msg"></span>
         </div>
         <div class="field mb-2">
-          <label for="c-guardian">Encarregado</label>
-          <input id="c-guardian" type="search" placeholder="Pesquisar por nome…" autocomplete="off" />
+          <label for="c-guardian">Encarregado de Educação contactado</label>
+          <input id="c-guardian" type="search" placeholder="Pesquisar por nome do encarregado…" autocomplete="off" />
           <div id="c-guardian-results" class="search-results hidden"></div>
           <input type="hidden" name="encarregadoId" />
           <p class="hint" id="c-guardian-picked">Nenhum encarregado seleccionado.</p>
@@ -134,8 +141,9 @@ function openCreate() {
           <span class="error-msg"></span>
         </div>
         <div class="field">
-          <label>Resumo</label>
-          <textarea name="resumo" required></textarea>
+          <label>Resumo do contacto</label>
+          <textarea name="resumo" required placeholder="Ex.: Encarregado informado da ocorrência e da medida aplicada; comprometeu-se a acompanhar o aluno."></textarea>
+          <span class="hint">Registe o que foi falado e o que ficou combinado, para consulta futura.</span>
           <span class="error-msg"></span>
         </div>
       </form>

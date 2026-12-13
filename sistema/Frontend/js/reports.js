@@ -32,11 +32,11 @@ async function boot() {
         </select>
       </div>
       <div class="field">
-        <label for="de">De</label>
+        <label for="de">De (ocorrências)</label>
         <input id="de" type="date" />
       </div>
       <div class="field">
-        <label for="ate">Até</label>
+        <label for="ate">Até (ocorrências)</label>
         <input id="ate" type="date" />
       </div>
       <div class="field-actions">
@@ -71,9 +71,16 @@ async function load() {
     const gravTotal = Object.values(grav).reduce((a, b) => a + Number(b || 0), 0) || 1;
 
     out.innerHTML = `
+      <div class="alert alert-info mb-2">
+        <strong>Como ler este relatório.</strong> Os indicadores no topo são totais gerais da instituição.
+        Os quadros abaixo desagregam por turma: uma ocorrência com alunos de várias turmas conta em cada
+        turma envolvida, mas só uma vez no total geral. As datas aplicam-se apenas ao quadro
+        <em>Ocorrências por turma</em>; as medidas mostram a situação actual.
+      </div>
+
       <div class="stat-grid">
-        <div class="stat-card"><span class="stat-card__label">Alunos</span><span class="stat-card__value">${s.totalAlunos ?? '—'}</span></div>
-        <div class="stat-card"><span class="stat-card__label">Ocorrências</span><span class="stat-card__value">${s.totalOcorrencias ?? '—'}</span></div>
+        <div class="stat-card"><span class="stat-card__label">Alunos registados</span><span class="stat-card__value">${s.totalAlunos ?? '—'}</span></div>
+        <div class="stat-card"><span class="stat-card__label">Ocorrências registadas</span><span class="stat-card__value">${s.totalOcorrencias ?? '—'}</span></div>
         <div class="stat-card stat-card--warning"><span class="stat-card__label">Medidas por cumprir</span><span class="stat-card__value">${m.totais?.porCumprir ?? s.medidasPorCumprir ?? '—'}</span></div>
         <div class="stat-card stat-card--success"><span class="stat-card__label">Medidas cumpridas</span><span class="stat-card__value">${m.totais?.cumpridas ?? s.medidasCumpridas ?? '—'}</span></div>
       </div>
@@ -81,6 +88,7 @@ async function load() {
       <div class="panel-grid">
         <section class="card">
           <div class="card__header"><h2>Ocorrências por gravidade</h2></div>
+          <p class="text-muted" style="margin-top:-0.5rem">Distribuição de todas as ocorrências registadas, por nível de gravidade.</p>
           <div class="bar-chart">
             ${['leve', 'media', 'grave', 'muito_grave'].map((g) => {
               const n = Number(grav[g] || 0);
@@ -97,19 +105,32 @@ async function load() {
 
         <section class="card">
           <div class="card__header"><h2>Ocorrências por turma</h2></div>
-          ${renderTurmaTable(oc.turmas || [])}
+          <p class="text-muted" style="margin-top:-0.5rem">
+            <strong>Alunos</strong> = alunos actualmente inscritos na turma.
+            <strong>Ocorrências</strong> = ocorrências que envolvem pelo menos um aluno dessa turma.
+          </p>
+          ${renderTurmaTable(oc.turmas || [], oc.totais || {})}
         </section>
       </div>
 
       <section class="card mt-2">
         <div class="card__header"><h2>Medidas por turma</h2></div>
-        ${renderMeasuresByTurma(m.porTurma || [])}
+        <p class="text-muted" style="margin-top:-0.5rem">
+          Medidas actualmente registadas para alunos de cada turma, independentemente do período escolhido.
+          <strong>Por cumprir</strong> + <strong>Cumpridas</strong> = <strong>Total</strong>.
+        </p>
+        ${renderMeasuresByTurma(m.porTurma || [], m.totais || {})}
       </section>
 
       <section class="card mt-2">
-        <div class="card__header"><h2>Medidas vencidas</h2></div>
+        <div class="card__header"><h2>Medidas vencidas (${(m.medidasVencidas || []).length})</h2></div>
+        <p class="text-muted" style="margin-top:-0.5rem">
+          Medidas ainda por cumprir cujo prazo já passou. Ordenadas pelo prazo mais antigo.
+        </p>
         ${renderVencidas(m.medidasVencidas || [])}
       </section>
+
+      <p class="text-muted mt-2" style="font-size:0.85rem">Relatório gerado em ${formatDate(s.geradoEm)}.</p>
     `;
   } catch (err) {
     showApiError(err);
@@ -117,7 +138,7 @@ async function load() {
   }
 }
 
-function renderTurmaTable(rows) {
+function renderTurmaTable(rows, totals = {}) {
   if (!rows.length) return emptyHtml('Sem dados');
   return `
     <div class="table-wrap">
@@ -126,32 +147,48 @@ function renderTurmaTable(rows) {
         <tbody>
           ${rows.map((r) => `
             <tr>
-              <td>${escapeHtml(r.nome || r.turmaNome || '—')}</td>
-              <td>${r.totalAlunos ?? r.alunos ?? '—'}</td>
-              <td>${r.totalOcorrencias ?? r.ocorrencias ?? '—'}</td>
+              <td>${escapeHtml(r.turma || '—')}</td>
+              <td>${r.totalAlunos ?? '—'}</td>
+              <td>${r.totalOcorrencias ?? '—'}</td>
             </tr>
           `).join('')}
         </tbody>
+        <tfoot>
+          <tr>
+            <th>Total (${totals.totalTurmas ?? rows.length} turmas)</th>
+            <th>${totals.totalAlunos ?? '—'}</th>
+            <th>${totals.totalOcorrencias ?? '—'}</th>
+          </tr>
+        </tfoot>
       </table>
     </div>
   `;
 }
 
-function renderMeasuresByTurma(rows) {
+function renderMeasuresByTurma(rows, totals = {}) {
   if (!rows.length) return emptyHtml('Sem dados');
   return `
     <div class="table-wrap">
       <table class="data-table">
-        <thead><tr><th>Turma</th><th>Por cumprir</th><th>Cumpridas</th></tr></thead>
+        <thead><tr><th>Turma</th><th>Por cumprir</th><th>Cumpridas</th><th>Total</th></tr></thead>
         <tbody>
           ${rows.map((r) => `
             <tr>
-              <td>${escapeHtml(r.nome || r.turmaNome || '—')}</td>
+              <td>${escapeHtml(r.turma || '—')}</td>
               <td>${r.porCumprir ?? '—'}</td>
               <td>${r.cumpridas ?? '—'}</td>
+              <td>${r.total ?? '—'}</td>
             </tr>
           `).join('')}
         </tbody>
+        <tfoot>
+          <tr>
+            <th>Total</th>
+            <th>${totals.porCumprir ?? '—'}</th>
+            <th>${totals.cumpridas ?? '—'}</th>
+            <th>${totals.total ?? '—'}</th>
+          </tr>
+        </tfoot>
       </table>
     </div>
   `;
@@ -162,11 +199,12 @@ function renderVencidas(rows) {
   return `
     <div class="table-wrap">
       <table class="data-table">
-        <thead><tr><th>Aluno</th><th>Descrição</th><th>Prazo</th></tr></thead>
+        <thead><tr><th>Aluno</th><th>Turma</th><th>Descrição</th><th>Prazo</th></tr></thead>
         <tbody>
           ${rows.map((m) => `
             <tr>
               <td>${escapeHtml(m.alunoNome || '—')}</td>
+              <td>${escapeHtml(m.turmaNome || '—')}</td>
               <td>${escapeHtml(m.descricao)}</td>
               <td>${formatDate(m.prazo)}</td>
             </tr>

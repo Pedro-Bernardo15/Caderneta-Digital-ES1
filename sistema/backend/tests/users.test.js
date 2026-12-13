@@ -100,3 +100,25 @@ test('utilizador inexistente devolve 404; actualização vazia devolve 400', asy
   const me = (await coordinator.get('/api/auth/me')).body.data.user;
   assert.equal((await coordinator.put(`/api/users/${me.id}`, {})).status, 400);
 });
+
+test('um Coordenador não pode desactivar-se nem mudar o próprio perfil', async () => {
+  const me = (await coordinator.get('/api/auth/me')).body.data.user;
+  const second = await coordinator.post('/api/users', {
+    nome: 'Segundo Coordenador', username: 'coord.segundo', password: 'Segura#123', role: 'coordenador',
+  });
+  assert.equal(second.status, 201);
+
+  // Mesmo existindo outro Coordenador activo, a auto-desactivação é recusada.
+  const self = await coordinator.put(`/api/users/${me.id}`, { activo: false });
+  assert.equal(self.status, 422);
+  assert.match(self.body.message, /própria conta/);
+
+  const role = await coordinator.put(`/api/users/${me.id}`, { role: 'funcionario' });
+  assert.equal(role.status, 422);
+  assert.match(role.body.message, /própria conta/);
+
+  // Outro Coordenador pode gerir a conta; a regra do último activo mantém-se.
+  const other = t.newClient();
+  assert.equal((await other.login('coord.segundo', 'Segura#123')).status, 200);
+  assert.equal((await other.put(`/api/users/${me.id}`, { activo: false })).status, 200);
+});

@@ -127,13 +127,14 @@ function renderPeople(list) {
   if (!list?.length) return '<p class="text-muted">Nenhum registo.</p>';
   return `
     <ul style="margin:0;padding-left:1.1rem">
-      ${list.map((p) => `
-        <li>
-          <strong>${escapeHtml(p.nome)}</strong>
-          ${p.papel ? ` · ${escapeHtml(p.papel)}` : ''}
-          ${p.observacoes ? `<div class="text-muted" style="font-size:0.85rem">${escapeHtml(p.observacoes)}</div>` : ''}
-        </li>
-      `).join('')}
+      ${list.map((p) => {
+        // Registos antigos podem ter sido gravados como texto; os novos também
+        // são texto (RN08), mas aceitamos objectos por compatibilidade.
+        const text = typeof p === 'string'
+          ? p
+          : [p.nome, p.papel, p.observacoes].filter(Boolean).join(' — ');
+        return `<li>${escapeHtml(text)}</li>`;
+      }).join('')}
     </ul>
   `;
 }

@@ -70,7 +70,7 @@ async function load() {
                 <td><strong>${escapeHtml(g.nome)}</strong></td>
                 <td>${escapeHtml(g.contacto || '—')}</td>
                 <td>${escapeHtml(g.email || '—')}</td>
-                <td>${(g.alunos || []).map((a) => escapeHtml(a.nome || a)).join(', ') || '—'}</td>
+                <td>${(g.alunos || []).map((a) => escapeHtml(a.alunoNome || '—')).join(', ') || '—'}</td>
               </tr>
             `).join('')}
           </tbody>
