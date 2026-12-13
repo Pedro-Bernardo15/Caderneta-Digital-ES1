@@ -1,15 +1,34 @@
-# Caderneta Digital do Coordenador de Turno
+<!-- Capa institucional: a página 1 do PDF é gerada a partir de docs/capa.html (logótipo em docs/capturas/logo-isptec.png). -->
 
-**Relatório final — Lab #02 · Métodos ágeis com Scrum, Kanban, Git e GitHub**
+<div align="center">
+  <img src="capturas/logo-isptec.png" width="120" alt="Logótipo do ISPTEC">
 
-**Engenharia de Software I · Turma M3 · Grupo 06**
+  <br><br>
+
+  **INSTITUTO SUPERIOR POLITÉCNICO DE TECNOLOGIAS E CIÊNCIAS**<br>
+  **DEPARTAMENTO DE ENGENHARIA E TECNOLOGIAS**<br>
+  **LICENCIATURA EM ENGENHARIA INFORMÁTICA**
+
+  <br><br><br><br>
+
+  **RELATÓRIO DO LAB #02 – MÉTODOS ÁGEIS:**<br>
+  **CADERNETA DIGITAL DO COORDENADOR DE TURNO**
+
+  <br>
+
+  Engenharia de Software I · Turma M3 · Grupo 06
+</div>
+
+<br><br>
+
+**Autores:**
 
 | Membro | N.º de estudante |
 |---|---|
-| Pedro Bernardo | N.º: ______ |
-| David De Brito | N.º: ______ |
-| Faustino Marcos | N.º: ______ |
-| Guilherme Mota | N.º: ______ |
+| Pedro Bernardo | 20232603 |
+| David Lopes de Brito | 20230013 |
+| Faustino Marcos | 20230156 |
+| Guilherme Mota | 20231264 |
 
 **Repositório:** <https://github.com/Pedro-Bernardo15/Caderneta-Digital-ES1>
 
@@ -17,9 +36,10 @@
 
 **Aplicação publicada:** não existe URL público. A aplicação executa localmente, conforme as instruções do `README.md` (backend na porta 3000 e frontend na porta 3001).
 
-**Data:** 13 de Dezembro de 2026
-
-**Entrega:** `ES1_M3_LAB02_G06.pdf`, até 13/12/2026, às 23h59, para `judson.paiva@isptec.co.ao`, com o assunto `[ES1][M3][LAB02] Relatório - Caderneta Digital`.
+<div align="center">
+  <br><br>
+  **Luanda, 2026**
+</div>
 
 <!-- pagebreak -->
 
