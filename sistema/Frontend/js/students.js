@@ -6,7 +6,7 @@ import {
   setButtonLoading, renderPagination, bindPagination, personCell,
 } from './components.js';
 import { escapeHtml, qs, badgeEstadoAluno, getQueryParam } from './utils.js';
-import { PAGE_SIZE } from './config.js';
+import { PAGE_SIZE, ESTADO_ALUNO_LABELS } from './config.js';
 import { icon } from './icons.js';
 
 const root = document.getElementById('alunos-root');
@@ -222,10 +222,15 @@ function openStudentForm(student = null) {
         <div class="field">
           <label for="estadoForm">Estado</label>
           <select id="estadoForm" name="estado">
-            ${['activo', 'inactivo', 'transferido'].map((e) => `
-              <option value="${e}" ${(student?.estado || 'activo') === e ? 'selected' : ''}>${e}</option>
+            ${Object.entries(ESTADO_ALUNO_LABELS).map(([value, label]) => `
+              <option value="${value}" ${(student?.estado || 'activo') === value ? 'selected' : ''}>${escapeHtml(label)}</option>
             `).join('')}
           </select>
+          <span class="hint">
+            <strong>Activo</strong>: frequenta a escola e pode receber novas ocorrências.<br>
+            <strong>Inactivo</strong>: deixou de frequentar (ex.: desistência); o histórico mantém-se, mas não recebe novas ocorrências.<br>
+            <strong>Transferido</strong>: saiu para outra escola; o histórico mantém-se, mas não recebe novas ocorrências.
+          </span>
         </div>
       </form>
     `,

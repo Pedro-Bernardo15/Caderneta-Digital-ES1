@@ -111,6 +111,16 @@ function createUserService({ db, clock, sessions }) {
       throw new ValidationError('Indique pelo menos um campo para actualizar.');
     }
 
+    // Um Coordenador não se pode retirar a si próprio o acesso à gestão de
+    // contas: evita ficar sem ninguém capaz de reactivar contas.
+    const isSelf = Boolean(actor) && actor.id === id;
+    if (isSelf && changes.activo === false) {
+      throw new BusinessRuleError('Não pode desactivar a sua própria conta. Peça a outro Coordenador de Turno para o fazer.');
+    }
+    if (isSelf && changes.role !== undefined && changes.role !== existing.role) {
+      throw new BusinessRuleError('Não pode alterar o perfil da sua própria conta. Peça a outro Coordenador de Turno para o fazer.');
+    }
+
     if (changes.username) {
       const clash = findByUsername(changes.username);
       if (clash && clash.id !== id) throw new ConflictError('Já existe um utilizador com esse username.');

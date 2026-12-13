@@ -46,6 +46,25 @@ function createOccurrenceService({ db, clock, presenters }) {
     }
   }
 
+  /**
+   * Alunos inactivos ou transferidos já não frequentam a escola. O histórico
+   * continua consultável, mas não se criam ocorrências novas para eles.
+   */
+  function assertStudentsActive(alunoIds) {
+    const blocked = alunoIds
+      .map((id) => students.findById(id))
+      .filter((student) => student && student.estado !== 'activo');
+    if (blocked.length > 0) {
+      throw new BusinessRuleError(
+        'Só é possível associar alunos activos a novas ocorrências. Alunos inactivos ou transferidos mantêm o histórico, mas não podem receber novos registos.',
+        blocked.map((student) => ({
+          field: 'alunoIds',
+          message: `${student.nome} está ${student.estado}.`,
+        })),
+      );
+    }
+  }
+
   function list(query = {}) {
     for (const field of ['de', 'ate']) {
       if (query[field] !== undefined && !isValidDateString(query[field])) {
@@ -79,6 +98,7 @@ function createOccurrenceService({ db, clock, presenters }) {
   function create(body, actor) {
     const f = parseFields(body, { partial: false });
     assertStudentsExist(f.alunoIds);
+    assertStudentsActive(f.alunoIds);
 
     return db.transaction(() => {
       const now = clock.now().toISOString();
@@ -110,6 +130,10 @@ function createOccurrenceService({ db, clock, presenters }) {
 
     if (changes.alunoIds) {
       assertStudentsExist(changes.alunoIds);
+      // Só se valida o estado dos alunos acrescentados: editar uma ocorrência
+      // histórica que já inclui um aluno entretanto inactivado continua possível.
+      const added = changes.alunoIds.filter((studentId) => !existing.alunoIds.includes(studentId));
+      assertStudentsActive(added);
       // Não se pode retirar um aluno que já tem medidas ligadas a esta ocorrência.
       const blocked = existing.alunoIds.filter((studentId) => !changes.alunoIds.includes(studentId)
         && measures.findOne((m) => m.ocorrenciaId === id && m.alunoId === studentId));

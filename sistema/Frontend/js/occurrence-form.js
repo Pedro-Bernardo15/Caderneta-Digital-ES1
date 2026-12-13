@@ -6,7 +6,7 @@ import {
 import {
   escapeHtml, todayISO, getQueryParam, debounce, initials,
 } from './utils.js';
-import { GRAVIDADE_LABELS } from './config.js';
+import { GRAVIDADE_LABELS, ESTADO_ALUNO_LABELS } from './config.js';
 import { icon } from './icons.js';
 
 const form = document.getElementById('ocorrencia-form');
@@ -52,7 +52,7 @@ async function boot() {
       return;
     }
     try {
-      const res = await http.get(`/api/students?search=${encodeURIComponent(q)}&limit=8`);
+      const res = await http.get(`/api/students?search=${encodeURIComponent(q)}&limit=8&estado=activo`);
       const rows = (res.data || []).filter((s) => !selectedStudents.has(s.id));
       if (!rows.length) {
         searchResults.innerHTML = '<button type="button" disabled>Sem resultados</button>';
@@ -92,6 +92,13 @@ async function boot() {
 }
 
 function addStudent(student) {
+  // Alunos inactivos ou transferidos já não frequentam a escola: o histórico
+  // mantém-se, mas não podem entrar em novas ocorrências.
+  if (student.estado && student.estado !== 'activo') {
+    const estado = ESTADO_ALUNO_LABELS[student.estado] || student.estado;
+    toast(`O aluno ${student.nome} está ${estado.toLowerCase()} e não pode ser associado a novas ocorrências.`, { type: 'error' });
+    return;
+  }
   selectedStudents.set(student.id, student);
   renderSelected();
 }
@@ -155,6 +162,19 @@ function renderPeople(container, list, kind) {
   });
 }
 
+/**
+ * O modelo de dados guarda testemunhas e intervenientes como texto livre
+ * (RN08). O formulário recolhe nome, papel e observações; juntamos tudo numa
+ * única linha com o limite aceite pelo backend (200 caracteres).
+ */
+function formatPerson(person) {
+  return [person.nome, person.papel, person.observacoes]
+    .map((value) => value.trim())
+    .filter(Boolean)
+    .join(' — ')
+    .slice(0, 200);
+}
+
 async function onSubmit(e) {
   e.preventDefault();
   clearFieldErrors(form);
@@ -185,16 +205,8 @@ async function onSubmit(e) {
     gravidade,
     descricao,
     alunoIds: [...selectedStudents.keys()],
-    testemunhas: witnesses.filter((w) => w.nome.trim()).map((w) => ({
-      nome: w.nome.trim(),
-      papel: w.papel.trim() || undefined,
-      observacoes: w.observacoes.trim() || undefined,
-    })),
-    intervenientes: actors.filter((w) => w.nome.trim()).map((w) => ({
-      nome: w.nome.trim(),
-      papel: w.papel.trim() || undefined,
-      observacoes: w.observacoes.trim() || undefined,
-    })),
+    testemunhas: witnesses.filter((w) => w.nome.trim()).map(formatPerson),
+    intervenientes: actors.filter((w) => w.nome.trim()).map(formatPerson),
   };
 
   const btn = form.querySelector('[type="submit"]');

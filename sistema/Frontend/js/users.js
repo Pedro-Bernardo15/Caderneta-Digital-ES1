@@ -1,4 +1,4 @@
-import { initAppShell, setPageActions, showApiError } from './layout.js';
+import { initAppShell, setPageActions, showApiError, currentUser } from './layout.js';
 import { http } from './api.js';
 import {
   loadingHtml, emptyHtml, openModal, toast, applyFieldErrors, clearFieldErrors,
@@ -109,19 +109,29 @@ async function load() {
 
 function openForm(user = null) {
   const isEdit = Boolean(user);
+  // Um Coordenador não deve poder retirar-se a si próprio o acesso à gestão
+  // de contas (desactivar-se ou mudar o próprio perfil).
+  const isSelf = isEdit && user.id === currentUser()?.id;
   const modal = openModal({
     title: isEdit ? 'Editar utilizador' : 'Nova conta',
     contentHtml: `
       <form id="form-u">
+        ${isSelf ? `
+          <div class="alert alert-info mb-2">
+            Está a editar a sua própria conta. Por segurança, não pode desactivá-la nem alterar o seu perfil.
+            Essas alterações têm de ser feitas por outro Coordenador de Turno.
+          </div>
+        ` : ''}
         <div class="field mb-2"><label>Nome</label><input name="nome" required value="${escapeHtml(user?.nome || '')}" /><span class="error-msg"></span></div>
         <div class="field mb-2"><label>Nome de utilizador</label><input name="username" required value="${escapeHtml(user?.username || '')}" /><span class="error-msg"></span></div>
         <div class="field mb-2">
           <label>Perfil</label>
-          <select name="role" required>
+          <select name="role" required ${isSelf ? 'disabled' : ''}>
             ${Object.entries(ROLE_LABELS).map(([k, v]) => `
               <option value="${k}" ${user?.role === k ? 'selected' : ''}>${escapeHtml(v)}</option>
             `).join('')}
           </select>
+          ${isSelf ? '<span class="hint">O seu perfil não pode ser alterado por si.</span>' : ''}
           <span class="error-msg"></span>
         </div>
         <div class="field mb-2">
@@ -133,8 +143,9 @@ function openForm(user = null) {
         ${isEdit ? `
           <div class="field switch-row">
             <label for="activo">Conta activa</label>
-            <input id="activo" name="activo" type="checkbox" ${user.activo ? 'checked' : ''} />
+            <input id="activo" name="activo" type="checkbox" ${user.activo ? 'checked' : ''} ${isSelf ? 'disabled' : ''} />
           </div>
+          ${isSelf ? '<span class="hint">A sua própria conta tem de permanecer activa.</span>' : ''}
         ` : ''}
       </form>
     `,

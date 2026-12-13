@@ -15,6 +15,7 @@ function createPresenters({ db, config, clock }) {
   const classes = db.collection('classes');
   const measures = db.collection('measures');
   const occurrences = db.collection('occurrences');
+  const users = db.collection('users');
 
   const today = () => todayString(clock.now(), config.timezone);
   const nameOf = (collection, id) => {
@@ -37,11 +38,13 @@ function createPresenters({ db, config, clock }) {
 
   function measure(record, todayStr = today()) {
     const situation = measureSituation(record, todayStr);
+    const aluno = students.findById(record.alunoId);
     return {
       ...record,
       ...situation,
       vencida: situation.situacao === MEASURE_SITUATIONS.OVERDUE,
-      alunoNome: nameOf(students, record.alunoId),
+      alunoNome: aluno ? aluno.nome : null,
+      turmaNome: aluno ? nameOf(turmas, aluno.turmaId) : null,
     };
   }
 
@@ -74,6 +77,7 @@ function createPresenters({ db, config, clock }) {
       ...record,
       alunos: record.alunoIds.map(studentRef).filter(Boolean),
       totalMedidas: measures.count((m) => m.ocorrenciaId === record.id),
+      createdByNome: nameOf(users, record.createdBy),
     };
     if (withMeasures) {
       result.medidas = measures

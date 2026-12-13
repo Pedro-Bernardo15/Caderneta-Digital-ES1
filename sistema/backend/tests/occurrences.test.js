@@ -121,3 +121,29 @@ test('listagem filtra por aluno, gravidade e turma', async () => {
   assert.equal((await staff.get('/api/occurrences?de=lixo')).status, 400);
   assert.equal((await staff.get('/api/occurrences/nao-existe')).status, 404);
 });
+
+test('alunos inactivos ou transferidos não recebem novas ocorrências, mas o histórico mantém-se', async () => {
+  const student = await createStudent(coordinator, base.turma);
+
+  await coordinator.put(`/api/students/${student.id}`, { estado: 'inactivo' });
+  const inactive = await staff.post('/api/occurrences', { ...valid(), alunoIds: [student.id] });
+  assert.equal(inactive.status, 422);
+  assert.match(inactive.body.message, /alunos activos/);
+
+  await coordinator.put(`/api/students/${student.id}`, { estado: 'transferido' });
+  const transferred = await staff.post('/api/occurrences', { ...valid(), alunoIds: [student.id] });
+  assert.equal(transferred.status, 422);
+
+  // A ocorrência criada enquanto o aluno estava activo continua editável.
+  await coordinator.put(`/api/students/${student.id}`, { estado: 'activo' });
+  const created = await staff.post('/api/occurrences', { ...valid(), alunoIds: [student.id] });
+  assert.equal(created.status, 201);
+  await coordinator.put(`/api/students/${student.id}`, { estado: 'transferido' });
+  const edit = await staff.put(`/api/occurrences/${created.body.data.id}`, { titulo: 'Título corrigido' });
+  assert.equal(edit.status, 200);
+
+  // Mas não pode ser acrescentado a outra ocorrência.
+  const other = await createOccurrence(coordinator, [s1.id]);
+  const add = await staff.put(`/api/occurrences/${other.id}`, { alunoIds: [s1.id, student.id] });
+  assert.equal(add.status, 422);
+});
