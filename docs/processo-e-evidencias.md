@@ -1,6 +1,6 @@
 # Anexo A — Evidências
 
-Registo único de tudo o que comprova o trabalho: repositório, quadro, commits, issues, pedidos de integração, testes e limitações. Serve de anexo ao relatório final e às actividades 11 a 14 descritas no [`README.md`](../README.md#actividade-11--incremento-de-produto-e-produto-mínimo); não substitui essa narrativa, apenas a comprova.
+Registo único de tudo o que comprova o trabalho: repositório, quadro, commits, issues, pedidos de integração, testes e limitações. Serve de anexo ao relatório final e às actividades 11 a 14 descritas no [`README.md`](../README.md#actividade-11--ramos-pedidos-de-integração-e-revisão-de-código); não substitui essa narrativa, apenas a comprova.
 
 ## 1. Identificação do projecto
 
@@ -9,12 +9,12 @@ Registo único de tudo o que comprova o trabalho: repositório, quadro, commits,
 | Projecto | Caderneta Digital do Coordenador de Turno |
 | Unidade curricular | Engenharia de Software I — Lab #02 |
 | Turma | M3 |
-| Grupo | S/N |
+| Grupo | 06 |
 | Membros | Pedro Bernardo, David De Brito, Faustino Marcos, Guilherme Mota |
 | Repositório | <https://github.com/Pedro-Bernardo15/Caderneta-Digital-ES1> |
 | Quadro | <https://github.com/users/Pedro-Bernardo15/projects/3> |
-| Aplicação | `sistema/backend` (porta 3000) e `sistema/Frontend` (porta 3001) |
-| Entrega | `ES1_M3_LAB02_Grupo.pdf`, até 13/12/2026, 23h59 |
+| Aplicação | `sistema/backend` (porta 3000) e `sistema/Frontend` (porta 3001); não publicada |
+| Entrega | `ES1_M3_LAB02_G06.pdf`, até 13/12/2026, 23h59 |
 
 ## 2. Estado do repositório no fecho
 
@@ -24,8 +24,8 @@ Registo único de tudo o que comprova o trabalho: repositório, quadro, commits,
 | Último commit de produto | «Restringe encarregados, contactos e reuniões ao Coordenador e à Direcção» (13/12/2026) |
 | Commit de fecho | Inclui este documento, as sprints 4 e 5, as actividades 11–14 e o relatório |
 | Árvore de trabalho | Limpa após o commit de fecho |
-| Commits totais | 94 no fecho: 80 até 12/12, 13 de revisão feita directamente no GitHub e 1 desta correcção de permissões |
-| Contribuintes | `Pedro-Bernardo15` (63), `Mota35` (5), `DAVID-947` (4), `Fmarcos2023` (4) |
+| Commits totais | 96 no fecho, incluindo o commit de entrega do relatório e das evidências |
+| Contribuintes | `Pedro-Bernardo15` (79), `Mota35` (5), `DAVID-947` (7), `Fmarcos2023` (5) |
 
 ## 3. Commits por sprint
 
@@ -38,6 +38,8 @@ Registo único de tudo o que comprova o trabalho: repositório, quadro, commits,
 | 5 | 9 | Pedro Bernardo (5), Guilherme Mota (4) | `eba95a5`, `afbd850`, `2b17186`, `ac68528`, `1824622`, `54954f7`, `c171191`, `907e772`, `77163d9` |
 
 **Commits de fecho (12/12/2026):** registos das sprints 4 e 5, secções 11 a 14 do `README.md`, este Anexo A, `docs/relatorio-final.md`, capturas e ligações no `README.md` e no `processo.md`.
+
+**Commit de entrega (13/12/2026):** relatório final em Markdown e PDF, evidências do quadro, dos pedidos de integração, das sprints e do histórico do Git, e actualização das ligações para `ES1_M3_LAB02_G06.pdf`.
 
 **Correcção de permissões (13/12/2026):** o acesso do Funcionário a encarregados, contactos e reuniões foi retirado, tanto nas rotas como no histórico do aluno, e a alteração foi coberta por testes.
 
@@ -85,7 +87,7 @@ Registo único de tudo o que comprova o trabalho: repositório, quadro, commits,
 
 | Verificação | Resultado | Como reproduzir |
 |---|---|---|
-| Testes automatizados do backend | **92/92 aprovados, 0 falhas** | `cd sistema/backend && node --test` |
+| Testes automatizados do backend | **92/92 aprovados, 0 falhas, 12,6 s** (13/12/2026) | `cd sistema/backend && node --test` |
 | Cobertura funcional | Autenticação, permissões, turmas, alunos, ocorrências, medidas, histórico, encarregados, contactos, reuniões, notificações, relatórios, utilizadores, persistência e utilitários | 13 ficheiros em `sistema/backend/tests/` |
 | Smoke test dos perfis | Funcionário: 403 na criação de turmas/alunos, utilizadores e leitura de encarregados/contactos/reuniões; 200 na leitura e no registo permitido | Manual, com `curl`/navegador |
 | Coordenador | Cria e edita turmas, alunos e registos de acompanhamento | Manual |

@@ -2,13 +2,13 @@
 
 Projecto integrador de **Engenharia de Software I — Lab #02 (Métodos ágeis com Scrum, Kanban, Git e GitHub)**, ISPTEC, 2026/2027.
 
-- **Grupo:** S/N
+- **Grupo:** 06
 - **Turma:** M3
 - **Membros:** `Pedro Bernardo, David De Brito, Faustino Marcos, Guilherme Mota`
 - **Repositório:** `https://github.com/Pedro-Bernardo15/Caderneta-Digital-ES1.git`
-- **Quadro Kanban (GitHub Projects):** [Caderneta Digital — Grupo S/N](https://github.com/users/Pedro-Bernardo15/projects/3)
-- **Aplicação:** corre localmente a partir de `sistema/backend` (porta 3000) e `sistema/Frontend` (porta 3001); ver «Documentação técnica».
-- **Relatório final:** [`docs/relatorio-final.md`](docs/relatorio-final.md) · [`ES1_M3_LAB02_Grupo.pdf`](ES1_M3_LAB02_Grupo.pdf)
+- **Quadro Kanban (GitHub Projects):** [Caderneta Digital — Grupo 06](https://github.com/users/Pedro-Bernardo15/projects/3)
+- **Aplicação:** corre localmente a partir de `sistema/backend` (porta 3000) e `sistema/Frontend` (porta 3001); ver «Documentação técnica». Não está publicada.
+- **Relatório final:** [`docs/relatorio-final.md`](docs/relatorio-final.md) · [`ES1_M3_LAB02_G06.pdf`](ES1_M3_LAB02_G06.pdf)
 
 Este repositório contém os resultados das **actividades 1 a 14** do laboratório. As actividades 1 a 8 estão no ficheiro [`processo.md`](processo.md), conforme pedido no guia; as actividades 9 a 14 estão nas secções seguintes deste `README.md`:
 
@@ -32,11 +32,11 @@ O repositório e o quadro estão configurados para o trabalho das cinco sprints.
 | Repositório público | Visibilidade `public`, ramo principal `main`. | [Repositório](https://github.com/Pedro-Bernardo15/Caderneta-Digital-ES1) |
 | README com nome, turma, membros e links | Este ficheiro, com repositório, quadro e etiqueta da Sprint 1. | — |
 | Todos os membros como colaboradores | `Pedro-Bernardo15` (administrador), `DAVID-947` e `Fmarcos2023` (escrita) e `Mota35` (convite para escrita pendente desde 27/11/2026; só conta como colaborador depois de aceite). | [Colaboradores](https://github.com/Pedro-Bernardo15/Caderneta-Digital-ES1/settings/access) |
-| Quadro ligado ao repositório e público | Projecto `Caderneta Digital — Grupo S/N`, ligado ao repositório, com as cinco colunas do fluxo: **Pendências → Pronto para iniciar → Em curso → Em revisão → Concluído**. | [Quadro](https://github.com/users/Pedro-Bernardo15/projects/3) |
+| Quadro ligado ao repositório e público | Projecto `Caderneta Digital — Grupo 06`, ligado ao repositório, com as cinco colunas do fluxo: **Pendências → Pronto para iniciar → Em curso → Em revisão → Concluído**. | [Quadro](https://github.com/users/Pedro-Bernardo15/projects/3) |
 | Campo de iteração com as cinco sprints e datas | Campo `Iteration` com as datas abaixo. As issues #1–#5 e #11–#15 estão na Sprint 1; as #6–#10 estão por atribuir. | [Vista «Lista do Produto»](https://github.com/users/Pedro-Bernardo15/projects/3/views/3) |
 | Vista «Lista do produto» | Todas as issues ordenadas por prioridade. | [`views/3`](https://github.com/users/Pedro-Bernardo15/projects/3/views/3) |
 | Vista «Sprint actual» | Filtro `Sprint:@current`, só com as issues da sprint em curso. | [Vistas do quadro](https://github.com/users/Pedro-Bernardo15/projects/3/views) |
-| `judsonp` com permissão de escrita | Convite de projecto a confirmar pelo proprietário da conta. | [Acesso ao projecto](https://github.com/users/Pedro-Bernardo15/projects/3/settings/access) |
+| `judsonp` com permissão de escrita | Estado do convite por confirmar; não foi possível verificar a aceitação. | [Acesso ao projecto](https://github.com/users/Pedro-Bernardo15/projects/3/settings/access) |
 | Quadro aberto em janela anónima | Verificado: o quadro abre sem sessão iniciada. | — |
 
 ### Campo de iteração
@@ -69,7 +69,24 @@ Os requisitos, os actores e os casos de uso seguem o modelo do **Lab #03 — Req
 - **Casos de uso UC01–UC10** ao nível do objectivo do utilizador, com tabela de **expressões rejeitadas** e duas **especificações completas** (UC02 Registar ocorrência e UC03 Registar medida) pelos dez campos do Lab #03.
 - **Rastreabilidade** RF → UC → RN/RNF → issue.
 
-## Actividade 11 — Incremento de produto e produto mínimo
+## Actividade 11 — Ramos, pedidos de integração e revisão de código
+
+O grupo usou um ramo por assunto e pedidos de integração para a `main`, com `Closes #n` no corpo. Dos **15 pedidos** (#16–#30), **13 foram integrados** e **2 foram encerrados sem integração** (#26 e #28). A lista completa, com datas e comentários, está no relatório final, secção 6.3.
+
+| Membro | Pedidos de integração |
+|---|---|
+| **Pedro Bernardo** (`Pedro-Bernardo15`) | #16 aplicação da Sprint 1 · #17 processo da Parte I · #18 requisitos e casos de uso · #19 modelo de dados e protótipo · #20 registo da Sprint 1 · #21 ajustes finais · #22 evidências finais · #23 README · #24 versão limpa · #27 coerência da Sprint 2 · #29 tabela da Sprint 2 · #30 registo da Sprint 3. |
+| **David De Brito** (`DAVID-947`) | #25 lista do produto e casos de uso (integrado) · #26 alinhamento da Sprint 2 (encerrado sem integração) · #28 alinhamento da Sprint 2 (encerrado sem integração, redundante com o #29). |
+| **Faustino Marcos** (`Fmarcos2023`) | Sem pedidos próprios; contribuiu com commits directos na Sprint 4. |
+| **Guilherme Mota** (`Mota35`) | Sem pedidos próprios; a base da aplicação foi integrada por commits directos. |
+
+**Revisões.** O #25 tem uma revisão de Pedro Bernardo («Verificação feita e validada pelo grupo»); a resposta de David De Brito a explicar as correcções (`76421f7`) está registada antes dessa revisão formal. Os #16–#23 foram revistos pelo próprio autor — uma revisão fraca, sem segundo par. Os #24, #26, #27, #28, #29 e #30 não têm revisão registada. **Oito dos doze pedidos de Pedro Bernardo foram auto-revistos**, pelo que a Definição de Pronto só foi cumprida em parte.
+
+**Classificação dos comentários.** Foram analisados os dez comentários disponíveis: sete de verificação/conformidade, um de solução alternativa/melhoria, um de defeito/omissão, três de processo (alguns acumulados com verificação) e um de partilha de conhecimento. Não houve comentários em linha sobre código; todos foram comentários gerais no pedido. O padrão confirma a conclusão de Bacchelli e Bird (2013) de que a revisão moderna é leve e produz poucos defeitos, mas fica abaixo do estudo no ponto essencial: a revisão deve ser feita por outra pessoa. A melhoria para o futuro é **um revisor diferente do autor em todos os pedidos**.
+
+**Evidências:** [`pull-requests-final.png`](docs/evidencias/pull-requests-final.png) (lista no fecho), [`pr-16-revisao-recorte.png`](docs/evidencias/pr-16-revisao-recorte.png) (auto-revisão) e [`pr-25-revisao-recorte.png`](docs/evidencias/pr-25-revisao-recorte.png) (revisão por outro membro).
+
+## Actividade 12 — Execução das sprints, incremento e produto mínimo
 
 **O que foi entregue:** uma aplicação executável da Caderneta Digital, com backend Node.js sem dependências, frontend estático e dados fictícios.
 
@@ -89,15 +106,15 @@ Os requisitos, os actores e os casos de uso seguem o modelo do **Lab #03 — Req
 
 **Capturas reais da aplicação:** [`docs/capturas/`](docs/capturas/) — login, dashboard, turmas, alunos, ocorrências, medidas, relatórios, utilizadores, encarregados e notificações.
 
-## Actividade 12 — Execução das sprints e eventos
+### Sprints e eventos
 
 | Sprint | Datas | Objectivo | Issues de produto | Incremento | Revisão | Retrospectiva |
 |---|---|---|---|---|---|---|
-| 1 | 24–27/11/2026 | Protótipo com os cinco módulos mínimos | #1–#5 | Aplicação na etiqueta `sprint-1` | Sim (registo em `sprint-1.md`) | Sim |
+| 1 | 24–27/11/2026 | Protótipo com os cinco módulos mínimos | #1–#5 | Aplicação na etiqueta `sprint-1` | Assinalada nos PRs; sem acta no ficheiro | Reconstruída (sem acta) |
 | 2 | 28/11–1/12/2026 | Encarregados, reuniões e relatórios | #6–#8 planeadas | **Nenhum** | Não | Reconstruída |
 | 3 | 2–5/12/2026 | Fechar #6 e #7 | #6, #7 | **Nenhum** | Não | Reconstruída |
 | 4 | 6–9/12/2026 | Iniciar a aplicação real; #8 e #9 | #8, #9 | Documentação + esqueleto de frontend | Parcial | Reconstruída |
-| 5 | 10–13/12/2026 | Consolidar a aplicação e fechar #6–#10 | #6–#10 | Aplicação completa, testada e documentada | Sim | Sim (reconstruída) |
+| 5 | 10–13/12/2026 | Consolidar a aplicação e fechar #6–#10 | #6–#10 | Aplicação completa, testada e documentada | Sim (aplicação local; sem acta formal) | Reconstruída |
 
 **Registos completos:** [`sprint-1.md`](sprints/sprint-1.md), [`sprint-2.md`](sprints/sprint-2.md), [`sprint-3.md`](sprints/sprint-3.md), [`sprint-4.md`](sprints/sprint-4.md) e [`sprint-5.md`](sprints/sprint-5.md).
 
@@ -109,8 +126,8 @@ O grupo adaptou a duração dos eventos a quatro dias de sprint simulada: planea
 |---|---|---|
 | Planeamento | Escolher o objectivo e a lista da sprint | Registado nas sprints 1 a 5, com datas e issues |
 | Reunião diária | Registar plano e impedimentos no próprio dia | Só a Sprint 1 tem registo em tempo real; as restantes foram reconstruídas |
-| Revisão | Demonstrar o incremento ao coordenador | Sprints 1 e 5 têm demonstração; 2, 3 e 4 não tinham incremento |
-| Retrospectiva | Escolher uma melhoria concreta | Sprints 1 e 5 têm registo; 2, 3 e 4 foram reconstruídas |
+| Revisão | Demonstrar o incremento ao coordenador | Sprint 5 validada na aplicação local; Sprint 1 assinalada nos PRs, sem acta; 2, 3 e 4 não tinham incremento |
+| Retrospectiva | Escolher uma melhoria concreta | Só a Sprint 5 tem retrospectiva escrita; as restantes foram reconstruídas |
 
 **Limitação assumida:** a falta de actas diárias nas sprints 2 a 4 é uma falha de processo. Ficou registada nas próprias sprints e no relatório final; não foi escondida nem inventada.
 
@@ -179,7 +196,7 @@ As medidas foram calculadas a partir das datas reais dos commits e das issues, n
 - **O que mudou na Sprint 5:** uma única aplicação, cinco issues fechadas em bloco, testes a passar e uma revisão de acessibilidade. O débito subiu de 0 para 5.
 - **O que fica como melhoria:** limitar o trabalho a duas issues em curso e fechar antes de abrir novas; manter o registo diário no próprio dia.
 
-## Actividade 14 — Fecho, rastreabilidade e relatório
+## Actividade 14 — Fecho, rastreabilidade e reflexão final
 
 ### Rastreabilidade
 
@@ -214,10 +231,18 @@ Exemplo: **RF05/RF06** → **UC02 Registar ocorrência** → **RN01, RNF01–RNF
 | Etiquetas `sprint-2` e `sprint-3` | **Não criadas** — lacuna assumida |
 | Cartões do GitHub Projects | **Não actualizados** — a API não tem âmbito `project`; fica como lacuna |
 
+### Reflexão final
+
+O plano da Sprint 1 era um protótipo com os cinco módulos mínimos; a entrega da Sprint 5 tem esses cinco módulos e mais cinco extensões, 45 rotas, 15 páginas autenticadas, três perfis e 92 testes aprovados. O que mudou não foi o âmbito, foi o **momento** em que o produto foi construído: as sprints 2, 3 e 4 produziram documentação e estrutura, mas nenhuma issue de produto fechada, e a aplicação final só apareceu quando o grupo consolidou uma única base.
+
+O Scrum deu cadência e um momento para decidir; o Kanban mostrou, com números, o que estava a travar. O WIP de 5 contra um limite de 2 e a idade crescente das issues foram o sinal mais claro de que o trabalho não estava a ser puxado. As sprints 2 a 4 não produziram incremento, as dailies foram reconstruídas e as etiquetas `sprint-2` e `sprint-3` nunca foram criadas. A revisão de código também ficou aquém: oito dos doze pedidos de Pedro Bernardo foram auto-revistos.
+
+A lição mais concreta é **menos trabalho em curso, mais trabalho terminado**. Para o futuro, o grupo deve planear pela capacidade real, limitar a duas issues em curso, fechar antes de abrir e garantir um revisor diferente do autor em todos os pedidos. A inteligência artificial ajudou a redigir, a rever e a sugerir testes, mas foi tratada como ferramenta: todas as afirmações foram confirmadas nas fontes e o código foi lido, executado e revisto antes da integração. A responsabilidade final é humana.
+
 ### Relatório final
 
 - Markdown: [`docs/relatorio-final.md`](docs/relatorio-final.md)
-- PDF: [`ES1_M3_LAB02_Grupo.pdf`](ES1_M3_LAB02_Grupo.pdf)
+- PDF: [`ES1_M3_LAB02_G06.pdf`](ES1_M3_LAB02_G06.pdf)
 - Entrega: até **13/12/2026, 23h59**, para `judson.paiva@isptec.co.ao`, com o assunto `[ES1][M3][LAB02] Relatório - Caderneta Digital`.
 
 As limitações completas estão na secção 10 do [relatório final](docs/relatorio-final.md#101-limitações-assumidas) e no [Anexo A](docs/processo-e-evidencias.md#10-limitações-e-lacunas).
@@ -232,7 +257,7 @@ As limitações completas estão na secção 10 do [relatório final](docs/relat
 
 ## Entrega
 
-- [Relatório final](docs/relatorio-final.md) · [`ES1_M3_LAB02_Grupo.pdf`](ES1_M3_LAB02_Grupo.pdf)
+- [Relatório final](docs/relatorio-final.md) · [`ES1_M3_LAB02_G06.pdf`](ES1_M3_LAB02_G06.pdf)
 - [Anexo A — Evidências: repositório, commits, issues, PRs, etiquetas e testes](docs/processo-e-evidencias.md)
 - [Capturas da aplicação](docs/capturas/)
 
@@ -299,7 +324,7 @@ A interface foi verificada com teclado, etiquetas em todos os campos, mensagens 
 
 ## Relatório de testes
 
-**Testes automatizados do backend** — `cd sistema/backend && npm test` (ou `node --test`). Última execução: **13/12/2026, 92 testes, 92 aprovados, 0 falhas**. Cobrem:
+**Testes automatizados do backend** — `cd sistema/backend && npm test` (ou `node --test`). Última execução: **13/12/2026, 92 testes, 92 aprovados, 0 falhas, 12,6 s**, em 13 ficheiros de teste. Cobrem:
 
 - autenticação, sessões por cookie, logout e bloqueio após tentativas falhadas;
 - palavras-passe (`scrypt` com salt) e validação de datas;

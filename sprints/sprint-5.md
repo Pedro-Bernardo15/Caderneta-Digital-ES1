@@ -47,7 +47,8 @@
 - **Impedimento:** o token GitHub disponível não tem os âmbitos `read:project`/`project`.
 ### 13 de Dezembro — Semana 10
 
-- **Plano do dia:** entrega formal do relatório `ES1_M3_LAB02_Grupo.pdf` e fecho da sprint.
+- **Plano do dia:** entrega formal do relatório `ES1_M3_LAB02_G06.pdf` e fecho da sprint.
+- **O que ficou registado:** o acesso do Funcionário a encarregados, contactos e reuniões foi retirado das rotas e do histórico; a suite `node --test` passou a **92/92** (12,6 s, 13 ficheiros de teste).
 - **Estado:** a entrega é feita até às 23h59, para `judson.paiva@isptec.co.ao`, com o assunto `[ES1][M3][LAB02] Relatório - Caderneta Digital`.
 
 ## Revisão da sprint (12 de Dezembro)
@@ -61,7 +62,7 @@ A revisão foi feita sobre a aplicação a correr localmente, com dados fictíci
 | Coordenador | Cria e edita turmas, alunos, ocorrências, medidas, encarregados, contactos, reuniões e utilizadores. |
 | Direcção | Só leitura de turmas, alunos, histórico, ocorrências, medidas e relatórios; sem escrita e sem utilizadores. |
 | Funcionário | **403** em turmas/alunos (criação) e utilizadores; **200** na leitura de turmas/alunos/ocorrências/medidas e no registo de ocorrências/medidas. |
-| Testes automatizados | **90 testes, 90 aprovados, 0 falhas** (`node --test`, 12/12/2026). |
+| Testes automatizados | **90 testes, 90 aprovados, 0 falhas** (`node --test`, 12/12/2026); após a correcção de 13/12, **92/92**. |
 | Acessibilidade (Lighthouse) | **100 %** nas páginas de turmas, alunos, ficha do aluno, ocorrências e medidas. |
 | Dados | Apenas dados fictícios, em cumprimento da Lei n.º 22/11. |
 
@@ -134,6 +135,6 @@ A revisão foi feita sobre a aplicação a correr localmente, com dados fictíci
 | Issues #6–#10 | Fechadas em 12/12 com comentário de evidência; #9 com a ressalva do canal externo rejeitado. |
 | Etiqueta `sprint-5` | Criada no commit final da entrega. |
 | Aplicação na `main` | Presente em `sistema/backend` e `sistema/Frontend`. |
-| Relatório final | [`docs/relatorio-final.md`](../docs/relatorio-final.md) e `ES1_M3_LAB02_Grupo.pdf`. |
+| Relatório final | [`docs/relatorio-final.md`](../docs/relatorio-final.md) e `ES1_M3_LAB02_G06.pdf`. |
 
 As medidas de fluxo consolidadas das cinco sprints estão na secção 13 do [`README.md`](../README.md#actividade-13--medidas-de-fluxo) e no [`docs/relatorio-final.md`](../docs/relatorio-final.md).

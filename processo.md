@@ -254,10 +254,10 @@ Este ficheiro cobre o acordo de trabalho das actividades 1 a 8. O resto do labor
 |---|---|
 | 9 — Repositório e quadro | [`README.md`](README.md#actividade-9--repositório-e-quadro) |
 | 10 — Lista do produto e casos de uso | [`README.md`](README.md#actividade-10--lista-do-produto-e-casos-de-uso), [`docs/requisitos.md`](docs/requisitos.md) e [`docs/casos-de-uso.md`](docs/casos-de-uso.md) |
-| 11 — Incremento de produto e produto mínimo | [`README.md`](README.md#actividade-11--incremento-de-produto-e-produto-mínimo) |
-| 12 — Execução das sprints e eventos | [`README.md`](README.md#actividade-12--execução-das-sprints-e-eventos) |
+| 11 — Ramos, pedidos de integração e revisão de código | [`README.md`](README.md#actividade-11--ramos-pedidos-de-integração-e-revisão-de-código) |
+| 12 — Execução das sprints, incremento e produto mínimo | [`README.md`](README.md#actividade-12--execução-das-sprints-incremento-e-produto-mínimo) |
 | 13 — Medidas de fluxo | [`README.md`](README.md#actividade-13--medidas-de-fluxo) |
-| 14 — Fecho, rastreabilidade e relatório | [`README.md`](README.md#actividade-14--fecho-rastreabilidade-e-relatório) |
+| 14 — Fecho, rastreabilidade e reflexão final | [`README.md`](README.md#actividade-14--fecho-rastreabilidade-e-reflexão-final) |
 | Registo de cada sprint | [`sprints/`](sprints/) |
 | Anexo A — evidências | [`docs/processo-e-evidencias.md`](docs/processo-e-evidencias.md) |
 | Relatório final | [`docs/relatorio-final.md`](docs/relatorio-final.md) |
