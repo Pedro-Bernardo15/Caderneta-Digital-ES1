@@ -599,7 +599,23 @@ table.data-table {
   cursor: pointer;
   padding: 0;
   display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.15rem;
+  height: 1.15rem;
+  border-radius: 50%;
   line-height: 1;
+}
+
+.chip button:hover {
+  color: var(--danger);
+  background: var(--danger-bg);
+}
+
+.chip button svg {
+  width: 12px;
+  height: 12px;
+  flex: 0 0 auto;
 }
 
 .search-results {

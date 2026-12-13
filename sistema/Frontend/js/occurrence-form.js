@@ -111,7 +111,7 @@ function renderSelected() {
   selectedBox.innerHTML = `<div class="chip-list">${[...selectedStudents.values()].map((s) => `
     <span class="chip">
       ${escapeHtml(s.nome)} (${escapeHtml(s.numeroProcesso)})
-      <button type="button" data-remove="${escapeHtml(s.id)}" aria-label="Remover ${escapeHtml(s.nome)}">${icon('close')}</button>
+      <button type="button" data-remove="${escapeHtml(s.id)}" title="Remover ${escapeHtml(s.nome)}" aria-label="Remover ${escapeHtml(s.nome)}">${icon('close')}</button>
     </span>
   `).join('')}</div>`;
   selectedBox.querySelectorAll('[data-remove]').forEach((btn) => {
