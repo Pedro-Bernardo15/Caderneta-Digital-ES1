@@ -5,7 +5,7 @@
  * todos os caminhos para aqui; a aplicação é criada uma vez por instância e
  * reutilizada nos pedidos seguintes.
  */
-const { createApp } = require('../app');
+const { createApp } = require('../createApp');
 
 let app = null;
 let startupError = null;
