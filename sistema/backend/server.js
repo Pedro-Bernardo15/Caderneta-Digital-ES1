@@ -1,6 +1,6 @@
 'use strict';
 
-const { createApp } = require('./app');
+const { createApp } = require('./createApp');
 
 let app;
 try {
