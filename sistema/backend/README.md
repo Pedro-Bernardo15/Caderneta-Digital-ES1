@@ -22,7 +22,7 @@ Variáveis de ambiente (todas opcionais):
 |---|---|---|
 | `PORT` / `HOST` | `3000` / `127.0.0.1` | Endereço de escuta |
 | `DB_PATH` | `data/database.json` | Ficheiro de persistência |
-| `SEED_DEMO_DATA` | `true` | `false` = não criar dados escolares fictícios (as 3 contas iniciais são sempre criadas se não houver utilizadores) |
+| `SEED_DEMO_DATA` | automático | Em desenvolvimento cria os dados escolares fictícios; num servidor publicado só os cria com `true` explícito (as 3 contas iniciais são sempre criadas se não houver utilizadores) |
 | `CORS_ORIGINS` | `localhost:4200, :5173, :3001` | Origens do frontend autorizadas (lista separada por vírgulas) |
 | `COOKIE_SECURE` | `true` em produção | Marca a cookie como `Secure` (usar com HTTPS) |
 | `APP_TIMEZONE` | `Africa/Luanda` | Fuso usado para "hoje" e prazos |

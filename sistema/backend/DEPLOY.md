@@ -47,13 +47,13 @@ Se o projecto ainda não está no GitHub: cria um repositório (pode ser **priva
 | `ADMIN_NAME` | o teu nome, ex.: `Guilherme` |
 | `CRON_SECRET` | uma sequência longa e aleatória (ex.: 40 letras e números) |
 | `CORS_ORIGINS` | *(preenches no Passo 5; por agora deixa em branco ou põe `http://localhost:4200`)* |
-| `SEED_DEMO_DATA` | `true` para teres alunos/ocorrências de exemplo na apresentação; `false` para começar vazio |
+| `SEED_DEMO_DATA` | Opcional. Num servidor publicado os dados de exemplo **não** são criados; põe `true` só se quiseres alunos/ocorrências fictícios para a apresentação |
 
 5. Clica **Deploy**. No fim a Vercel mostra o endereço, ex.: `https://caderneta-api.vercel.app`.
 6. **Testa**: abre `https://O-TEU-BACKEND.vercel.app/api/health`. Deve aparecer `{"success":true,"data":{"status":"ok"}}`.
    Se aparecer erro, vê **Deployments → (o último) → Logs** e consulta a secção *Problemas comuns* no fim.
 
-O primeiro pedido à API cria o teu Coordenador e (se `SEED_DEMO_DATA=true`) os dados de exemplo. Pode demorar alguns segundos.
+O primeiro pedido à API cria o teu Coordenador. Os dados de exemplo (alunos, ocorrências, medidas) só são criados se puseres `SEED_DEMO_DATA=true`. Pode demorar alguns segundos.
 
 ## Passo 4 — Vercel: o frontend
 

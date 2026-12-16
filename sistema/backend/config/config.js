@@ -34,6 +34,9 @@ function mergeDeep(base, overrides) {
 function createConfig(overrides = {}) {
   const env = process.env;
   const isProduction = env.NODE_ENV === 'production';
+  // Na Vercel o NODE_ENV não é definido automaticamente: `VERCEL` é que marca
+  // que estamos num servidor publicado e não numa máquina de desenvolvimento.
+  const isDeployed = isProduction || Boolean(env.VERCEL);
   const sameSite = { strict: 'Strict', lax: 'Lax', none: 'None' }[
     String(env.COOKIE_SAMESITE || 'strict').toLowerCase()
   ] || 'Strict';
@@ -51,7 +54,11 @@ function createConfig(overrides = {}) {
       serviceKey: env.SUPABASE_SERVICE_KEY || env.SUPABASE_SECRET_KEY || env.SUPABASE_SERVICE_ROLE_KEY || null,
     },
     timezone: env.APP_TIMEZONE || 'Africa/Luanda',
-    seedDemoData: env.SEED_DEMO_DATA !== 'false',
+    // Dados escolares fictícios (alunos, ocorrências, medidas...). Só são
+    // criados em desenvolvimento; num servidor publicado têm de ser pedidos
+    // explicitamente com SEED_DEMO_DATA=true. Sem isto, uma base de dados nova
+    // na Vercel aparecia cheia de dados de demonstração.
+    seedDemoData: env.SEED_DEMO_DATA === undefined ? !isDeployed : env.SEED_DEMO_DATA === 'true',
     // Primeiro Coordenador, criado quando ainda não há utilizadores. Se existir,
     // as contas públicas de demonstração NÃO são criadas.
     initialAdmin: env.ADMIN_USERNAME && env.ADMIN_PASSWORD

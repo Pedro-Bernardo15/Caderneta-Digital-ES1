@@ -120,3 +120,13 @@ revoke all on function public.caderneta_apply(jsonb)    from public, anon, authe
 grant execute on function public.caderneta_tables()     to service_role;
 grant execute on function public.caderneta_load()       to service_role;
 grant execute on function public.caderneta_apply(jsonb) to service_role;
+
+-- 6) Integridade: um username não pode existir duas vezes ------------------
+-- O código compara usernames sem distinguir maiúsculas de minúsculas.
+-- Sem este índice, dois arranques do backend em simultâneo numa base vazia
+-- podiam criar a mesma conta duas vezes (foi o que aconteceu na publicação).
+--
+-- Nota: se já existirem usernames repetidos, este comando falha de propósito.
+-- Corra primeiro supabase/limpar-duplicados.sql e depois este ficheiro.
+create unique index if not exists users_username_unique
+  on public.users (lower(data ->> 'username'));

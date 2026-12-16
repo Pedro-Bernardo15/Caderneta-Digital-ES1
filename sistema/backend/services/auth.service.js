@@ -19,12 +19,12 @@ function createAuthService({ sessions, users, throttle }) {
     const lockedMs = throttle.remainingLockMs(username, ip);
     if (lockedMs > 0) throw new TooManyRequestsError(Math.ceil(lockedMs / 1000));
 
-    const user = users.findByUsername(username);
+    const user = users.findActiveByUsername(username);
     // Verifica sempre um hash (real ou descartável) para igualar os tempos de resposta.
     const hash = user ? user.passwordHash : await getDummyHash();
     const passwordOk = await verifyPassword(password, hash);
 
-    if (!user || !passwordOk || !user.activo) {
+    if (!user || !passwordOk) {
       throttle.recordFailure(username, ip);
       throw new UnauthorizedError('Credenciais inválidas.');
     }

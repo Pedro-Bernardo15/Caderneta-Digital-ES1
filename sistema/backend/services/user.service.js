@@ -32,6 +32,14 @@ function createUserService({ db, clock, sessions }) {
 
   const sameUsername = (a, b) => a.toLowerCase() === b.toLowerCase();
   const findByUsername = (username) => users.findOne((u) => sameUsername(u.username, String(username)));
+  /**
+   * Para autenticação: prefere a conta ACTIVA. Protege o login caso existam
+   * usernames repetidos (ex.: arranques simultâneos que criaram a mesma conta
+   * duas vezes) — sem isto, o login podia calhar na cópia desactivada e falhar.
+   */
+  const findActiveByUsername = (username) => users.findOne(
+    (u) => sameUsername(u.username, String(username)) && u.activo,
+  );
   const findActiveById = (id) => {
     const user = users.findById(id);
     return user && user.activo ? user : null;
@@ -154,7 +162,7 @@ function createUserService({ db, clock, sessions }) {
   }
 
   return {
-    list, getById, create, update, findByUsername, findActiveById, toPublicUser,
+    list, getById, create, update, findByUsername, findActiveByUsername, findActiveById, toPublicUser,
   };
 }
 

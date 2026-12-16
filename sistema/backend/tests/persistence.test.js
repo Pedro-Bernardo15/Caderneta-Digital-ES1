@@ -9,6 +9,7 @@ const { startTestApp } = require('./helpers/testApp');
 const { createApp } = require('../createApp');
 const { createConfig } = require('../config/config');
 const { createAcademicBase, createStudent, createOccurrence, expectOk, daysFromToday } = require('./helpers/fixtures');
+const { seedDatabase } = require('../services/seed.service');
 
 const tempDir = () => fs.mkdtempSync(path.join(os.tmpdir(), 'caderneta-persist-'));
 
@@ -139,5 +140,29 @@ test('os dados de demonstração são criados apenas no primeiro arranque e são
   } finally {
     await second.close();
     fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('semear duas vezes não duplica contas nem dados de demonstração', async () => {
+  const t = await startTestApp({ seedDemoData: true });
+  try {
+    const { db, config } = t.app;
+    const snapshot = () => ({
+      users: db.collection('users').count(),
+      students: db.collection('students').count(),
+      turmas: db.collection('turmas').count(),
+      occurrences: db.collection('occurrences').count(),
+      measures: db.collection('measures').count(),
+    });
+
+    const before = snapshot();
+    assert.equal(before.users, 3, 'as três contas de demonstração');
+    assert.ok(before.students > 0, 'os dados de demonstração foram criados');
+
+    // Simula um segundo arranque que volta a correr a semente do zero.
+    seedDatabase({ db, config, clock: { now: () => new Date() }, withDemoData: true });
+    assert.deepEqual(snapshot(), before);
+  } finally {
+    await t.close();
   }
 });

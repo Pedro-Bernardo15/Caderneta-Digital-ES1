@@ -242,4 +242,4 @@ users 1 ─── N registos criados (createdBy)
 
 ## 5. Dados fictícios
 
-Os dados criados no primeiro arranque são integralmente fictícios, em cumprimento da Lei n.º 22/11, de 17 de Junho (Lei da Protecção de Dados Pessoais). Para arrancar sem dados escolares de demonstração, usar `SEED_DEMO_DATA=false`; as três contas de demonstração continuam a ser criadas enquanto não existir nenhum utilizador. Em produção, definir `ADMIN_USERNAME` e `ADMIN_PASSWORD` e alterar/desactivar as contas de demonstração.
+Os dados criados no primeiro arranque são integralmente fictícios, em cumprimento da Lei n.º 22/11, de 17 de Junho (Lei da Protecção de Dados Pessoais). Para arrancar sem dados escolares de demonstração, usar `SEED_DEMO_DATA=false`; num servidor publicado esses dados só são criados com `SEED_DEMO_DATA=true` explícito; as três contas de demonstração continuam a ser criadas enquanto não existir nenhum utilizador. Em produção, definir `ADMIN_USERNAME` e `ADMIN_PASSWORD` e alterar/desactivar as contas de demonstração.

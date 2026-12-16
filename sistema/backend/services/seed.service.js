@@ -54,10 +54,20 @@ function initialAccounts(config) {
  *   (sem elas ninguém conseguiria entrar);
  * - se a base de dados acabou de ser criada e `withDemoData` está activo,
  *   cria também dados escolares totalmente fictícios.
+ *
+ * É idempotente por username: se dois arranques do servidor (serverless)
+ * correrem quase ao mesmo tempo, o segundo não volta a criar contas que já
+ * existam. O índice único de username na base de dados (ver
+ * supabase/schema.sql) é a garantia final contra duplicados.
  */
 function seedDatabase({ db, config, clock, withDemoData }) {
-  const needsUsers = db.collection('users').count() === 0;
-  const needsDemoData = withDemoData && db.created;
+  const users = db.collection('users');
+  const sameUsername = (a, b) => String(a).toLowerCase() === String(b).toLowerCase();
+  const needsUsers = users.count() === 0;
+  // Além de a base ter sido criada agora, é preciso que ainda não tenha
+  // alunos: assim a função pode ser chamada mais do que uma vez sem duplicar
+  // os dados de demonstração.
+  const needsDemoData = withDemoData && db.created && db.collection('students').count() === 0;
   if (!needsUsers && !needsDemoData) return;
 
   db.transaction(() => {
@@ -67,7 +77,8 @@ function seedDatabase({ db, config, clock, withDemoData }) {
 
     if (needsUsers) {
       for (const [key, account] of Object.entries(initialAccounts(config))) {
-        const user = db.collection('users').insert({
+        if (users.count((u) => sameUsername(u.username, account.username)) > 0) continue;
+        const user = users.insert({
           id: newId(),
           nome: account.nome,
           username: account.username,
@@ -90,9 +101,13 @@ function seedDemoData({ db, now, today, userIds }) {
   });
   const ago = (days) => addDays(today, -days);
   const ahead = (days) => addDays(today, days);
-  const by = userIds.coordenador;
+  // Autor dos registos: a conta criada neste arranque ou, se outra instância já
+  // criou o Coordenador, essa conta (nunca `undefined`).
+  const by = userIds.coordenador
+    || db.collection('users').findOne((u) => u.role === ROLES.COORDENADOR)?.id
+    || null;
   // Com um único administrador inicial (ADMIN_*), os registos de exemplo ficam em nome dele.
-  const staffId = userIds.funcionario || userIds.coordenador;
+  const staffId = userIds.funcionario || by;
 
   // Estrutura académica
   const manha = add('shifts', { nome: 'Manhã', descricao: 'Das 07h00 às 12h30', createdBy: by });

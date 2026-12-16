@@ -122,3 +122,36 @@ test('um Coordenador não pode desactivar-se nem mudar o próprio perfil', async
   assert.equal((await other.login('coord.segundo', 'Segura#123')).status, 200);
   assert.equal((await other.put(`/api/users/${me.id}`, { activo: false })).status, 200);
 });
+
+test('com usernames repetidos, o login usa a conta activa (nunca a desactivada)', async () => {
+  const duplicado = await startTestApp();
+  try {
+    const { db } = duplicado.app;
+    const users = db.collection('users');
+    const original = users.findOne((u) => u.username === 'coordenador');
+    const now = new Date().toISOString();
+
+    // Reproduz o que aconteceu na publicação: a mesma conta criada duas vezes.
+    // A cópia desactivada fica primeiro na lista e a activa depois.
+    db.transaction(() => {
+      users.update(original.id, { activo: false });
+      users.insert({
+        id: 'conta-duplicada',
+        nome: 'Coordenador Duplicado',
+        username: 'Coordenador',
+        passwordHash: original.passwordHash,
+        role: 'coordenador',
+        activo: true,
+        createdAt: now,
+        updatedAt: now,
+      });
+    });
+
+    const login = await duplicado.newClient().login('coordenador', 'Coord#2026');
+    assert.equal(login.status, 200);
+    assert.equal(login.body.data.user.id, 'conta-duplicada');
+    assert.equal(login.body.data.user.activo, true);
+  } finally {
+    await duplicado.close();
+  }
+});

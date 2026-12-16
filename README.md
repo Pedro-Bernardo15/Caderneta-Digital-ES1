@@ -272,7 +272,7 @@ As limitações completas estão na secção 10 do [relatório final](docs/relat
    npm start          # http://127.0.0.1:3000
    ```
 
-   No primeiro arranque é criado `data/database.json` com as contas de demonstração e dados escolares fictícios. Para arrancar sem esses dados, usar `SEED_DEMO_DATA=false`. As variáveis de ambiente opcionais estão em [`sistema/backend/.env.example`](sistema/backend/.env.example); a publicação online está descrita em [`sistema/backend/DEPLOY.md`](sistema/backend/DEPLOY.md).
+   No primeiro arranque é criado `data/database.json` com as contas de demonstração e dados escolares fictícios. Para arrancar sem esses dados, usar `SEED_DEMO_DATA=false` (num servidor publicado esses dados fictícios não são criados). As variáveis de ambiente opcionais estão em [`sistema/backend/.env.example`](sistema/backend/.env.example); a publicação online está descrita em [`sistema/backend/DEPLOY.md`](sistema/backend/DEPLOY.md).
 
 2. **Frontend** (servidor estático na porta 3001), noutro terminal:
 
