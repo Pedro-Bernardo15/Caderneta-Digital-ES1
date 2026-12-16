@@ -1,11 +1,5 @@
 
 {
-  "rewrites": [
-    {
-      "source": "/:path*",
-      "destination": "/api"
-    }
-  ],
   "crons": [
     {
       "path": "/api/cron/check-deadlines",
