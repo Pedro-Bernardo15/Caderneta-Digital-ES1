@@ -1,5 +1,11 @@
-/** Configuração central do frontend — altere apenas aqui. */
-export const API_BASE = 'http://localhost:3000';
+/** Configuração central do frontend.
+ * - Local (localhost): chama o backend na porta 3000.
+ * - Publicado (Vercel): usa caminho relativo /api/... e o vercel.json reencaminha para o backend.
+ */
+export const API_BASE =
+  window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
+    ? 'http://localhost:3000'
+    : '';
 
 export const APP_NAME = 'Caderneta Digital';
 
