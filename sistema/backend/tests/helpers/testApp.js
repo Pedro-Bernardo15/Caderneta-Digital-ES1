@@ -3,7 +3,7 @@
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
-const { createApp } = require('../../app');
+const { createApp } = require('../../createApp');
 const { createConfig } = require('../../config/config');
 const { DEMO_ACCOUNTS } = require('../../services/seed.service');
 const { ApiClient } = require('./apiClient');

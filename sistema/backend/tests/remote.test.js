@@ -246,8 +246,8 @@ test('entrada da Vercel (api/index.js): trata pedidos HTTP reais com configuraç
     NODE_ENV: 'production',
     VERCEL: '1',
   });
-  delete require.cache[require.resolve('../api/index.js')];
-  const handler = require('../api/index.js');
+  delete require.cache[require.resolve('../api/[...path].js')];
+  const handler = require('../api/[...path].js');
   const server = http.createServer(handler);
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
   const base = `http://127.0.0.1:${server.address().port}`;
@@ -274,7 +274,7 @@ test('entrada da Vercel (api/index.js): trata pedidos HTTP reais com configuraç
     await new Promise((resolve) => { server.close(resolve); server.closeAllConnections?.(); });
     for (const key of Object.keys(process.env)) if (!(key in saved)) delete process.env[key];
     Object.assign(process.env, saved);
-    delete require.cache[require.resolve('../api/index.js')];
+    delete require.cache[require.resolve('../api/[...path].js')];
     await fake.close();
   }
 });
@@ -293,8 +293,8 @@ test('entrada da Vercel: se a aplicação não arranca, devolve 500 JSON genéri
   Object.assign(process.env, { DB_PATH: corrupted, LOG_LEVEL: 'silent', LOG_REQUESTS: 'false' });
   const origError = console.error;
   console.error = () => {}; // o erro é registado no servidor de propósito
-  delete require.cache[require.resolve('../api/index.js')];
-  const handler = require('../api/index.js');
+  delete require.cache[require.resolve('../api/[...path].js')];
+  const handler = require('../api/[...path].js');
   const server = http.createServer(handler);
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
 
@@ -311,7 +311,7 @@ test('entrada da Vercel: se a aplicação não arranca, devolve 500 JSON genéri
     await new Promise((resolve) => { server.close(resolve); server.closeAllConnections?.(); });
     for (const key of Object.keys(process.env)) if (!(key in saved)) delete process.env[key];
     Object.assign(process.env, saved);
-    delete require.cache[require.resolve('../api/index.js')];
+    delete require.cache[require.resolve('../api/[...path].js')];
     fs.rmSync(dir, { recursive: true, force: true });
   }
 });

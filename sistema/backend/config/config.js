@@ -68,11 +68,16 @@ function createConfig(overrides = {}) {
     logLevel: env.LOG_LEVEL || 'info',
     logRequests: env.LOG_REQUESTS !== 'false',
     maxBodyBytes: 1024 * 1024,
-    corsOrigins: toList(env.CORS_ORIGINS, [
+    // Origens sempre aceites (locais + frontend publicado na Vercel). As que
+    // vierem em CORS_ORIGINS são acrescentadas, para não depender de uma única
+    // variável estar bem configurada no painel.
+    corsOrigins: [...new Set([
+      ...toList(env.CORS_ORIGINS, []),
       'http://localhost:4200',
       'http://localhost:5173',
       'http://localhost:3001',
-    ]),
+      'https://caderneta-digital-es1-frontend.vercel.app',
+    ])],
     session: {
       cookieName: 'caderneta_sid',
       ttlMs: 8 * 60 * 60 * 1000,

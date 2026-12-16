@@ -6,7 +6,7 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const { startTestApp } = require('./helpers/testApp');
-const { createApp } = require('../app');
+const { createApp } = require('../createApp');
 const { createConfig } = require('../config/config');
 const { createAcademicBase, createStudent, createOccurrence, expectOk, daysFromToday } = require('./helpers/fixtures');
 
